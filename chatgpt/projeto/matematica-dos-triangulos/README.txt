@@ -41,3 +41,6 @@ A variação da altura revelou uma estrutura mais rica para a função módulo d
 
 - experimentos/012-resposta-linear-a-deformacao-perto-do-equilibrio.md
   Expansão local de primeira ordem para triângulos quase equiláteros: o terceiro lado ótimo acompanha metade da diferença introduzida em outro lado, e o resíduo mínimo cresce inicialmente com coeficiente √3/2. Resultado assintótico local; termos de segunda ordem e reprodução computacional ainda pendentes.
+
+- experimentos/013-assinatura-vetorial-deformacao-tres-lados.md
+  Linearização do resíduo perto do equilátero para alterações simultâneas nos três lados; matriz jacobiana de posto 2, núcleo associado à mudança de escala e interpretação inversa com um parâmetro livre.
