@@ -91,3 +91,9 @@ Mover um vértice e recalcular:
 - o resíduo da soma dos versores.
 
 Observar quais grandezas permanecem invariantes e quais mudam.
+
+## Relação com o modelo anterior de 120°
+
+O modelo anterior usava três direções fixas separadas por 120° e alterava um dos módulos para observar o resíduo. Esse é um experimento vetorial válido como sistema de três vetores, mas, quando a soma deixa de ser zero, ele não representa simultaneamente os três vetores posição de vértices medidos a partir do baricentro de um triângulo real. Para representar um triângulo com origem no baricentro, os três vetores posição precisam somar zero. Ao deformar um triângulo real, em geral mudam tanto os módulos quanto os ângulos entre esses vetores.
+
+Portanto, manter 120° e alterar um módulo investiga desequilíbrio de vetores; mover vértices e recalcular o baricentro investiga a geometria de um triângulo. São experimentos relacionados, mas não devem ser confundidos.
