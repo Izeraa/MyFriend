@@ -1,0 +1,32 @@
+REGRA DE DOCUMENTAÇÃO DOS BANCOS SQLITE
+
+Todo arquivo de banco de dados SQLite do projeto deve possuir três arquivos de documentação correspondentes, armazenados nesta pasta:
+
+1. <nome>+sql.txt
+   Registra a estrutura SQL do banco: tabelas, colunas, tipos, chaves, índices, relações, restrições e comandos relevantes de criação ou alteração.
+
+2. <nome>+regras.txt
+   Registra as regras, invariantes, convenções e critérios que determinam como os dados desse banco devem ser organizados, validados e utilizados.
+
+3. <nome>+funções.txt
+   Registra as funções e responsabilidades do banco: para que existe, quais operações ou funcionalidades atende, quem o utiliza e como se relaciona com outros componentes ou bancos.
+
+CONVENÇÃO DE NOMES
+
+Use o nome do banco como prefixo, mantendo os três sufixos padronizados:
+- <nome>+sql.txt
+- <nome>+regras.txt
+- <nome>+funções.txt
+
+Exemplo para um banco chamado Tree.sqlite:
+- Tree+sql.txt
+- Tree+regras.txt
+- Tree+funções.txt
+
+REGRAS GERAIS
+
+- Cada banco SQLite deve ter sua própria documentação; não misturar a documentação de bancos diferentes.
+- Os três arquivos devem permanecer coerentes com a versão real do banco.
+- Atualize a documentação sempre que a estrutura SQL, as regras ou as responsabilidades do banco mudarem.
+- Não invente estruturas ou comportamentos: registre o que existe e identifique claramente o que ainda é planejado ou não implementado.
+- Se algum aspecto ainda não estiver definido, declare isso explicitamente em vez de presumir uma resposta.
