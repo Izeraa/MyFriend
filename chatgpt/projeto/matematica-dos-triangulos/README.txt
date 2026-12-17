@@ -38,3 +38,6 @@ A variação da altura revelou uma estrutura mais rica para a função módulo d
   Agrupamento de triângulos congruentes em grupos diferentes; resíduos individuais dos versores; soma vetorial comutativa e associativa; composição em pares pela Lei dos Cossenos; preservação de orientação e distinção entre módulo e vetor completo. Método proposto, com hipóteses e questões em aberto.
 - experimentos/006-tres-triangulos-congruentes-rotacoes-120.md
   Teste com três cópias congruentes de um triângulo escaleno, rotacionadas em 0°, 120° e 240° em torno dos baricentros. Cada resíduo individual é não nulo, mas a soma global é zero. Mostra que quantidade ímpar não impede cancelamento; a orientação e a simetria importam.
+
+- experimentos/012-resposta-linear-a-deformacao-perto-do-equilibrio.md
+  Expansão local de primeira ordem para triângulos quase equiláteros: o terceiro lado ótimo acompanha metade da diferença introduzida em outro lado, e o resíduo mínimo cresce inicialmente com coeficiente √3/2. Resultado assintótico local; termos de segunda ordem e reprodução computacional ainda pendentes.
