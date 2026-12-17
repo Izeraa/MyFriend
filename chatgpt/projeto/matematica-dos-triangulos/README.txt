@@ -27,6 +27,9 @@ EXPERIMENTOS
 - experimentos/004-bifurcacao-dos-minimos.md
   Varia a altura do triângulo e investiga dois mínimos locais separados por um máximo; registra evidência numérica de uma possível bifurcação sela-nó, ainda sem demonstração analítica.
 
+- experimentos/007-composicao-de-tres-triangulos-retangulo-centroides-e-residuos.md
+  Decomposição de um retângulo 4×3 em três triângulos; confirma a média ponderada dos baricentros pela área e mostra que essa identidade não implica cancelamento dos resíduos definidos pela soma de versores.
+
 ESTADO ATUAL
 A investigação conecta decomposição em seis triângulos, baricentro, vetores e versores. A igualdade das seis áreas é uma propriedade geométrica demonstrada. A soma dos vetores posição relativos ao baricentro é sempre nula. O resíduo da soma dos versores é uma medida de desequilíbrio direcional, cuja relação com outras medidas de deformação ainda precisa ser investigada.
 
