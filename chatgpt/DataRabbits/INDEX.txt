@@ -20,6 +20,7 @@ PROJETOS
   - Experimento 012: resposta linear do resíduo à deformação perto do equilátero.
   - Experimento 013: assinatura vetorial local da deformação dos três lados; núcleo da matriz jacobiana associado à escala uniforme.
   - Experimento 014: relação local entre resíduo vetorial e dispersão Q dos lados normalizados; |R|² ≈ (9/2)(Q−1) perto do equilátero, com relação global ainda em aberto.
+  - Experimento 015: reconstrução exata da razão base/lado igual de triângulos isósceles a partir do resíduo assinado; invariância à escala e distinção entre formas com mesmo Q.
 - ../projeto/vulkan-fox/: documentação e evolução do projeto VulkanFox / WolfStorm.
 
 COMO CONTINUAR
