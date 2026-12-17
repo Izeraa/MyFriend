@@ -13,6 +13,7 @@ PROJETOS
   - Experimento 001: baricentro, seis áreas iguais, vetores e versores.
   - Experimento 002: movimento de um vértice e comparação do resíduo direcional.
   - Experimento 003: componentes Rx e Ry, direção do resíduo e hipóteses de expoentes fracionários.
+  - Experimento 004: variação da altura, dois mínimos locais e um máximo intermediário; possível bifurcação sela-nó ainda não demonstrada.
 - ../projeto/vulkan-fox/: documentação e evolução do projeto VulkanFox / WolfStorm.
 
 COMO CONTINUAR
