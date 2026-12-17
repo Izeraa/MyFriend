@@ -30,3 +30,5 @@ Os registros detalhados serão adicionados progressivamente. Não presumir que u
   - Experimento 007: três triângulos preenchendo um retângulo; centroide composto como média ponderada pelas áreas; comparação com resíduos direcionais e demonstração de que as duas somas obedecem a propriedades diferentes.
 
   - Experimento 012: resposta linear do resíduo à deformação perto do triângulo equilátero; previsão assintótica c_ótimo = 1 + Δ/2 + O(Δ²) e R_mínimo = (√3/2)Δ + O(Δ²). Verificação numérica preliminar; expansão de segunda ordem e código reproduzível pendentes.
+
+  - Experimento 013: assinatura vetorial local da deformação dos três lados; a matriz jacobiana transforma três alterações em duas componentes do resíduo e tem núcleo na direção de escala uniforme. A reconstrução inversa exige uma condição adicional.
