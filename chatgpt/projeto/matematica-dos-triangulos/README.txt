@@ -44,6 +44,8 @@ EXPERIMENTOS
   Busca numericamente dois triângulos escalenos não semelhantes com resíduos de mesmo módulo; mostra como uma rotação relativa permite cancelar os resíduos, registrando limites e questões abertas.
 - experimentos/017-direcoes-radiais-angulos-notaveis.md
   Constrói triângulos com direções radiais em ângulos notáveis e calcula resíduos exatos com √2 e √3; corrige a relação anteriormente afirmada para a soma dos ângulos absolutos.
+- experimentos/018-combinacoes-angulos-notaveis-fechamento-baricentro.md
+  Testa combinações de direções radiais notáveis, verifica o fechamento positivo do baricentro e calcula resíduos exatos; inclui uma configuração impossível.
 
 DIREÇÕES FUTURAS
 - futuras-aplicacoes-malhas-3d.md
