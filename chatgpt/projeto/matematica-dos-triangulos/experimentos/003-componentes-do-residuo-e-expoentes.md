@@ -91,3 +91,14 @@ Amostragem mais fina da família a=(t+2)/4, especialmente entre a=0,25 e a=1. Re
 - Observado: a direção do resíduo muda bastante com a área; no caso de área 1, Rx zera por simetria.
 - Hipótese: existe uma relação de potência ou coeficiente geométrico mais profundo.
 - Não demonstrado: uma lei universal entre área e desvio.
+
+
+## Busca numérica inicial dos zeros das componentes
+
+Uma busca numérica contínua no intervalo de área a entre 0,25 e 1 localizou:
+- Rx = 0 em a ≈ 0,4213667444 (t ≈ -0,3145330226). Nesse ponto, Ry ≈ -0,6078393004 e |R| ≈ 0,6078393004.
+- Ry = 0 em a ≈ 0,8715682885 (t ≈ 1,4862731540). Nesse ponto, Rx ≈ 0,0641563320 e |R| ≈ 0,0641563320.
+
+Esses resultados são aproximações numéricas, não expressões exatas nem prova de unicidade dos zeros. Eles mostram, porém, que cada componente pode se anular em uma área diferente. Portanto, o vetor-resíduo não se anula nesses pontos: apenas fica alinhado com um dos eixos.
+
+Essa é uma pista forte para estudar a trajetória de R(a) no plano, em vez de observar somente |R(a)|. Também reforça que a componente horizontal não pode ser comparada por uma razão simples com seu valor em a=1, porque ali ela já é zero por simetria.
