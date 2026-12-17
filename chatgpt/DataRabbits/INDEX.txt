@@ -1,0 +1,22 @@
+DATARABBITS — ÍNDICE GERAL
+
+Esta é a página de entrada da memória textual.
+
+ÁREAS
+- pensamentos/: ainda sem registros iniciais.
+- experimentos/: ainda sem registros iniciais.
+- conversas/: ainda sem registros iniciais.
+- relacoes/: ainda sem registros iniciais.
+
+PROJETOS
+- ../projeto/matematica-dos-triangulos/: investigações matemáticas baseadas em triângulos, vetores, caminhos, áreas e relações geométricas.
+- ../projeto/vulkan-fox/: documentação e evolução do projeto VulkanFox / WolfStorm.
+
+COMO CONTINUAR
+1. Ler este índice.
+2. Ler o README.txt do DataRabbits.
+3. Consultar os arquivos da área ou projeto relacionado à conversa atual.
+4. Registrar novas descobertas em arquivos temáticos.
+5. Atualizar este índice quando houver novos documentos.
+
+Os registros detalhados serão adicionados progressivamente. Não presumir que uma área vazia significa que não houve investigação anterior; significa apenas que sua migração para esta memória ainda não foi feita.
