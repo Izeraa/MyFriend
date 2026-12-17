@@ -102,3 +102,44 @@ Uma busca numérica contínua no intervalo de área a entre 0,25 e 1 localizou:
 Esses resultados são aproximações numéricas, não expressões exatas nem prova de unicidade dos zeros. Eles mostram, porém, que cada componente pode se anular em uma área diferente. Portanto, o vetor-resíduo não se anula nesses pontos: apenas fica alinhado com um dos eixos.
 
 Essa é uma pista forte para estudar a trajetória de R(a) no plano, em vez de observar somente |R(a)|. Também reforça que a componente horizontal não pode ser comparada por uma razão simples com seu valor em a=1, porque ali ela já é zero por simetria.
+
+
+## Experimento complementar — trajetória de R(a) no plano
+
+Foi feita uma amostragem da trajetória do vetor R(a) = (Rx(a), Ry(a)) para a entre 0,25 e 1,00, em passos de 0,05. Os pontos recalculados mostram uma curva que:
+- começa no terceiro quadrante em a=0,25;
+- cruza o eixo vertical (Rx=0) perto de a≈0,4213667;
+- segue pelo quarto quadrante;
+- cruza o eixo horizontal (Ry=0) perto de a≈0,8715683;
+- termina no eixo vertical positivo em a=1.
+
+O módulo |R(a)| diminui ao longo da maior parte do intervalo, aproxima-se da origem, atinge um mínimo numérico interior perto de a≈0,9013878 e depois volta a crescer até a=1. Uma minimização numérica encontrou:
+- a ≈ 0,9013878137;
+- Rx ≈ 0,0505715661;
+- Ry ≈ 0,0270650750;
+- |R| ≈ 0,0573585354;
+- direção ≈ 28,155°.
+
+O vetor-resíduo não chega à origem nesse mínimo: há um desequilíbrio residual não nulo. O ponto é uma aproximação numérica, não uma solução exata nem uma prova analítica de mínimo global.
+
+A trajetória evidencia que o resíduo muda tanto de direção quanto de intensidade. A componente Rx atinge um máximo positivo interior e depois diminui até zero em a=1; Ry cresce de valores negativos, cruza zero e termina positivo. Isso torna inadequado resumir todo o fenômeno por uma única regra de três entre área e módulo.
+
+Amostragem usada para o gráfico (a, Rx, Ry):
+(0,25; -0,259893; -0,812680)
+(0,30; -0,174488; -0,768986)
+(0,35; -0,094568; -0,710301)
+(0,40; -0,025440; -0,640184)
+(0,45; 0,029960; -0,563121)
+(0,50; 0,070928; -0,483367)
+(0,55; 0,098309; -0,404281)
+(0,60; 0,113754; -0,328157)
+(0,65; 0,119156; -0,256368)
+(0,70; 0,116339; -0,189603)
+(0,75; 0,106906; -0,128102)
+(0,80; 0,092205; -0,071831)
+(0,85; 0,073345; -0,020605)
+(0,90; 0,051225; 0,025841)
+(0,95; 0,026577; 0,067801)
+(1,00; 0; 0,105573)
+
+Nota de precisão: a amostragem é numérica. As posições dos cruzamentos e do mínimo devem ser refinadas ou demonstradas analiticamente antes de serem tratadas como valores exatos.
