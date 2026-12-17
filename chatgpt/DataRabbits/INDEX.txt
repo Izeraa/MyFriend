@@ -23,6 +23,7 @@ PROJETOS
   - Experimento 015: reconstrução exata da razão base/lado igual de triângulos isósceles a partir do resíduo assinado; invariância à escala e distinção entre formas com mesmo Q.
   - Experimento 016: dois triângulos escalenos não semelhantes com resíduos de mesmo módulo; rotação relativa para cancelamento vetorial, obtida numericamente.
   - Experimento 017: direções radiais em ângulos notáveis; exemplos exatos com √2 e √3 e correção da relação entre ângulos absolutos.
+  - Experimento 018: combinações de direções radiais notáveis, condição de fechamento do baricentro e exemplos exatos, incluindo um caso impossível.
   - Direção futura: possíveis aplicações dos resíduos em malhas triangulares 3D; a investigação atual permanece focada nos triângulos.
   - Contexto técnico: técnicas usadas em malhas triangulares 3D, incluindo coordenadas baricêntricas, normais, Laplaciano cotangente, critérios de qualidade e robustez numérica; hipóteses e experimentos comparativos ainda em aberto.
 - ../projeto/vulkan-fox/: documentação e evolução do projeto VulkanFox / WolfStorm.
