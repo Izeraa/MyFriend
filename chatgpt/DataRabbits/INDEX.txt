@@ -14,6 +14,12 @@ PROJETOS
   - Experimento 002: movimento de um vértice e comparação do resíduo direcional.
   - Experimento 003: componentes Rx e Ry, direção do resíduo e hipóteses de expoentes fracionários.
   - Experimento 004: variação da altura, dois mínimos locais e um máximo intermediário; possível bifurcação sela-nó ainda não demonstrada.
+  - Experimento 005: agrupamento de triângulos congruentes, composição dos resíduos vetoriais, comutatividade/associatividade e Lei dos Cossenos.
+  - Experimento 006: três triângulos congruentes rotacionados por 120°; resíduos individuais não nulos com cancelamento global.
+  - Experimento 007: decomposição de retângulo em três triângulos; centroide composto e comparação com resíduos direcionais.
+  - Experimento 012: resposta linear do resíduo à deformação perto do equilátero.
+  - Experimento 013: assinatura vetorial local da deformação dos três lados; núcleo da matriz jacobiana associado à escala uniforme.
+  - Experimento 014: relação local entre resíduo vetorial e dispersão Q dos lados normalizados; |R|² ≈ (9/2)(Q−1) perto do equilátero, com relação global ainda em aberto.
 - ../projeto/vulkan-fox/: documentação e evolução do projeto VulkanFox / WolfStorm.
 
 COMO CONTINUAR
@@ -24,11 +30,3 @@ COMO CONTINUAR
 5. Atualizar este índice quando houver novos documentos.
 
 Os registros detalhados serão adicionados progressivamente. Não presumir que uma área vazia significa que não houve investigação anterior; significa apenas que sua migração para esta memória ainda não foi feita.
-  - Experimento 005: agrupamento de triângulos congruentes, composição dos resíduos vetoriais, comutatividade/associatividade e Lei dos Cossenos; preservar orientação e conferir soma em pares com componentes cartesianas.
-  - Experimento 006: três triângulos congruentes rotacionados por 120°; resíduos individuais não nulos com cancelamento global. Contraexemplo à hipótese de que quantidade ímpar necessariamente deixa resíduo.
-
-  - Experimento 007: três triângulos preenchendo um retângulo; centroide composto como média ponderada pelas áreas; comparação com resíduos direcionais e demonstração de que as duas somas obedecem a propriedades diferentes.
-
-  - Experimento 012: resposta linear do resíduo à deformação perto do triângulo equilátero; previsão assintótica c_ótimo = 1 + Δ/2 + O(Δ²) e R_mínimo = (√3/2)Δ + O(Δ²). Verificação numérica preliminar; expansão de segunda ordem e código reproduzível pendentes.
-
-  - Experimento 013: assinatura vetorial local da deformação dos três lados; a matriz jacobiana transforma três alterações em duas componentes do resíduo e tem núcleo na direção de escala uniforme. A reconstrução inversa exige uma condição adicional.
