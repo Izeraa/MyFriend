@@ -33,3 +33,5 @@ A investigação conecta decomposição em seis triângulos, baricentro, vetores
 A variação da altura revelou uma estrutura mais rica para a função módulo do resíduo: podem existir dois mínimos locais e um máximo entre eles. A possível bifurcação perto de h≈1,07105 permanece como hipótese numérica a verificar. A condição exata h=2√3 refere-se ao cancelamento do resíduo na extremidade isósceles a=1 e é um fenômeno distinto.
 - experimentos/005-composicao-vetorial-congruencia-lei-dos-cossenos.md
   Agrupamento de triângulos congruentes em grupos diferentes; resíduos individuais dos versores; soma vetorial comutativa e associativa; composição em pares pela Lei dos Cossenos; preservação de orientação e distinção entre módulo e vetor completo. Método proposto, com hipóteses e questões em aberto.
+- experimentos/006-tres-triangulos-congruentes-rotacoes-120.md
+  Teste com três cópias congruentes de um triângulo escaleno, rotacionadas em 0°, 120° e 240° em torno dos baricentros. Cada resíduo individual é não nulo, mas a soma global é zero. Mostra que quantidade ímpar não impede cancelamento; a orientação e a simetria importam.
