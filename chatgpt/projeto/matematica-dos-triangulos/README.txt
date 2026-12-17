@@ -42,6 +42,8 @@ EXPERIMENTOS
   Deriva a fórmula exata do resíduo assinado de um triângulo isósceles e sua inversão para recuperar a razão base/lado igual; demonstra a invariância à escala e compara formas com mesmo Q.
 - experimentos/016-dois-escalenos-residuos-mesmo-modulo-cancelamento.md
   Busca numericamente dois triângulos escalenos não semelhantes com resíduos de mesmo módulo; mostra como uma rotação relativa permite cancelar os resíduos, registrando limites e questões abertas.
+- experimentos/017-direcoes-radiais-angulos-notaveis.md
+  Constrói triângulos com direções radiais em ângulos notáveis e calcula resíduos exatos com √2 e √3; corrige a relação anteriormente afirmada para a soma dos ângulos absolutos.
 
 DIREÇÕES FUTURAS
 - futuras-aplicacoes-malhas-3d.md
