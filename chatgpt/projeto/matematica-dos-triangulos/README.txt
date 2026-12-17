@@ -37,6 +37,8 @@ EXPERIMENTOS
 - experimentos/013-assinatura-vetorial-deformacao-tres-lados.md
   Linearização do resíduo perto do equilátero para alterações simultâneas nos três lados; matriz jacobiana de posto 2, núcleo associado à mudança de escala e interpretação inversa com um parâmetro livre.
 - experimentos/014-relacao-local-residuo-dispersao.md
+- experimentos/015-reconstrucao-exata-isosceles-pelo-residuo.md
+  Deriva a fórmula exata do resíduo assinado de um triângulo isósceles e sua inversão para recuperar a razão base/lado igual; demonstra a invariância à escala e compara formas com mesmo Q.
   Define a dispersão Q dos lados normalizados e demonstra a relação assintótica local |R|² ≈ (9/2)(Q−1) perto do equilátero. Separa identidades exatas de aproximações locais e registra questões sobre correções de ordem superior e unicidade da assinatura.
 
 ESTADO ATUAL
