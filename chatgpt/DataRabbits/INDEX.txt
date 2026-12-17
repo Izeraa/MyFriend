@@ -25,3 +25,4 @@ COMO CONTINUAR
 
 Os registros detalhados serão adicionados progressivamente. Não presumir que uma área vazia significa que não houve investigação anterior; significa apenas que sua migração para esta memória ainda não foi feita.
   - Experimento 005: agrupamento de triângulos congruentes, composição dos resíduos vetoriais, comutatividade/associatividade e Lei dos Cossenos; preservar orientação e conferir soma em pares com componentes cartesianas.
+  - Experimento 006: três triângulos congruentes rotacionados por 120°; resíduos individuais não nulos com cancelamento global. Contraexemplo à hipótese de que quantidade ímpar necessariamente deixa resíduo.
