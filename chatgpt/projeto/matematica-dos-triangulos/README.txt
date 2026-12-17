@@ -31,3 +31,5 @@ ESTADO ATUAL
 A investigação conecta decomposição em seis triângulos, baricentro, vetores e versores. A igualdade das seis áreas é uma propriedade geométrica demonstrada. A soma dos vetores posição relativos ao baricentro é sempre nula. O resíduo da soma dos versores é uma medida de desequilíbrio direcional, cuja relação com outras medidas de deformação ainda precisa ser investigada.
 
 A variação da altura revelou uma estrutura mais rica para a função módulo do resíduo: podem existir dois mínimos locais e um máximo entre eles. A possível bifurcação perto de h≈1,07105 permanece como hipótese numérica a verificar. A condição exata h=2√3 refere-se ao cancelamento do resíduo na extremidade isósceles a=1 e é um fenômeno distinto.
+- experimentos/005-composicao-vetorial-congruencia-lei-dos-cossenos.md
+  Agrupamento de triângulos congruentes em grupos diferentes; resíduos individuais dos versores; soma vetorial comutativa e associativa; composição em pares pela Lei dos Cossenos; preservação de orientação e distinção entre módulo e vetor completo. Método proposto, com hipóteses e questões em aberto.
