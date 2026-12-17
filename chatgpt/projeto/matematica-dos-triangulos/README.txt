@@ -19,7 +19,9 @@ Preservar os experimentos em sua ordem lógica, incluindo tentativas inconclusiv
 
 EXPERIMENTOS
 - experimentos/001-baricentro-seis-areas-vetores.md
-  Demonstração com um triângulo escaleno: seis áreas iguais, soma dos vetores do baricentro aos vértices igual a zero e soma dos versores geralmente não nula.
+  Triângulo escaleno: seis áreas iguais, soma dos vetores do baricentro aos vértices igual a zero e soma dos versores geralmente não nula.
+- experimentos/002-movimento-de-um-vertice.md
+  Movimento de C=(4,0) para C=(5,0): recalcula baricentro, vetores, versores, resíduo direcional e seis áreas.
 
 ESTADO ATUAL
-A investigação começou a conectar decomposição em seis triângulos, baricentro, vetores e versores. A igualdade das seis áreas é uma propriedade geométrica demonstrada; a interpretação do resíduo dos versores como medida de assimetria direcional é uma linha de investigação, ainda sem equivalência demonstrada com erro de área.
+A investigação conecta decomposição em seis triângulos, baricentro, vetores e versores. A igualdade das seis áreas é uma propriedade geométrica demonstrada. A soma dos vetores posição relativos ao baricentro é sempre nula. O resíduo da soma dos versores é uma medida de desequilíbrio direcional, cuja relação com outras medidas de deformação ainda precisa ser investigada.
