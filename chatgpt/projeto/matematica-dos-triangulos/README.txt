@@ -40,6 +40,8 @@ EXPERIMENTOS
   Relação local entre resíduo vetorial e dispersão Q dos lados normalizados; |R|² ≈ (9/2)(Q−1) perto do equilátero, com relação global ainda em aberto.
 - experimentos/015-reconstrucao-exata-isosceles-pelo-residuo.md
   Deriva a fórmula exata do resíduo assinado de um triângulo isósceles e sua inversão para recuperar a razão base/lado igual; demonstra a invariância à escala e compara formas com mesmo Q.
+- experimentos/016-dois-escalenos-residuos-mesmo-modulo-cancelamento.md
+  Busca numericamente dois triângulos escalenos não semelhantes com resíduos de mesmo módulo; mostra como uma rotação relativa permite cancelar os resíduos, registrando limites e questões abertas.
 
 DIREÇÕES FUTURAS
 - futuras-aplicacoes-malhas-3d.md
