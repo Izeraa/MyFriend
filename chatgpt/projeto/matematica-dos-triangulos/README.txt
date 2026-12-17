@@ -41,6 +41,10 @@ EXPERIMENTOS
   Deriva a fórmula exata do resíduo assinado de um triângulo isósceles e sua inversão para recuperar a razão base/lado igual; demonstra a invariância à escala e compara formas com mesmo Q.
   Define a dispersão Q dos lados normalizados e demonstra a relação assintótica local |R|² ≈ (9/2)(Q−1) perto do equilátero. Separa identidades exatas de aproximações locais e registra questões sobre correções de ordem superior e unicidade da assinatura.
 
+DIREÇÕES FUTURAS
+- futuras-aplicacoes-malhas-3d.md
+  Registra como direção futura a possível aplicação dos resíduos em malhas triangulares 3D. O escopo atual permanece concentrado nos triângulos.
+
 ESTADO ATUAL
 A investigação conecta decomposição em triângulos, baricentro, vetores e versores. A soma dos vetores posição relativos ao baricentro é sempre nula, enquanto o resíduo da soma dos versores mede um desequilíbrio direcional.
 
