@@ -24,3 +24,4 @@ COMO CONTINUAR
 5. Atualizar este índice quando houver novos documentos.
 
 Os registros detalhados serão adicionados progressivamente. Não presumir que uma área vazia significa que não houve investigação anterior; significa apenas que sua migração para esta memória ainda não foi feita.
+  - Experimento 005: agrupamento de triângulos congruentes, composição dos resíduos vetoriais, comutatividade/associatividade e Lei dos Cossenos; preservar orientação e conferir soma em pares com componentes cartesianas.
