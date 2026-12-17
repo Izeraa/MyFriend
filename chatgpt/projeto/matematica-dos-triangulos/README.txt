@@ -26,21 +26,22 @@ EXPERIMENTOS
   Compara áreas 0,25, 0,5 e 1; separa Rx, Ry, intensidade e direção do resíduo; testa a hipótese de expoente fracionário e registra por que dois pontos não bastam para confirmar uma lei de potência.
 - experimentos/004-bifurcacao-dos-minimos.md
   Varia a altura do triângulo e investiga dois mínimos locais separados por um máximo; registra evidência numérica de uma possível bifurcação sela-nó, ainda sem demonstração analítica.
-
-- experimentos/007-composicao-de-tres-triangulos-retangulo-centroides-e-residuos.md
-  Decomposição de um retângulo 4×3 em três triângulos; confirma a média ponderada dos baricentros pela área e mostra que essa identidade não implica cancelamento dos resíduos definidos pela soma de versores.
-
-ESTADO ATUAL
-A investigação conecta decomposição em seis triângulos, baricentro, vetores e versores. A igualdade das seis áreas é uma propriedade geométrica demonstrada. A soma dos vetores posição relativos ao baricentro é sempre nula. O resíduo da soma dos versores é uma medida de desequilíbrio direcional, cuja relação com outras medidas de deformação ainda precisa ser investigada.
-
-A variação da altura revelou uma estrutura mais rica para a função módulo do resíduo: podem existir dois mínimos locais e um máximo entre eles. A possível bifurcação perto de h≈1,07105 permanece como hipótese numérica a verificar. A condição exata h=2√3 refere-se ao cancelamento do resíduo na extremidade isósceles a=1 e é um fenômeno distinto.
 - experimentos/005-composicao-vetorial-congruencia-lei-dos-cossenos.md
-  Agrupamento de triângulos congruentes em grupos diferentes; resíduos individuais dos versores; soma vetorial comutativa e associativa; composição em pares pela Lei dos Cossenos; preservação de orientação e distinção entre módulo e vetor completo. Método proposto, com hipóteses e questões em aberto.
+  Agrupamento de triângulos congruentes em grupos diferentes; resíduos individuais dos versores; soma vetorial comutativa e associativa; composição em pares pela Lei dos Cossenos; preservação de orientação e distinção entre módulo e vetor completo.
 - experimentos/006-tres-triangulos-congruentes-rotacoes-120.md
-  Teste com três cópias congruentes de um triângulo escaleno, rotacionadas em 0°, 120° e 240° em torno dos baricentros. Cada resíduo individual é não nulo, mas a soma global é zero. Mostra que quantidade ímpar não impede cancelamento; a orientação e a simetria importam.
-
+  Teste com três cópias congruentes de um triângulo escaleno, rotacionadas em 0°, 120° e 240°. Cada resíduo individual é não nulo, mas a soma global é zero.
+- experimentos/007-composicao-de-tres-triangulos-retangulo-centroides-e-residuos.md
+  Decomposição de um retângulo 4×3 em três triângulos; confirma a média ponderada dos baricentros pela área e mostra que essa identidade não implica cancelamento dos resíduos.
 - experimentos/012-resposta-linear-a-deformacao-perto-do-equilibrio.md
-  Expansão local de primeira ordem para triângulos quase equiláteros: o terceiro lado ótimo acompanha metade da diferença introduzida em outro lado, e o resíduo mínimo cresce inicialmente com coeficiente √3/2. Resultado assintótico local; termos de segunda ordem e reprodução computacional ainda pendentes.
-
+  Expansão local de primeira ordem para triângulos quase equiláteros; previsão assintótica do terceiro lado ótimo e do resíduo mínimo.
 - experimentos/013-assinatura-vetorial-deformacao-tres-lados.md
   Linearização do resíduo perto do equilátero para alterações simultâneas nos três lados; matriz jacobiana de posto 2, núcleo associado à mudança de escala e interpretação inversa com um parâmetro livre.
+- experimentos/014-relacao-local-residuo-dispersao.md
+  Define a dispersão Q dos lados normalizados e demonstra a relação assintótica local |R|² ≈ (9/2)(Q−1) perto do equilátero. Separa identidades exatas de aproximações locais e registra questões sobre correções de ordem superior e unicidade da assinatura.
+
+ESTADO ATUAL
+A investigação conecta decomposição em triângulos, baricentro, vetores e versores. A soma dos vetores posição relativos ao baricentro é sempre nula, enquanto o resíduo da soma dos versores mede um desequilíbrio direcional.
+
+A linearização perto do equilátero fornece uma assinatura vetorial local da deformação. O Experimento 014 acrescenta a dispersão quadrática Q, uma medida exata dos lados normalizados. Perto do equilátero, |R|² ≈ (9/2)(Q−1) na ordem dominante. A relação global, as correções de ordem superior e a capacidade de identificar unicamente a forma permanecem em investigação.
+
+Preservar a distinção entre resultados demonstrados, resultados numéricos e hipóteses.
