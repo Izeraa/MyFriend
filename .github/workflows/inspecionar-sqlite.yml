@@ -1,0 +1,56 @@
+name: Inspecionar pacotes SQLite
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar repositório
+        uses: actions/checkout@v4
+
+      - name: Conferir e inventariar os ZIPs
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p chatgpt/docs
+          report="chatgpt/docs/manifest-pacotes-sqlite.txt"
+          {
+            echo "INVENTÁRIO DOS PACOTES SQLITE"
+            echo "Gerado automaticamente pelo GitHub Actions."
+            echo
+            for archive in sqlite-src-3550000.zip rusqlite-0.44.0.zip; do
+              echo "=================================================="
+              echo "PACOTE: $archive"
+              echo "=================================================="
+              if [[ ! -f "$archive" ]]; then
+                echo "ERRO: arquivo não encontrado."
+                echo
+                continue
+              fi
+              echo "Tamanho: $(du -h "$archive" | cut -f1)"
+              echo "SHA-256: $(sha256sum "$archive" | cut -d' ' -f1)"
+              echo
+              echo "Primeiros 250 caminhos:"
+              unzip -Z1 "$archive" | sed -n '1,250p'
+              echo
+              echo "Total de entradas: $(unzip -Z1 "$archive" | wc -l)"
+              echo
+            done
+          } > "$report"
+
+      - name: Salvar inventário no repositório
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add chatgpt/docs/manifest-pacotes-sqlite.txt
+          if git diff --cached --quiet; then
+            echo "O inventário não mudou."
+          else
+            git commit -m "docs: inventariar pacotes SQLite"
+            git push
+          fi
