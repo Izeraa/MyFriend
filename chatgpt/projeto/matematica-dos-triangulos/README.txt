@@ -24,6 +24,10 @@ EXPERIMENTOS
   Movimento de C=(4,0) para C=(5,0): recalcula baricentro, vetores, versores, resíduo direcional e seis áreas.
 - experimentos/003-componentes-do-residuo-e-expoentes.md
   Compara áreas 0,25, 0,5 e 1; separa Rx, Ry, intensidade e direção do resíduo; testa a hipótese de expoente fracionário e registra por que dois pontos não bastam para confirmar uma lei de potência.
+- experimentos/004-bifurcacao-dos-minimos.md
+  Varia a altura do triângulo e investiga dois mínimos locais separados por um máximo; registra evidência numérica de uma possível bifurcação sela-nó, ainda sem demonstração analítica.
 
 ESTADO ATUAL
 A investigação conecta decomposição em seis triângulos, baricentro, vetores e versores. A igualdade das seis áreas é uma propriedade geométrica demonstrada. A soma dos vetores posição relativos ao baricentro é sempre nula. O resíduo da soma dos versores é uma medida de desequilíbrio direcional, cuja relação com outras medidas de deformação ainda precisa ser investigada.
+
+A variação da altura revelou uma estrutura mais rica para a função módulo do resíduo: podem existir dois mínimos locais e um máximo entre eles. A possível bifurcação perto de h≈1,07105 permanece como hipótese numérica a verificar. A condição exata h=2√3 refere-se ao cancelamento do resíduo na extremidade isósceles a=1 e é um fenômeno distinto.
