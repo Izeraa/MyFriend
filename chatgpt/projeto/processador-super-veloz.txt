@@ -88,3 +88,90 @@ The central question to preserve is:
 Could a triangular modular topology provide more elegant and adaptable routes for data and instructions, allowing a processor to choose better execution paths and use parallelism more effectively?
 
 The goal is to test the idea rigorously, preserve both positive and negative results, and avoid confusing geometric possibility with proven hardware performance.
+
+
+SECOND RESEARCH TRACK: HETEROGENEOUS PROCESSOR INTERCONNECTS
+
+Motivation
+
+The next investigation moves from counting routes in an abstract graph toward a more processor-like question: can a network topology help different kinds of processing units communicate at the same time with less waiting?
+
+Modern computing systems may combine general-purpose CPU cores, GPUs, NPUs, memory controllers, and other specialized accelerators. The proposed triangular topology is not intended to replace these units. The exploratory idea is to investigate whether a modular interconnect could connect heterogeneous units in a flexible way.
+
+This is a research direction, not a claim that current processors use or need triangular interconnects.
+
+Initial comparison
+
+The first controlled toy experiment should compare three network organizations:
+
+1. Shared bus
+   All participating units use a shared communication resource. If the model allows only one transfer at a time, competing requests must wait for arbitration.
+
+2. Square mesh
+   Units are connected through a regular grid of links and, where appropriate, routers. Separate transfers may proceed simultaneously when their routes use independent links and resources.
+
+3. Triangulated network
+   Begin with a clearly defined square-based graph and add specified diagonal links, or define a regular triangular mesh for a larger network. Do not use the label "triangular mesh" for every graph that merely contains one diagonal.
+
+Example workload
+
+Use four logical endpoints:
+- CPU: sends work or data to the NPU.
+- GPU: accesses memory.
+- NPU: receives the CPU transfer.
+- MEM: serves the GPU request.
+
+Ask whether the CPU-to-NPU transfer and GPU-to-memory transfer can proceed simultaneously. Record:
+- whether the routes share a link or communication resource;
+- how many cycles each transfer takes;
+- how long either request waits;
+- whether arbitration or routing decisions are needed;
+- whether one transfer blocks the other.
+
+A simple first model may assign each link a capacity of one transfer per cycle. State whether links are full-duplex or half-duplex. For the shared bus, explicitly define its capacity and arbitration rule. These assumptions are simplifications, not physical timing predictions.
+
+Fair-comparison rules
+
+To avoid giving one topology an unfair advantage:
+- use the same four endpoints and the same two communication requests;
+- give every link an explicit bandwidth and latency;
+- state whether the topologies have the same number of links or compare them at an equivalent wiring/area budget;
+- define full-duplex or half-duplex behavior;
+- specify the routing policy (fixed routes or adaptive routing);
+- count link use and resource conflicts cycle by cycle;
+- keep workload and data volume identical across tests.
+
+Measurements
+
+The first experiment should record:
+- number of simultaneous transfers;
+- total cycles until both transfers finish;
+- waiting time for each transfer;
+- link utilization and contention;
+- number of links required.
+
+Later, more realistic models should include:
+- physical link length and signal delay;
+- router and switch delay;
+- bandwidth and packet size;
+- energy per transfer;
+- silicon area and wiring resources;
+- heat and power constraints;
+- failures of links or nodes;
+- traffic patterns with more than two simultaneous requests.
+
+Important cautions
+
+More links can create more opportunities for parallel communication, but they also consume routing resources, area, and power. A triangular arrangement does not automatically provide adaptive routing; that requires routing logic and a policy. Two transfers can still contend if their selected routes share a link, router, memory port, or other limited resource.
+
+A result from this toy model can show that a particular graph supports simultaneous transfers under stated assumptions. It cannot, by itself, establish that a real processor would be faster.
+
+Next experimental question
+
+Under the same workload and clearly stated resource assumptions, does a triangulated interconnect allow CPU-to-NPU communication and GPU-to-memory access to overlap more effectively than a shared bus or square mesh?
+
+The experiment should preserve negative results as carefully as positive ones. If the triangular graph needs substantially more links to achieve an advantage, that cost must be reported rather than hidden.
+
+STATUS OF THIS TRACK
+
+Exploratory. No complete NoC design, routing algorithm, RTL implementation, physical-design result, timing closure, power estimate, or fabricated chip has been produced. The next step is a small, reproducible graph-and-cycle simulation before making hardware-performance claims.
