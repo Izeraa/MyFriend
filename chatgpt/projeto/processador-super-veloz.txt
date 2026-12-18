@@ -175,3 +175,66 @@ The experiment should preserve negative results as carefully as positive ones. I
 STATUS OF THIS TRACK
 
 Exploratory. No complete NoC design, routing algorithm, RTL implementation, physical-design result, timing closure, power estimate, or fabricated chip has been produced. The next step is a small, reproducible graph-and-cycle simulation before making hardware-performance claims.
+
+---
+
+## Geometry-Dependent Physical Properties
+
+### New research direction
+
+The investigation now considers not only the geometric arrangement of processor components and communication routes, but also whether geometry can change the physical behavior of semiconductor structures and interconnections.
+
+This is a separate research direction from network topology. It must be tested independently before any connection between the two is claimed.
+
+### Research question
+
+Could geometric arrangements of semiconductor structures and interconnections produce useful electrical, magnetic, electromagnetic, optical, or thermal properties that are difficult to achieve with conventional layouts?
+
+### Relevant established fields
+
+The following fields demonstrate that geometry can influence physical behavior:
+
+- **Semiconductor device geometry:** transistor structures such as FinFETs use three-dimensional geometry to improve electrostatic control of the channel.
+- **Photonic crystals:** periodic geometric structures can control the propagation of selected optical frequencies.
+- **Nanomagnetism:** shape and dimensions can influence magnetic anisotropy, stable magnetization states, and switching behavior.
+- **Metamaterials:** engineered subwavelength structures can produce electromagnetic responses not ordinarily found in the bulk constituent materials.
+- **Thermal engineering:** geometry and material interfaces affect heat spreading, thermal resistance, and hot-spot formation.
+- **Interconnect engineering:** conductor geometry, spacing, dielectric materials, and return paths affect resistance, capacitance, inductance, coupling, and signal integrity.
+
+These examples establish that geometry can matter physically. They do **not** establish that triangular layouts are inherently superior or that a triangular processor would gain new capabilities.
+
+### Candidate properties to investigate
+
+1. Electrical: resistance, capacitance, inductance, leakage, and signal integrity.
+2. Magnetic: shape anisotropy, magnetic coupling, and interference.
+3. Electromagnetic: propagation, resonance, crosstalk, and field confinement.
+4. Optical: light guiding and possible photonic communication between components.
+5. Thermal: heat distribution, thermal resistance, and hot spots.
+6. Quantum-scale effects: geometry-dependent confinement and electronic states, where device dimensions make such effects relevant.
+
+### Experimental approach
+
+Compare triangular, rectangular, circular, and other relevant geometries while controlling:
+
+- material composition and layer thickness;
+- device dimensions and feature scale;
+- operating voltage, frequency, and temperature;
+- conductor cross-section and total conductor length;
+- spacing, dielectric environment, and boundary conditions;
+- fabrication constraints and tolerances.
+
+Use analytical models and suitable simulations first, then seek experimental validation where feasible. Measure the relevant physical quantities rather than assuming that visual shape predicts performance.
+
+### Important distinction
+
+Two questions must remain separate:
+
+- **Computational geometry:** how components are arranged and how data moves between them.
+- **Physical geometry:** how the shape, dimensions, materials, and arrangement affect electrical, magnetic, electromagnetic, optical, and thermal behavior.
+
+A future design may combine both, but any claimed benefit must be demonstrated with controlled comparisons.
+
+### Current status
+
+Exploratory hypothesis and research direction. The cited physical phenomena are established areas of science and engineering; any advantage from a triangular processor layout remains unproven. No new processor capability, performance gain, or fabrication advantage is claimed at this stage.
+
