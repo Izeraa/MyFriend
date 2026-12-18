@@ -18,6 +18,8 @@ CONTINUIDADE
 Preservar os experimentos em sua ordem lógica, incluindo tentativas inconclusivas, correções e ideias substituídas. Relacionar os registros desta pasta aos arquivos de ../../DataRabbits/ quando apropriado.
 
 EXPERIMENTOS
+- experimentos/019-colisao-vetor-residuo-comparacao-Q.md
+  Constrói um triângulo isósceles e um escaleno com o mesmo vetor-resíduo (0,5; 0); compara Q após normalizar o perímetro e mostra que Q distingue este par específico, sem provar unicidade da assinatura (Rx,Ry,Q).
 - experimentos/001-baricentro-seis-areas-vetores.md
   Triângulo escaleno: seis áreas iguais, soma dos vetores do baricentro aos vértices igual a zero e soma dos versores geralmente não nula.
 - experimentos/002-movimento-de-um-vertice.md
@@ -56,6 +58,6 @@ DIREÇÕES FUTURAS
 ESTADO ATUAL
 A investigação conecta decomposição em triângulos, baricentro, vetores e versores. A soma dos vetores posição relativos ao baricentro é sempre nula, enquanto o resíduo da soma dos versores mede um desequilíbrio direcional.
 
-A linearização perto do equilátero fornece uma assinatura vetorial local da deformação. O Experimento 014 acrescenta a dispersão quadrática Q, uma medida exata dos lados normalizados. Perto do equilátero, |R|² ≈ (9/2)(Q−1) na ordem dominante. A relação global, as correções de ordem superior e a capacidade de identificar unicamente a forma permanecem em investigação.
+A linearização perto do equilátero fornece uma assinatura vetorial local da deformação. O Experimento 014 acrescenta a dispersão quadrática Q, uma medida exata dos lados normalizados. Perto do equilátero, |R|² ≈ (9/2)(Q−1) na ordem dominante. O Experimento 019 constrói dois triângulos não congruentes com o mesmo vetor-resíduo e mostra que Q distingue esse par específico. A capacidade de identificar unicamente a forma com a assinatura (Rx,Ry,Q) permanece em investigação.
 
 Preservar a distinção entre resultados demonstrados, resultados numéricos e hipóteses.
