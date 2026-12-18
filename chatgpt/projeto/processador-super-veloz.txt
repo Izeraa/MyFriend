@@ -1,0 +1,90 @@
+SUPER-FAST PROCESSOR
+Exploratory Research Note
+Status: Early hypothesis — not a demonstrated architecture
+
+PURPOSE
+
+This note records an exploratory idea about whether a processor architecture built from triangular modules could offer more flexible and efficient routes for moving data and instructions.
+
+The idea is intentionally separate from the ongoing mathematical investigation of triangle residues. It is also separate from the geometric wafer-packing experiment. These subjects may eventually inform one another, but no connection has been established.
+
+CORE IDEA
+
+A processor's performance is not determined only by how many logic units it contains. It also depends on how operations are organized, which operations can run in parallel, how data moves between units, and how much delay or energy communication requires.
+
+The hypothesis is that a modular triangular arrangement could provide alternative physical routes between processing units. A routing system might select a suitable route dynamically, for example avoiding a congested or faulty connection.
+
+More available routes might make it easier to:
+- avoid communication bottlenecks;
+- route data around failed links or unavailable modules;
+- distribute independent operations across different units;
+- support parallel execution;
+- reorganize modules into larger functional groups.
+
+The broader question is not simply whether a triangular network has more paths. It is whether those paths can help the processor perform the same work with lower latency, lower energy, better fault tolerance, or greater useful parallelism.
+
+IMPORTANT DISTINCTIONS
+
+1. Physical topology:
+   The geometric arrangement of modules and their connections.
+
+2. Routing:
+   The choice of a path through the network to move data.
+
+3. Algorithm:
+   The sequence and dependency structure of the operations needed to solve a problem.
+
+4. Execution architecture:
+   The hardware and control mechanisms that schedule operations and execute independent work.
+
+A geometric layout with more paths does not automatically produce a faster algorithm. Extra routes can also require more wires, switches, area, power, and control logic. An algorithm can be made faster by reducing dependencies or exposing parallel work, even when the physical topology remains unchanged.
+
+INITIAL TOY MODEL
+
+A small comparison was explored using four nodes:
+- Square network: AB, BD, AC, CD.
+- Triangulated network: AB, BD, AC, CD, BC.
+
+With A as source and D as destination, counting simple paths (paths that do not repeat nodes):
+- The square network has two paths: A-B-D and A-C-D.
+- The triangulated network has four paths: A-B-D, A-C-D, A-B-C-D, and A-C-B-D.
+
+This toy example shows that adding a diagonal can increase the number of available routes. It does not prove that a triangular processor is faster. The networks have different numbers of links, and this small graph is not a physical chip design.
+
+A larger 3-by-3 comparison was also discussed as an exploratory exercise. Any numerical results from that exercise should be independently reproduced and checked before being treated as research results.
+
+QUESTIONS TO INVESTIGATE
+
+1. For equal numbers of processing modules, how many useful routes exist in square and triangular topologies?
+2. How does the number of routes grow as the network becomes larger?
+3. What happens when one link or one module fails?
+4. Can the network route around congestion or failed links?
+5. Does the topology reduce average communication distance or total communication time?
+6. Can independent operations be scheduled in parallel more effectively?
+7. What are the costs in wire length, switches, silicon area, energy, heat, and control complexity?
+8. Can triangular modules be grouped into squares, rhombi, hexagons, or other larger units without losing routing flexibility?
+
+PROPOSED EXPERIMENT METHOD
+
+Compare square and triangular networks under controlled conditions:
+- use the same number of processing nodes;
+- state clearly whether the number of links is equal or allowed to differ;
+- define whether links are bidirectional;
+- assign explicit costs to links, including physical length when appropriate;
+- count simple paths separately from shortest paths;
+- measure shortest-path length and average route length;
+- simulate link failures and node failures;
+- introduce traffic loads to measure congestion;
+- only then consider execution scheduling and algorithmic speed.
+
+For processor-level claims, use the same workload and the same logic operations in both architectures. Measure end-to-end latency, throughput, energy, and area rather than assuming that more routes mean better performance.
+
+CURRENT STATUS
+
+This is an exploratory hypothesis, not a completed design and not evidence of a faster processor. No silicon implementation, physical layout, timing analysis, power analysis, or fabrication study has been completed.
+
+The central question to preserve is:
+
+Could a triangular modular topology provide more elegant and adaptable routes for data and instructions, allowing a processor to choose better execution paths and use parallelism more effectively?
+
+The goal is to test the idea rigorously, preserve both positive and negative results, and avoid confusing geometric possibility with proven hardware performance.
