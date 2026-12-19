@@ -29,6 +29,7 @@ PROJETOS
   - Experimento 021: rota do entregador sobre malha triangular (Delaunay); 30 cidades de 9 pontos, rota visual 0,53% acima do ótimo em média e ótima em 24/30 — heurística boa, não solução de P=NP.
   - Experimento 022: expoente do resíduo (hipótese de Izera: quadrado ida e volta, parte fracionária/logarítmica); perto do equilátero, log|R| x log(Q-1) tem inclinação 0,5008 e |R|²/(Q-1) ≈ 9/2.
   - Experimento 023: resíduo como tensão na rota; penalizar tensão forte piora, premiar de leve (α=-0,5) melhora um pouco (1,0044 e ótima em 25/30) — sinal pequeno, amostra pequena.
+  - Experimento 024: multiplicar com triângulos (malha de triângulos unitários, produto é metade da contagem); ponte com a origem asiática, método novo seria compor assinaturas.
   - Direção futura: possíveis aplicações dos resíduos em malhas triangulares 3D; a investigação atual permanece focada nos triângulos.
   - Contexto técnico: técnicas usadas em malhas triangulares 3D, incluindo coordenadas baricêntricas, normais, Laplaciano cotangente, critérios de qualidade e robustez numérica; hipóteses e experimentos comparativos ainda em aberto.
 - ../projeto/vulkan-fox/: documentação e evolução do projeto VulkanFox / WolfStorm.
