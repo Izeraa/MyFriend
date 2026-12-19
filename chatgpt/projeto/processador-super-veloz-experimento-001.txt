@@ -1,0 +1,29 @@
+PROCESSADOR SUPER VELOZ — EXPERIMENTO 001
+Malha quadrada contra malha triangular
+
+Pergunta do documento original: para o mesmo número de módulos,
+quantas rotas úteis existem em cada topologia, e o que acontece
+quando um módulo quebra?
+
+Método: grade 8×8 de módulos. Quadrada: ligações horizontais e
+verticais. Triangular: as mesmas mais as diagonais de um sentido.
+Distância média entre todos os pares; depois 50 sorteios de 6
+módulos quebrados, medindo quanto da rede continua alcançável.
+
+Resultado:
+- Quadrada: 112 ligações, distância média 5,333 saltos.
+- Triangular: 161 ligações (+44%), distância média 4,542 saltos
+  (−15%).
+- Com 6 módulos quebrados, as duas redes continuam 100%
+  alcançáveis nos 50 sorteios.
+
+Leitura honesta: a diagonal encurta caminho porque é atalho
+geométrico — o mesmo motivo de a malha triangular podar a rota
+do entregador (Experimento 021 da matemática dos triângulos).
+Mas custa 44% mais ligações: mais fio, mais área, mais energia.
+Velocidade de rota não é velocidade de processador; o documento
+original já separava topologia, roteamento e arquitetura. O que
+o experimento mostra é o preço e o ganho do atalho, medidos.
+
+Próximo: congestionamento — muitos pacotes ao mesmo tempo, onde
+a rota extra pode valer mais que o atalho.
