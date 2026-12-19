@@ -31,6 +31,7 @@ PROJETOS
   - Experimento 023: resíduo como tensão na rota; penalizar tensão forte piora, premiar de leve (α=-0,5) melhora um pouco (1,0044 e ótima em 25/30) — sinal pequeno, amostra pequena.
   - Experimento 024: multiplicar com triângulos (malha de triângulos unitários, produto é metade da contagem); ponte com a origem asiática, método novo seria compor assinaturas.
   - Experimento 025: assinatura guarda a forma (razão), não o produto; produto = escala² × f(forma), comutatividade vira simetria Rx↔Ry.
+  - Experimento 026: ler o produto da assinatura — só Q + perímetro entregam a·b exato no triângulo retângulo; (Rx,Ry) guardam orientação.
   - Direção futura: possíveis aplicações dos resíduos em malhas triangulares 3D; a investigação atual permanece focada nos triângulos.
   - Contexto técnico: técnicas usadas em malhas triangulares 3D, incluindo coordenadas baricêntricas, normais, Laplaciano cotangente, critérios de qualidade e robustez numérica; hipóteses e experimentos comparativos ainda em aberto.
 - ../projeto/vulkan-fox/: documentação e evolução do projeto VulkanFox / WolfStorm.
