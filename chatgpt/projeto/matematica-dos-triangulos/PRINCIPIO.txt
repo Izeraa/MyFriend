@@ -85,3 +85,18 @@ identidade exata. Os três ângulos determinam raios, forma, Q e a
 assinatura inteira; o expoente fracionário, o limite |R| ≤ 1 e a
 direção que ajuda a rota são traduções disso. O círculo de
 Descartes guarda a forma.
+
+TRÊS VETORES: IDA, VOLTA E ROTA MARCADA
+
+Metáfora do Izera (2026-12-19): três vetores porque
+1 é o caminho de ida, 2 é o caminho de volta, 3 marca a rota —
+a lei dos cossenos entre os dois, ou outra fórmula que feche.
+Os três pontos do triângulo, a rotação e o baricentro também
+contam: o baricentro amarra o centro e impede os três versores
+de apontarem para o mesmo lado.
+
+E as arestas medem o caminho: com SOH CAH TOA (seno = oposto /
+hipotenusa, cosseno = adjacente / hipotenusa, tangente = oposto
+/ adjacente), cada aresta vira hipotenusa e seno/cosseno dizem
+quanto dela anda em cada direção. Medir rotas pelos triângulos,
+pelas arestas, é uma possibilidade interessante da pesquisa.
