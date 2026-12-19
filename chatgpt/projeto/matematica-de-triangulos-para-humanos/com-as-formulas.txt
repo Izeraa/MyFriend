@@ -117,6 +117,27 @@ prova de P = NP; é a forma podando o caminho.
 
 Transformar triângulo em outra forma é trocar de lei física.
 
+
+----------------------------------------------------------------
+10. O Q TAMBÉM FALA ÂNGULO (aproximação)
+
+Perto do equilíbrio, com os desvios dos intervalos em relação
+a 120°:
+
+    Q − 1 ≈ (1/9) × soma dos desvios ao quadrado
+
+----------------------------------------------------------------
+11. RESÍDUO E ÁREA (aproximação)
+
+Quanto maior o resíduo, menor a área guardada: área relativa
+cai de 0,99 (|R| pequeno) para 0,32 (|R| perto de 1).
+
+----------------------------------------------------------------
+12. RESÍDUO E QUALIDADE 3D (aproximação)
+
+|R| acima de 0,8 é triângulo fino (ângulo mínimo perto de
+11°). Limiar simples de qualidade de malha: |R| < 0,6.
+
 ----------------------------------------------------------------
 RESUMO PARA HUMANOS
 
