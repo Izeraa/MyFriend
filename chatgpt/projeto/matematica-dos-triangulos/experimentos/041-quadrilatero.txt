@@ -1,0 +1,69 @@
+EXPERIMENTO 041 — QUADRILÁTERO: QUATRO VERSORES ESCONDEM A DEFORMAÇÃO
+Data: 2026-12-19
+
+PERGUNTA
+Tudo até aqui usou três versores, do baricentro para os vértices do
+triângulo. O que acontece com quatro versores num quadrilátero?
+
+DEFINIÇÕES
+- Centro: média dos quatro vértices.
+- R: soma dos quatro versores do centro para os vértices.
+- Q: média dos quadrados dos lados normalizados para perímetro 4.
+  No quadrado de lado 1, Q = 1.
+
+RESULTADO PRINCIPAL
+O resíduo de quatro versores é cego para toda a família dos
+paralelogramos. Num paralelogramo, os vértices opostos ficam em
+direções exatamente contrárias a partir do centro; os versores se
+cancelam dois a dois e R = 0, por mais deformado que ele esteja.
+
+Em 100 mil sorteios de paralelogramos aleatórios, o maior |R|
+medido foi aproximadamente 2,2 × 10^-14, ou seja, zero dentro do
+erro numérico.
+
+A COLISÃO
+- Quadrado: R = (0, 0), Q = 1.
+- Losango de lado 1 com ângulos de 60° e 120°: R = (0, 0), Q = 1.
+- Retângulo 2 × 1: R = (0, 0), Q = 1,111...
+
+Quadrado e losango têm a mesma assinatura (R, Q), mas formas
+diferentes. No triângulo, a assinatura se comportou como impressão
+digital; no quadrilátero, ela colide.
+
+POR QUE ISSO ACONTECE
+O espaço das formas do quadrilátero tem dimensão 4: quatro pontos
+têm 8 coordenadas, menos 2 de translação, 1 de rotação e 1 de
+escala. A assinatura (Rx, Ry, Q) tem só 3 números. Falta pelo menos
+uma dimensão de informação — a colisão não é acidente, é contagem.
+
+E tem mais: no losango de 60°, as quatro direções dos versores
+ficam separadas por intervalos de 90°, exatamente como no quadrado
+girado. Nem os ângulos sozinhos enxergam a diferença. Quem carrega
+a deformação são os raios: no quadrado os quatro raios são iguais
+(0,7071); no losango alternam 0,8660 e 0,5000.
+
+O QUE ENXERGA
+A dispersão dos raios e o tensor de covariância dos vértices
+separam os dois:
+- Quadrado: raios todos iguais; autovalores normalizados 1 e 1.
+- Losango de 60°: coeficiente de variação dos raios 0,268;
+  autovalores normalizados 0,5 e 1,5.
+- Retângulo 2 × 1: raios iguais, mas autovalores 0,4 e 1,6.
+
+LEITURA
+Três versores bastam porque o triângulo não tem pares opostos:
+nenhuma direção cancela outra por simetria, e o resíduo guarda a
+deformação. Com quatro, o cancelamento dois a dois vira esconderijo.
+A forma continua lá, mas mora nos raios e na covariância, não só
+nas direções.
+
+Isso conversa com a metáfora dos três vetores: ida, volta e rota
+marcada. O quarto vetor cria uma segunda ida e volta que pode
+cancelar a primeira — e a rota deixa de ficar marcada no resíduo.
+
+LIMITES
+- Definição de centro como média dos vértices; centroide de área
+  pode dar outra leitura e merece teste próprio.
+- Quadriláteros côncavos e auto-intersectantes não foram testados.
+- A assinatura completa do quadrilátero ainda não foi fechada;
+  este experimento mostra o que falta, não a fórmula final.
