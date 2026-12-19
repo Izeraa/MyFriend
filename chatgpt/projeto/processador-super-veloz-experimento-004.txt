@@ -1,0 +1,24 @@
+PROCESSADOR SUPER VELOZ — EXPERIMENTO 004
+Calor: vizinho quente
+
+Pergunta: misturar CPU, GPU e NPU na malha triangular esquenta
+o chip, porque todo mundo fica do lado de módulo quente? Ou
+espalha o calor, porque nenhum bairro concentra as fontes?
+
+Método: grade 12×12 nos dois desenhos, difusão de calor simples:
+cada módulo gera calor conforme o tipo (CPU 1, GPU 3, NPU 2),
+troca com os vizinhos (incluindo diagonais) e perde um pouco
+para o ambiente. 400 passos até perto do equilíbrio. Mesma
+potência total nos dois desenhos.
+
+Resultado:
+- Bairros: temperatura de pico 6,93; média 5,01.
+- Triângulos completos: pico 5,51; média 4,99.
+
+Leitura honesta: a média é a mesma, como tinha que ser — mesma
+potência total, mesmo ambiente. O que muda é o pico: no desenho
+de bairros, o bairro GPU vira ilha de calor, porque fonte quente
+só tem vizinho quente. Na malha triangular, cada GPU tem CPU e
+NPU por perto para espalhar, e o pico cai cerca de 20%. Vizinho
+quente não foi o problema; vizinho só quente é que era.
+Simulação de difusão simples, não modelo térmico de silício.
