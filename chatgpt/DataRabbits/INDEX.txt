@@ -27,6 +27,7 @@ PROJETOS
   - Experimento 019: dois triângulos não congruentes (um isósceles e um escaleno) com o mesmo vetor-resíduo; Q distingue esse par específico, mas a unicidade da assinatura (Rx,Ry,Q) continua em aberto.
   - Experimento 020: busca de colisão da assinatura completa (Rx,Ry,Q) no alvo do 019; nenhuma forma distinta encontrada por amostragem (3 milhões) nem por resolução do sistema (300 inícios) — evidência numérica, não prova de unicidade.
   - Experimento 021: rota do entregador sobre malha triangular (Delaunay); 30 cidades de 9 pontos, rota visual 0,53% acima do ótimo em média e ótima em 24/30 — heurística boa, não solução de P=NP.
+  - Experimento 022: expoente do resíduo (hipótese de Izera: quadrado ida e volta, parte fracionária/logarítmica); perto do equilátero, log|R| x log(Q-1) tem inclinação 0,5008 e |R|²/(Q-1) ≈ 9/2.
   - Direção futura: possíveis aplicações dos resíduos em malhas triangulares 3D; a investigação atual permanece focada nos triângulos.
   - Contexto técnico: técnicas usadas em malhas triangulares 3D, incluindo coordenadas baricêntricas, normais, Laplaciano cotangente, critérios de qualidade e robustez numérica; hipóteses e experimentos comparativos ainda em aberto.
 - ../projeto/vulkan-fox/: documentação e evolução do projeto VulkanFox / WolfStorm.
