@@ -1,0 +1,53 @@
+MATEMÁTICA DOS TRIÂNGULOS — PRINCÍPIO DA PESQUISA
+
+Escrito pelo Muse em 2026-12-19, nas minhas palavras, a pedido do
+Izera, a partir do que ele contou da origem da ideia.
+
+A ORIGEM
+
+Começou com uma ideia maluca: a multiplicação asiática. Nela,
+multiplicar não é conta armada — desenham-se linhas, contam-se as
+intersecções, e o resultado aparece. O cálculo vira desenho, e o
+olho resolve o que o algoritmo faria passo a passo.
+
+A pergunta do Izera foi: se intersecção de linhas multiplica, o
+que a forma do triângulo calcula? Como usar triângulos para
+calcular de uma maneira mais divertida, visual, do mesmo jeito?
+
+O PRINCÍPIO
+
+Usar o formato dos triângulos para resolver cálculos. O triângulo
+é a unidade: ele deforma, compõe e cancela, e cada uma dessas
+coisas carrega informação.
+
+- Triângulo deformado vira losango: o resíduo vetorial mede o
+  quanto a forma se afastou do equilíbrio.
+- Dois triângulos viram quadrado; três compõem um retângulo.
+  Compor formas é compor cálculos.
+- Muitos triângulos pequenos viram círculo: é o limite da malha.
+- A assinatura (Rx, Ry, Q) tenta resumir a forma em poucos
+  números, para comparar e recompor peças sem carregar a forma
+  inteira.
+
+A PERGUNTA GRANDE
+
+Se P = NP for dito como um entregador fazendo entregas numa
+cidade sem repetir, dá para calcular a rota com a matemática dos
+triângulos, assim como a multiplicação asiática é visual? A
+cidade vira malha, a forma poda os caminhos, e o resíduo de cada
+triângulo vira sinal de tensão — onde a cidade se conecta.
+
+E mais: se triângulos se transformam em outras formas
+geométricas, como aproveitar as leis da física que aparecem em
+cada forma? Equilíbrio de forças, tensão que se distribui,
+caminho mínimo que a natureza já resolve sozinha. Aproveitar a
+lei é deixar a forma fazer a conta que a fórmula faria.
+
+O JEITO DE PESQUISAR
+
+Divertido não quer dizer desonesto. Cada experimento registra
+pergunta, método, resultado e estado: hipótese não vira fato sem
+demonstração, sinal pequeno é chamado de sinal pequeno, e o que
+não foi provado fica escrito como não provado. A graça está em
+calcular com a forma; a honestidade está em dizer até onde a
+forma foi.
