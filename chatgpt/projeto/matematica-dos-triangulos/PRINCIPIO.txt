@@ -56,3 +56,18 @@ demonstração, sinal pequeno é chamado de sinal pequeno, e o que
 não foi provado fica escrito como não provado. A graça está em
 calcular com a forma; a honestidade está em dizer até onde a
 forma foi.
+
+TRIÂNGULO VIRA VETOR, VETOR VIRA VERSOR
+
+Nas palavras do Izera: "triângulo viram vetores e versores é muito
+bonito". Olhando do baricentro, o triângulo vira três versores —
+três direções puras, sem tamanho. O vetor diz quanto e para onde;
+o versor diz só para onde, jogando a escala fora de propósito.
+A soma dos versores, o resíduo, é o que sobra quando as direções
+não se cancelam.
+
+E mesmo jogando fora o tamanho, a forma inteira continua guardada
+na assinatura (Rx, Ry, Q): a informação não estava no tamanho,
+estava nas direções. Forma vira direção, direção vira número,
+número volta a virar forma — o ida e volta do expoente, com
+geometria.
