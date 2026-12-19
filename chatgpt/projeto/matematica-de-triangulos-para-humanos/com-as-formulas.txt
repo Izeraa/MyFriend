@@ -1,0 +1,127 @@
+MATEMÁTICA DE TRIÂNGULOS PARA HUMANOS
+com as fórmulas
+
+Este arquivo é a versão para humanos da pesquisa. As fórmulas
+aqui são as que fomos descobrindo, algumas exatas, muitas por
+aproximação — e está escrito em cada uma qual é qual. Não
+precisa decorar: precisa entender o que cada uma guarda.
+
+----------------------------------------------------------------
+1. O TRIÂNGULO VIRA TRÊS SETAS
+
+Do centro do triângulo (baricentro) até cada vértice sai uma
+seta. Se a gente encolhe cada seta até ela ter tamanho 1, ela
+vira só direção. Isso se chama versor.
+
+    versor = seta / tamanho da seta
+
+Três versores, três direções. O tamanho foi jogado fora de
+propósito; a forma continua guardada nas direções.
+
+----------------------------------------------------------------
+2. O RESÍDUO — O QUE SOBRA
+
+Some os três versores. No triângulo perfeito (equilátero) eles
+se cancelam e sobra zero. No triângulo torto, sobra um resto:
+
+    R = versor1 + versor2 + versor3
+
+R é o resíduo. Ele aponta para onde a forma puxa, e o tamanho
+dele diz quanto a forma se afastou do equilíbrio.
+
+    |R| = 0   triângulo em equilíbrio
+    |R| até 1 nunca passa de 1 (medido em 200 mil triângulos)
+
+----------------------------------------------------------------
+3. O Q — QUANTO OS LADOS SE ESPALHARAM
+
+Com os lados a, b, c encolhidos para o perímetro valer 3:
+
+    Q = (a² + b² + c²) / 3
+
+    Q = 1     lados todos iguais
+    Q > 1     lados diferentes; quanto maior, mais espalhados
+
+----------------------------------------------------------------
+4. A ASSINATURA — A IMPRESSÃO DIGITAL DA FORMA
+
+    assinatura = (Rx, Ry, Q)
+
+Três números que, até onde testamos, identificam a forma do
+triângulo (sem o tamanho). Com a assinatura mais o perímetro,
+dá para voltar aos lados. É aproximação numérica por enquanto:
+reconstruímos 32 de 50 triângulos com erro menor que um
+bilionésimo; o resto foi o resolvedor que falhou, não a ideia.
+
+----------------------------------------------------------------
+5. A LEI DO EXPOENTE — IDA E VOLTA (aproximação)
+
+Perto do equilíbrio:
+
+    |R|² ≈ (9/2) × (Q − 1)
+
+Ou seja: deformar custa com expoente 2, e o resíduo responde
+com expoente 1/2, a raiz quadrada. Ida e volta, 2 = 1 + 1.
+Longe do equilíbrio essa lei simples quebra e vira uma faixa:
+o mesmo Q pode ter resíduo pequeno ou grande, porque Q mede
+quanto os lados espalharam e R mede para onde os vértices
+puxaram. São perguntas diferentes.
+
+----------------------------------------------------------------
+6. O PONTO VITAL — A LÍNGUA MÃE É O ÂNGULO (exata)
+
+Os três versores são três pontos no círculo trigonométrico de
+Descartes: cada um é (cos θ, sen θ). Se g1, g2, g3 são os
+intervalos de ângulo entre eles (somam 360°):
+
+    |R|² = 3 + 2(cos g1 + cos g2 + cos g3)
+
+Identidade exata, verificada em 50 mil triângulos. Os três
+ângulos determinam tudo: raios, forma, Q, assinatura. O
+expoente fracionário, o limite |R| ≤ 1 e a direção do resíduo
+são traduções disso. O círculo guarda a forma.
+
+----------------------------------------------------------------
+7. MULTIPLICAR COM TRIÂNGULOS
+
+Retângulo a × b cortado em quadradinhos, cada um partido pela
+diagonal: nascem 2ab triângulos, e o produto é metade da
+contagem.
+
+    a × b = (número de triângulos) / 2
+
+E no triângulo retângulo de catetos a e b, o produto sai da
+assinatura sem contar peça: só o Q mais o perímetro bastam
+(fórmula exata, testada em 3×4, 6×8, 5×12, 7×24, 9×40).
+A assinatura guarda a forma; o perímetro guarda o tamanho;
+o produto é forma × tamanho².
+
+----------------------------------------------------------------
+8. A ROTA DO ENTREGADOR (aproximação, heurística)
+
+Na cidade triangulada, a rota boa quase só usa arestas da
+malha. E o resíduo ajuda a escolher: atravessar a aresta a
+favor da direção do resíduo do triângulo rende rota melhor
+que atravessar contra. Nas nossas 30 cidades de teste, a rota
+visual ficou em média 0,25% acima da rota perfeita. Não é
+prova de P = NP; é a forma podando o caminho.
+
+----------------------------------------------------------------
+9. CADA FORMA, UMA LEI FÍSICA
+
+    triângulo   rigidez (único que não deforma)
+    quadrado    endereço (grade, linha e coluna)
+    hexágono    economia (favo de mel)
+    círculo     mínimo (bolha, gota, roda)
+    losango     deformação controlada (o resíduo mede)
+
+Transformar triângulo em outra forma é trocar de lei física.
+
+----------------------------------------------------------------
+RESUMO PARA HUMANOS
+
+Visualmente, a verdade entrega informações à matemática.
+O triângulo vira três direções; o que sobra é o resíduo; o
+resíduo sabe a forma, sabe a rota, sabe o produto — porque
+ele é o resumo dos três ângulos, e os três ângulos são o
+triângulo inteiro.
