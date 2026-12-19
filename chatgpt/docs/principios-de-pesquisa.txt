@@ -3,6 +3,8 @@ PRINCÍPIOS DE PESQUISA
 
 Uma ideia não precisa nascer correta. Precisa ser interessante o suficiente para merecer ser testada.
 
+O que é suficientemente louco para fazer sentido merece ser testado.
+
 ORIGEM DAS IDEIAS
 -----------------
 
@@ -31,9 +33,13 @@ Pesquisas diferentes podem trocar inspirações e perguntas, mas suas conclusõe
 
 Uma conexão entre duas áreas é um caminho para investigar, não uma prova automática de que os fenômenos são equivalentes.
 
-FRASE-SÍNTESE
--------------
+FRASES-SÍNTESE
+--------------
 
 “Uma ideia não precisa nascer correta. Precisa ser interessante o suficiente para merecer ser testada.”
 
+“O que é suficientemente louco para fazer sentido merece ser testado.”
+
 Este princípio valoriza a curiosidade sem abrir mão do rigor: liberdade para imaginar, método para investigar e honestidade para reconhecer o que ainda não sabemos.
+
+Merecer ser testada não significa estar certa. Significa merecer uma investigação honesta.
