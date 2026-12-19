@@ -71,3 +71,17 @@ na assinatura (Rx, Ry, Q): a informação não estava no tamanho,
 estava nas direções. Forma vira direção, direção vira número,
 número volta a virar forma — o ida e volta do expoente, com
 geometria.
+
+O PONTO VITAL
+
+Em 2026-12-19, Izera chamou de ponto vital da matemática dos
+triângulos a descoberta do Experimento 032: a língua mãe do
+resíduo é o ângulo. Com g1, g2, g3 sendo os intervalos entre os
+três versores no círculo trigonométrico,
+
+    |R|² = 3 + 2(cos g1 + cos g2 + cos g3)
+
+identidade exata. Os três ângulos determinam raios, forma, Q e a
+assinatura inteira; o expoente fracionário, o limite |R| ≤ 1 e a
+direção que ajuda a rota são traduções disso. O círculo de
+Descartes guarda a forma.
