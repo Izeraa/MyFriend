@@ -1,0 +1,26 @@
+PROCESSADOR COM CPU, GPU E NPU — O TRIÂNGULO COMPLETO
+
+Ideia do Izera, 2026-12-19: "agora imagina um processador com
+cpu gpu npu". Documentado nas palavras do Muse.
+
+Hoje CPU, GPU e NPU são três bairros separados no chip, e o dado
+viaja de um para o outro por ruas estreitas. A CPU decide, manda
+para a GPU desenhar, espera; manda para a NPU pensar, espera. O
+gargalo não é o cálculo, é a viagem.
+
+Na malha triangular, não tem bairro. Cada triângulo da malha tem
+um vértice de cada tipo: um módulo CPU, um GPU, um NPU, todos
+vizinhos de todos. O dado nasce, desenha e pensa dentro do mesmo
+triângulo, sem atravessar a cidade. Como a malha se repete, o
+chip inteiro vira esse padrão: triângulo ao lado de triângulo,
+cada um completo.
+
+O triângulo fecha em três, que é exatamente o número de tipos de
+módulo. Quadrado separaria em quatro cantos; triângulo é a forma
+que já contém os três trabalhos. É o princípio da matemática dos
+triângulos aplicado ao silício: a forma é a unidade de cálculo.
+
+Estado: hipótese exploratória, como o documento original do
+processador super veloz. O experimento 001 mediu o ganho e o
+preço das diagonais; aqui a pergunta nova é o que acontece quando
+os vértices têm trabalhos diferentes.
