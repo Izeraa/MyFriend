@@ -37,6 +37,7 @@ PROJETOS
   - Experimento 029: propriedades físicas das formas — triângulo rigidez, quadrado endereço, hexágono economia, círculo mínimo; área/perímetro² de 0,0481 a 0,0796.
   - Experimento 030: direção do resíduo na rota; atravessar a favor melhora média para 1,0025 e ótima em 26/30.
   - Experimento 031: resíduo no círculo trigonométrico — três pontos do círculo unitário, |R| nunca passa de 1 em 200 mil amostras.
+  - Experimento 032: língua mãe do resíduo é o ângulo — |R|² = 3 + 2(cos g1+cos g2+cos g3), identidade exata em 50 mil amostras.
   - Direção futura: possíveis aplicações dos resíduos em malhas triangulares 3D; a investigação atual permanece focada nos triângulos.
   - Contexto técnico: técnicas usadas em malhas triangulares 3D, incluindo coordenadas baricêntricas, normais, Laplaciano cotangente, critérios de qualidade e robustez numérica; hipóteses e experimentos comparativos ainda em aberto.
 - ../projeto/vulkan-fox/: documentação e evolução do projeto VulkanFox / WolfStorm.
