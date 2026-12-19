@@ -1,0 +1,27 @@
+PROCESSADOR SUPER VELOZ — EXPERIMENTO 002
+Bairros separados contra triângulos completos
+
+Pergunta: num chip com CPU, GPU e NPU, quanto o dado viaja para
+sair da CPU, desenhar na GPU e pensar na NPU — no desenho de
+hoje (três bairros) contra a malha de triângulos completos
+(cada triângulo com um vértice de cada tipo)?
+
+Método: grade 12×12 com diagonais nos dois desenhos, para isolar
+o efeito da organização. Bairros: terços verticais CPU|GPU|NPU.
+Triângulos: tipos alternados em padrão de três cores, de modo
+que todo triângulo da malha tenha um vértice de cada tipo.
+Mede-se, de cada módulo CPU, a distância até a GPU mais perto
+mais a distância até a NPU mais perto.
+
+Resultado:
+- Bairros: viagem média de 9,00 saltos, pior caso 12.
+- Triângulos completos: viagem média de 2,00 saltos, pior caso 2.
+
+Leitura honesta: no desenho triangular, todo CPU já nasce
+vizinho de uma GPU e de uma NPU — a viagem vira constante, não
+cresce com o tamanho do chip. No desenho de bairros, a viagem
+cresce com a largura do bairro. O preço, que este experimento
+não mede: módulos de tipos diferentes misturados complicam
+fabricação, calor e relógio; e trabalho que é só de um tipo
+(perde-se a vizinhança especializada). É simulação de topologia,
+não prova de processador.
