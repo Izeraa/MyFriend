@@ -41,6 +41,7 @@ PROJETOS
   - Para humanos: chatgpt/projeto/matematica-de-triangulos-para-humanos/com-as-formulas.txt — fórmulas explicadas, exatas e aproximações marcadas.
   - Experimento 033: assinatura só de ângulos — três intervalos no círculo geram forma, assinatura e lados sem resolver sistema.
   - Experimento 034: Q também fala ângulo — Q−1 ≈ (1/9) soma dos desvios angulares ao quadrado perto do equilíbrio.
+  - Experimento 035: resíduo grande, área pequena — área relativa cai de 0,986 para 0,323 conforme |R| cresce; medidor de qualidade de triângulo 3D.
   - Direção futura: possíveis aplicações dos resíduos em malhas triangulares 3D; a investigação atual permanece focada nos triângulos.
   - Contexto técnico: técnicas usadas em malhas triangulares 3D, incluindo coordenadas baricêntricas, normais, Laplaciano cotangente, critérios de qualidade e robustez numérica; hipóteses e experimentos comparativos ainda em aberto.
 - ../projeto/vulkan-fox/: documentação e evolução do projeto VulkanFox / WolfStorm.
