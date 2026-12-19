@@ -1,0 +1,27 @@
+PROCESSADOR SUPER VELOZ — EXPERIMENTO 003
+Congestionamento: hora do rush no chip
+
+Pergunta: com muitos pacotes viajando ao mesmo tempo, o desenho
+de bairros (CPU|GPU|NPU) engarrafa? E a malha de triângulos
+completos espalha o trânsito ou todo mundo entope o mesmo
+atalho?
+
+Método: grade 12×12 com diagonais nos dois desenhos. 300 pacotes
+nascem em módulos CPU sorteados, metade querendo uma GPU, metade
+uma NPU, todos ao mesmo tempo. Cada ligação carrega um pacote
+por tick; quem encontra a ligação ocupada espera. Rota pelo
+caminho mais curto.
+
+Resultado:
+- Bairros: tempo médio de viagem 25,2 ticks, pior caso 71.
+- Triângulos completos: tempo médio 2,7 ticks, pior caso 9.
+
+Leitura honesta: o engarrafamento dos bairros não é só distância
+(experimento 002: 9 saltos contra 2) — é fila. Todo pacote
+precisa cruzar as mesmas fronteiras entre bairros, e a fronteira
+vira pedágio. Na malha triangular não há fronteira para cruzar:
+o destino já é vizinho, e os poucos conflitos se resolvem em
+ticks. O preço continua sendo o de antes: misturar tipos
+complica fabricação, calor e relógio, e esta simulação não mede
+nada disso. Mede só o trânsito — e no trânsito, a forma ganha
+de lavada.
