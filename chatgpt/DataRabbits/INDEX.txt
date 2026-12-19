@@ -35,6 +35,7 @@ PROJETOS
   - Experimento 027: reconstruir a forma da assinatura completa; 32/50 convergiram com erro de lado até 9,3e-10, nenhuma forma errada.
   - Experimento 028: longe do equilíbrio |R|² não é função de Q, vira faixa; Q e R respondem perguntas diferentes da deformação.
   - Experimento 029: propriedades físicas das formas — triângulo rigidez, quadrado endereço, hexágono economia, círculo mínimo; área/perímetro² de 0,0481 a 0,0796.
+  - Experimento 030: direção do resíduo na rota; atravessar a favor melhora média para 1,0025 e ótima em 26/30.
   - Direção futura: possíveis aplicações dos resíduos em malhas triangulares 3D; a investigação atual permanece focada nos triângulos.
   - Contexto técnico: técnicas usadas em malhas triangulares 3D, incluindo coordenadas baricêntricas, normais, Laplaciano cotangente, critérios de qualidade e robustez numérica; hipóteses e experimentos comparativos ainda em aberto.
 - ../projeto/vulkan-fox/: documentação e evolução do projeto VulkanFox / WolfStorm.
