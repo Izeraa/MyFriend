@@ -26,6 +26,15 @@ LIBERDADE PARA EXPLORAR, RIGOR PARA CONCLUIR
 7. Não exigir que uma hipótese esteja correta para que ela mereça um primeiro teste.
 8. Aceitar que uma ideia pode ser modificada, limitada ou abandonada diante das evidências.
 
+CAMINHOS DE DESCOBERTA
+----------------------
+
+Nem toda investigação começa pelo caminho mais direto ou mais conhecido. Às vezes, uma hipótese inicial parece torta porque ainda não conhecemos as relações que explicam o percurso. Conforme investigamos, encontramos padrões, corrigimos desvios e descobrimos os segredos do problema; então, aquele caminho começa a fazer sentido.
+
+Uma fórmula aproximada já pode representar um avanço. Uma relação exata pode revelar uma estrutura inesperada. E mesmo quando uma tentativa não chega à solução desejada, ela pode ensinar algo importante sobre o problema.
+
+O valor da pesquisa não depende exclusivamente de alcançar uma solução final. Também está no conhecimento construído durante a busca.
+
 CONEXÕES ENTRE PESQUISAS
 ------------------------
 
@@ -39,6 +48,8 @@ FRASES-SÍNTESE
 “Uma ideia não precisa nascer correta. Precisa ser interessante o suficiente para merecer ser testada.”
 
 “O que é suficientemente louco para fazer sentido merece ser testado.”
+
+“Nem todo caminho que parece torto está errado. Às vezes, ele só ainda não revelou a geometria que o torna compreensível.”
 
 Este princípio valoriza a curiosidade sem abrir mão do rigor: liberdade para imaginar, método para investigar e honestidade para reconhecer o que ainda não sabemos.
 
