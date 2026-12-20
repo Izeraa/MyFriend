@@ -18,6 +18,8 @@ Separar observações, hipóteses, definições, cálculos numéricos e demonstr
   Deriva a expressão angular da independência espacial de um terceiro versor, testa uma malha de 65.160 direções e encontra analiticamente os extremos contínuos.
 - [Experimento 005 — Projeções, meridianos e distorção cartográfica](experimentos/005-projecoes-meridianos-e-distorcao-cartografica.md)
   Organiza a investigação sobre projeções ortográficas e cartográficas, preservação de distâncias, ângulos, áreas, formas e a relação da projeção de Mercator com a tangente e a secante.
+- [Experimento 006 — Leis trigonométricas esféricas e distorção cartográfica](experimentos/006-leis-trigonometricas-esfericas-e-distorcao-cartografica.md)
+  Reúne as leis esféricas dos senos, cossenos e tangentes e propõe comparar triângulos na esfera com suas imagens projetadas; inclui perguntas para discussão com profissionais de cartografia.
 
 ## Direções de investigação
 
