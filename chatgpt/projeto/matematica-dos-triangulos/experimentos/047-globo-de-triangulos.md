@@ -28,3 +28,12 @@ O círculo trigonométrico de Descartes vira esfera: cada ponto
 triângulo, e a área total é soma de triângulos como no 046.
 Cidade redonda era o disco; globo é a cidade fechada em volta
 do centro. A matemática é a mesma, só ganhou uma dimensão.
+
+## O 4π (guardado a pedido de Izera, 2026-12-20)
+
+4π é a área da esfera de raio 1 — e é quatro vezes a área do
+círculo de raio 1. O globo inteiro guarda exatamente quatro
+discos. Na linguagem da pesquisa: somando triângulos no disco
+chega-se em π (Experimento 046); somando triângulos no globo
+chega-se em 4π. O 4 é o preço de fechar a cidade em volta do
+centro.
