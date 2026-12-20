@@ -16,6 +16,8 @@ Separar observações, hipóteses, definições, cálculos numéricos e demonstr
 
 - [Experimento 004 — Dois pontos fixos e um ponto viajante](experimentos/004-dois-pontos-fixos-ponto-viajante.md)
   Deriva a expressão angular da independência espacial de um terceiro versor, testa uma malha de 65.160 direções e encontra analiticamente os extremos contínuos.
+- [Experimento 005 — Projeções, meridianos e distorção cartográfica](experimentos/005-projecoes-meridianos-e-distorcao-cartografica.md)
+  Organiza a investigação sobre projeções ortográficas e cartográficas, preservação de distâncias, ângulos, áreas, formas e a relação da projeção de Mercator com a tangente e a secante.
 
 ## Direções de investigação
 
@@ -23,3 +25,4 @@ Separar observações, hipóteses, definições, cálculos numéricos e demonstr
 - Procurar invariâncias e simetrias sob rotações e reflexões.
 - Comparar coordenadas angulares com matrizes de Gram e determinantes.
 - Investigar conexões com vetores, versores e a Matemática dos Triângulos sem presumir equivalência entre os modelos.
+- Comparar projeções e perfis de distorção sem misturar métricas diferentes.
