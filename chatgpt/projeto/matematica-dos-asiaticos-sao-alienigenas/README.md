@@ -21,6 +21,9 @@ Separar observações, hipóteses, definições, cálculos numéricos e demonstr
 - [Experimento 006 — Leis trigonométricas esféricas e distorção cartográfica](experimentos/006-leis-trigonometricas-esfericas-e-distorcao-cartografica.md)
   Reúne as leis esféricas dos senos, cossenos e tangentes e propõe comparar triângulos na esfera com suas imagens projetadas; inclui perguntas para discussão com profissionais de cartografia.
 
+- [Experimento 010 — Triângulos como sensores de curvatura no elipsoide](experimentos/010-triangulos-como-sensores-de-curvatura-no-elipsoide.md)
+  Investiga Gauss–Bonnet, a curvatura gaussiana variável do WGS 84 e um protocolo para estimar curvatura média/local com triângulos geodésicos de diferentes escalas, formas e orientações.
+
 ## Direções de investigação
 
 - Investigar assinaturas geométricas de configurações de pontos.
