@@ -53,6 +53,7 @@ PROJETOS
   - Experimento 044: soma em módulo — aresta como vetor, lei dos cossenos, rotação do próximo triângulo não engana o caminho.
   - Experimento 045: módulo na cidade — ingênua é a pior (rotação engana), módulo protege o rumo sem encurtar.
   - Experimento 046: cidade redonda — rota igual à quadrada; círculo é soma de triângulos do centro, área vira pi.
+  - Experimento 047: globo de triângulos — icosaedro subdividido, área chega em 4π, soma dos versores zero.
   - Direção futura: possíveis aplicações dos resíduos em malhas triangulares 3D; a investigação atual permanece focada nos triângulos.
   - Contexto técnico: técnicas usadas em malhas triangulares 3D, incluindo coordenadas baricêntricas, normais, Laplaciano cotangente, critérios de qualidade e robustez numérica; hipóteses e experimentos comparativos ainda em aberto.
 - ../projeto/vulkan-fox/: documentação e evolução do projeto VulkanFox / WolfStorm.
