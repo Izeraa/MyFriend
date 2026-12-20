@@ -22,6 +22,8 @@ EXPERIMENTOS
   Hipótese de combinar vetores de deslocamento na esfera em uma cascata de triângulos; quatro pontos não coplanares definem um tetraedro com quatro faces triangulares. A análise esclarece cordas versus arcos geodésicos e registra que a utilidade para encontrar a rota ótima ainda não foi simulada.
 - experimentos/069-baricentros-dos-tetraedros-na-cascata.md
   Testa distância entre baricentros, posição radial, continuidade direcional e uma combinação dessas medidas para orientar rotas na esfera. Em 12 distribuições por tamanho (8 a 20 pontos), nenhuma variante mostrou vantagem consistente sobre vizinho mais próximo + 2-opt; resultado exploratório, com pesos e amostra limitados.
+- experimentos/070-antecipacao-por-baricentros.md
+  Testa busca recedente com antecipação de 2 ou 3 entregas, usando a mudança angular entre direções radiais dos baricentros de tetraedros consecutivos. Em 12 distribuições por tamanho (8, 10, 12 e 16 pontos), os ganhos foram pequenos e inconsistentes; a janela de 3 passos piorou em 16 pontos. Vantagem geral não demonstrada.
 - experimentos/019-colisao-vetor-residuo-comparacao-Q.md
   Constrói um triângulo isósceles e um escaleno com o mesmo vetor-resíduo (0,5; 0); compara Q após normalizar o perímetro e mostra que Q distingue este par específico, sem provar unicidade da assinatura (Rx,Ry,Q).
 - experimentos/001-baricentro-seis-areas-vetores.md
