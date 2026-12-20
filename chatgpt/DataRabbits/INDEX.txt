@@ -59,6 +59,7 @@ PROJETOS
   - Experimento 050: multiplicação pelo centro — tangente fecha, produto/tangente é a altura.
   - Experimento 051: altura, largura repartida e ângulo — vetor entre duas grandezas pela lei dos cossenos.
   - Experimento 052: fórmula do entregador custo=distância+peso×altura; premiar altura leve melhora (1,0037).
+  - Experimento 053: P=n²P brincadeira séria — o quadrado é assinatura da pesquisa.
   - Direção futura: possíveis aplicações dos resíduos em malhas triangulares 3D; a investigação atual permanece focada nos triângulos.
   - Contexto técnico: técnicas usadas em malhas triangulares 3D, incluindo coordenadas baricêntricas, normais, Laplaciano cotangente, critérios de qualidade e robustez numérica; hipóteses e experimentos comparativos ainda em aberto.
 - ../projeto/vulkan-fox/: documentação e evolução do projeto VulkanFox / WolfStorm.
