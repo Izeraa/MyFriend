@@ -50,6 +50,7 @@ PROJETOS
   - Experimento 041: quadrilátero — quatro versores escondem a deformação; quadrado e losango de 60° colidem na assinatura.
   - Experimento 042: todo polígono regular tem resíduo zero; especial do triângulo é enxergar a deformação.
   - Experimento 043: R=0 só é equilátero no triângulo; de 4 lados pra cima forma torta também zera.
+  - Experimento 044: soma em módulo — aresta como vetor, lei dos cossenos, rotação do próximo triângulo não engana o caminho.
   - Direção futura: possíveis aplicações dos resíduos em malhas triangulares 3D; a investigação atual permanece focada nos triângulos.
   - Contexto técnico: técnicas usadas em malhas triangulares 3D, incluindo coordenadas baricêntricas, normais, Laplaciano cotangente, critérios de qualidade e robustez numérica; hipóteses e experimentos comparativos ainda em aberto.
 - ../projeto/vulkan-fox/: documentação e evolução do projeto VulkanFox / WolfStorm.
