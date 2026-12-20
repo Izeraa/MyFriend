@@ -18,6 +18,8 @@ CONTINUIDADE
 Preservar os experimentos em sua ordem lógica, incluindo tentativas inconclusivas, correções e ideias substituídas. Relacionar os registros desta pasta aos arquivos de ../../DataRabbits/ quando apropriado.
 
 EXPERIMENTOS
+- experimentos/068-cascata-de-triangulos-na-esfera.md
+  Hipótese de combinar vetores de deslocamento na esfera em uma cascata de triângulos; quatro pontos não coplanares definem um tetraedro com quatro faces triangulares. A análise esclarece cordas versus arcos geodésicos e registra que a utilidade para encontrar a rota ótima ainda não foi simulada.
 - experimentos/019-colisao-vetor-residuo-comparacao-Q.md
   Constrói um triângulo isósceles e um escaleno com o mesmo vetor-resíduo (0,5; 0); compara Q após normalizar o perímetro e mostra que Q distingue este par específico, sem provar unicidade da assinatura (Rx,Ry,Q).
 - experimentos/001-baricentro-seis-areas-vetores.md
@@ -60,4 +62,4 @@ A investigação conecta decomposição em triângulos, baricentro, vetores e ve
 
 A linearização perto do equilátero fornece uma assinatura vetorial local da deformação. O Experimento 014 acrescenta a dispersão quadrática Q, uma medida exata dos lados normalizados. Perto do equilátero, |R|² ≈ (9/2)(Q−1) na ordem dominante. O Experimento 019 constrói dois triângulos não congruentes com o mesmo vetor-resíduo e mostra que Q distingue esse par específico. A capacidade de identificar unicamente a forma com a assinatura (Rx,Ry,Q) permanece em investigação.
 
-Preservar a distinção entre resultados demonstrados, resultados numéricos e hipóteses.
+Preservar a distinção entre resultados demonstrados, resultados numéricos e hipóteses. O Experimento 068 inicia a formalização da cascata de triângulos na esfera: a estrutura tetraédrica é uma consequência geométrica de quatro pontos não coplanares, mas seu uso para melhorar rotas permanece em aberto.
