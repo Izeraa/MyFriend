@@ -65,6 +65,7 @@ PROJETOS
   - Experimento 056: esfera x,y,z 20/50 entregas — altura não ajuda na grande, custo segue n².
   - Experimento 057: pares antipodais na esfera — rota quase igual, esconder da assinatura não esconde do caminho.
   - Experimento 058: labirinto de escolhas e matriz de correção — mãe está perto do formata.
+  - Experimento 059: matriz de correção trigonométrica — nó vira versor, corrigir é girar de volta.
   - Direção futura: possíveis aplicações dos resíduos em malhas triangulares 3D; a investigação atual permanece focada nos triângulos.
   - Contexto técnico: técnicas usadas em malhas triangulares 3D, incluindo coordenadas baricêntricas, normais, Laplaciano cotangente, critérios de qualidade e robustez numérica; hipóteses e experimentos comparativos ainda em aberto.
 - ../projeto/vulkan-fox/: documentação e evolução do projeto VulkanFox / WolfStorm.
