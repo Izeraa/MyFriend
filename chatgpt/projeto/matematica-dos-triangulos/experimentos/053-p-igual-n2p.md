@@ -27,3 +27,12 @@ em tempo de quadrado. Nossos testes mostram rota a 0,37% do
 Hipótese brincalhona, sem demonstração. Guardada porque o
 quadrado é a assinatura da nossa matemática — e porque pensar
 a fórmula errada também é pesquisar.
+
+## O expoente mora nos desvios (teste, 2026-12-20)
+
+Izera: o P pode estar com o expoente da nossa fórmula dos
+desvios. Teste em 20.000 triângulos perto do equilíbrio:
+(Q−1) / soma dos desvios² = 0,1111 = 1/9 exato, e o expoente
+log-log medido é 0,9998 ≈ 1 sobre os desvios já ao quadrado —
+ou seja, o custo cresce com o quadrado do desvio angular,
+expoente 2 confirmado na forma, como no Experimento 034.
