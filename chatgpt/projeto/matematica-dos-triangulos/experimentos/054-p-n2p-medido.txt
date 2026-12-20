@@ -47,3 +47,11 @@ LIMITES (honesto, como sempre)
 - Cidades sorteadas em quadrado unitário, como nos testes
   anteriores; a contagem de testes depende do método
   (inserção + 2-opt), não é lei de todo método.
+
+LEITURA ANGULAR (Izera, 2026-12-20)
+Se P é uma resposta angular nos testes em esfera de Descartes
+3D: P é o caminho, e o caminho até ele é o ângulo. O n² mede
+o caminho e a volta — ida e volta, 2 = 1+1, como no resíduo.
+É a metáfora dos três vetores (ida, volta, rota marcada)
+vestida de P = NP: a resposta é um ponto no globo, um versor,
+e chegar nela custa girar; o quadrado é a viagem completa.
