@@ -1,0 +1,49 @@
+EXPERIMENTO 054 — P = n²P, MEDIDO NA ROTA DO ENTREGADOR
+Data: 2026-12-20
+
+PERGUNTA
+Izera brincou que a fórmula talvez esteja errada: um dos
+módulos pode estar ao quadrado, P = n²P, com o quadrado dos
+desvios da nossa matemática. Depois de entender o que P e NP
+significam, ele corrigiu a ordem: o quadrado vai no n.
+Dá para medir onde esse quadrado mora na rota do entregador?
+
+OS TRÊS MUNDOS (n = número de entregas)
+1. Conferir uma rota pronta: n somas. Cresce como n.
+2. Construir uma rota boa sem testar tudo: inserção pela
+   posição mais barata, depois passes de troca de pares
+   (2-opt). Cada etapa testa pares, e par é coisa de n².
+3. Garantir a rota perfeita testando todas: (n-1)!/2 rotas.
+   Cresce como fatorial.
+
+MEDIDO (40 cidades sorteadas por tamanho, ótimo exato
+conferido por programação dinâmica)
+ n    rota construída   ótima em   testes (média)   n²
+ 9    1,0013 do ótimo   35/40      69               81
+10    1,0081 do ótimo   30/40      89              100
+12    1,0116 do ótimo   26/40     138              144
+14    1,0124 do ótimo   23/40     217              196
+
+O número de testes para construir a rota fica colado no n²,
+como a brincadeira previa. Conferir a mesma rota custa só n
+somas. E garantir o ótimo testando tudo, com n = 14, já são
+3.113.510.400 rotas; com n = 20, 60.822.550.204.416.000;
+com n = 100, um número com 156 algarismos — enquanto
+construir continua na casa das dezenas de milhares de testes.
+
+LEITURA
+O quadrado mora no meio do caminho: conferir é n, construir
+bem é n², garantir é fatorial. É o mesmo quadrado dos desvios
+angulares, do |R|² e da escala² — a assinatura da pesquisa
+aparecendo também no custo da rota.
+
+LIMITES (honesto, como sempre)
+- P e NP são classes de problemas, não números: P = n²P é
+  metáfora medida, não teorema. Nada aqui prova P = NP.
+- A rota construída não tem garantia: na amostra, o pior
+  caso ficou cerca de 10% acima do ótimo. Ela é rápida e
+  quase sempre ótima, mas "quase sempre" não é "sempre" —
+  e é exatamente essa diferença que o milhão protege.
+- Cidades sorteadas em quadrado unitário, como nos testes
+  anteriores; a contagem de testes depende do método
+  (inserção + 2-opt), não é lei de todo método.
