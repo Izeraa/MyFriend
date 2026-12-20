@@ -62,6 +62,7 @@ PROJETOS
   - Experimento 053: P=n²P brincadeira séria — o quadrado é assinatura da pesquisa.
   - Experimento 054: P=n²P medido — conferir n, construir bem n², garantir fatorial.
   - Experimento 055: entregador na esfera — caminho é ângulo, construir continua n².
+  - Experimento 056: esfera x,y,z 20/50 entregas — altura não ajuda na grande, custo segue n².
   - Direção futura: possíveis aplicações dos resíduos em malhas triangulares 3D; a investigação atual permanece focada nos triângulos.
   - Contexto técnico: técnicas usadas em malhas triangulares 3D, incluindo coordenadas baricêntricas, normais, Laplaciano cotangente, critérios de qualidade e robustez numérica; hipóteses e experimentos comparativos ainda em aberto.
 - ../projeto/vulkan-fox/: documentação e evolução do projeto VulkanFox / WolfStorm.
