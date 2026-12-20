@@ -23,10 +23,9 @@ EXPERIMENTOS
 - experimentos/069-baricentros-dos-tetraedros-na-cascata.md
   Testa distância entre baricentros, posição radial, continuidade direcional e uma combinação dessas medidas para orientar rotas na esfera. Em 12 distribuições por tamanho (8 a 20 pontos), nenhuma variante mostrou vantagem consistente sobre vizinho mais próximo + 2-opt; resultado exploratório, com pesos e amostra limitados.
 - experimentos/070-antecipacao-por-baricentros.md
-
-- experimentos/071-busca-antecipada-com-e-sem-baricentros.md
-  Comparação controlada entre busca em feixe com e sem sinal dos baricentros, usando mesma largura, mesmos pontos iniciais e 2-opt. Em 37 instâncias (8 a 20 pontos), a variante com baricentros não venceu nenhuma: empatou em 36 e perdeu em uma por cerca de 0,563%; não demonstrou vantagem nesta configuração.
-  Testa busca recedente com antecipação de 2 ou 3 entregas, usando a mudança angular entre direções radiais dos baricentros de tetraedros consecutivos. Em 12 distribuições por tamanho (8, 10, 12 e 16 pontos), os ganhos foram pequenos e inconsistentes; a janela de 3 passos piorou em 16 pontos. Vantagem geral não demonstrada.
+  Testa antecipação recedente de 2 ou 3 entregas usando a mudança angular entre direções radiais dos baricentros de tetraedros consecutivos. Em 12 distribuições por tamanho (8, 10, 12 e 16 pontos), os ganhos foram pequenos e inconsistentes; a janela de 3 passos piorou em 16 pontos. Vantagem geral não demonstrada.
+- experimentos/072-matriz-de-diferencas-dos-cruzamentos.md
+  Decompõe fatores em algarismos, constrói a matriz de produtos parciais e calcula diferenças entre ligações vizinhas. Demonstra que a matriz de diferenças cruzadas é o produto externo das diferenças dos fatores e, portanto, tem posto no máximo 1. Registra a matriz angular na esfera como hipótese futura; compressão e vantagem computacional ainda não demonstradas.
 - experimentos/019-colisao-vetor-residuo-comparacao-Q.md
   Constrói um triângulo isósceles e um escaleno com o mesmo vetor-resíduo (0,5; 0); compara Q após normalizar o perímetro e mostra que Q distingue este par específico, sem provar unicidade da assinatura (Rx,Ry,Q).
 - experimentos/001-baricentro-seis-areas-vetores.md
