@@ -128,3 +128,8 @@ Ver [linhas-expressas-radiais-e-angulares.md](linhas-expressas-radiais-e-angular
 ## Estudo 012 — avaliação externa e envio para a comunidade NoC
 
 Ver [plano-de-avaliacao-externa-e-envio-para-noc.md](plano-de-avaliacao-externa-e-envio-para-noc.md). Registra a intenção de, quando a pesquisa e a documentação estiverem maduras, preparar um pacote técnico e enviar a proposta a pesquisadores e comunidades de Networks-on-Chip (NoC) por e-mail, pedindo avaliação crítica. Inclui checklist de topologia, roteamento, simulações reproduzíveis, comparações, custos físicos e preparação da mensagem. É uma etapa futura condicionada à conclusão do projeto.
+
+
+## Estudo 014 — posicionamento adaptável por arquitetura x64 e ARM
+
+Ver [posicionamento-adaptavel-por-arquitetura-x64-e-arm.md](posicionamento-adaptavel-por-arquitetura-x64-e-arm.md). Registra a escolha de investigar a CPU emitindo comandos para a GPU com o controlador coordenando a comunicação, sem presumir que todos os dados precisem atravessá-lo. Propõe comparar uma disposição que favoreça CPU+GPU em sistemas x64 com outra que favoreça ARM+GPU em sistemas ARM, usando as rotas limpas observadas no desenho. É uma hipótese de posicionamento adaptável, ainda sem validação por simulação ou hardware.
