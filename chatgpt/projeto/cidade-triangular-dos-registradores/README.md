@@ -28,3 +28,17 @@ registros por anel = 6k:
 
 A cidade cresce em anéis e a distância ao centro cresce
 devagar: 90 registros a menos de 4 saltos da memória.
+
+## Estudo 001 — o controlador do meio
+
+Cidade circular contra grade quadrada, mesma quantidade de
+registros, saltos médios até o centro (controlador + memória):
+
+- 36 registros: circular 2,33 × quadrada 3,00
+- 60 registros: circular 3,00 × quadrada 3,97
+- 90 registros: circular 3,67 × quadrada 4,83
+
+O círculo ganha porque não tem canto morto: todo registro
+está a poucos anéis do centro. E girar o triângulo custa no
+máximo um passo de 120° para apontar ao controlador — três
+orientações, a certa está sempre a um giro de distância.
