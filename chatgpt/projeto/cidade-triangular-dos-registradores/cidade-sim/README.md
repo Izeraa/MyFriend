@@ -4,43 +4,147 @@ Simulador experimental em Rust para investigar a arquitetura da **Cidade Triangu
 
 ## Objetivo
 
-Modelar a rede de comunicação por etapas, começando por uma estrutura simples e evoluindo para:
+Construir um simulador de redes por ciclos discretos. Ele deverá permitir criar topologias, conectar pontos, transmitir pacotes, observar congestionamento e comparar arquiteturas sob as mesmas condições.
 
-1. setores, losangos e triângulos;
-2. pontos de rede e links direcionados ou bidirecionais;
-3. caminhos e roteamento;
-4. transmissão concorrente de pacotes;
-5. filas, buffers e congestionamento;
-6. roteamento alternativo e adaptativo;
-7. bancos de memória, cache e controladores;
-8. comparação com topologias convencionais de NoC.
+A CidadeSim não pretende simular bilhões de transistores. O foco é estudar a organização da rede, seus caminhos, recursos e comportamento de comunicação.
+
+## Legenda de andamento
+
+- **[confirmado]** — decisão ou etapa estabelecida e registrada.
+- **[quase]** — implementação iniciada, mas ainda precisa de validação ou conclusão.
+- **[ainda não]** — etapa planejada, ainda não implementada.
+- **[futuro]** — possibilidade para uma fase posterior; não é requisito fechado.
+
+Os estados indicam o andamento do projeto, não uma comprovação de desempenho em hardware real.
 
 ## Escala inicial de investigação
 
-A pesquisa considera como objetivo arquitetural **1.000 losangos** e uma escala de **1.000 setores**. O simulador mantém essas quantidades como parâmetros separados: a relação exata entre setor e losango, assim como a distribuição e a conectividade, ainda será definida.
+- **[confirmado]** Objetivo de investigar uma Cidade com 1.000 losangos.
+- **[confirmado]** Escala de 1.000 setores aceita como configuração inicial.
+- **[confirmado]** Cada losango é composto por quatro triângulos.
+- **[ainda não]** Relação exata entre setores e losangos.
+- **[ainda não]** Distribuição geométrica definitiva, vizinhanças e conexões físicas.
 
-Cada losango será representado por quatro triângulos. Isso não significa que cada triângulo seja automaticamente um registrador, núcleo ou conexão.
+O simulador mantém a quantidade de setores e losangos como parâmetros separados. Não presume que sejam a mesma entidade nem que cada triângulo seja automaticamente um registrador, núcleo ou conexão.
 
-## Estado atual
+## Etapas do projeto
 
-**Versão 0.2 — entidades e grafo básico de conexões.**
+### Etapa 0 — Fundação do projeto
 
-O código define triângulos, losangos, setores e pontos de rede. O módulo `network` permite cadastrar conexões direcionadas ou bidirecionais, com capacidade abstrata por ciclo, e valida origem, destino, identificadores e capacidade. A demonstração cria uma ligação entre dois setores apenas para exercitar a estrutura; ela não representa a topologia definitiva da Cidade.
+- **[confirmado]** Criar o projeto Rust `cidade_sim`.
+- **[confirmado]** Criar a estrutura `src/lib.rs` e `src/main.rs`.
+- **[confirmado]** Definir entidades iniciais: `Triangle`, `Diamond`, `Sector` e `City`.
+- **[confirmado]** Manter a quantidade de setores e losangos configurável.
+- **[quase]** Compilar o projeto e executar os testes iniciais em um ambiente Rust.
 
-As simulações serão tratadas como experimentos: hipóteses e parâmetros serão identificados, e resultados não serão apresentados como medições de hardware real.
+### Etapa 1 — Pontos e conexões
+
+- **[confirmado]** Criar o módulo `network`.
+- **[confirmado]** Representar pontos de rede com `NodeId`.
+- **[confirmado]** Cadastrar links direcionados ou bidirecionais.
+- **[confirmado]** Associar uma capacidade abstrata por ciclo a cada link.
+- **[confirmado]** Validar origem, destino, identificador repetido, auto conexão e capacidade zero.
+- **[quase]** Compilar e executar os testes do módulo de rede.
+- **[ainda não]** Definir quais pontos realmente devem ser ligados na geometria da Cidade.
+
+A conexão demonstrativa entre dois setores em `main.rs` serve apenas para testar o cadastro. Ela não define a topologia oficial.
+
+### Etapa 2 — Descoberta de caminhos
+
+- **[ainda não]** Encontrar uma rota entre origem e destino.
+- **[ainda não]** Informar a sequência de links utilizada.
+- **[ainda não]** Contar saltos e distância lógica.
+- **[ainda não]** Encontrar caminhos alternativos.
+- **[ainda não]** Detectar destinos sem rota.
+- **[ainda não]** Testar ciclos na rede e impedir buscas infinitas.
+
+### Etapa 3 — Pacotes e transmissão
+
+- **[ainda não]** Criar uma estrutura de pacote com origem, destino e tamanho.
+- **[ainda não]** Simular avanço da transmissão por ciclos discretos.
+- **[ainda não]** Respeitar a capacidade de cada link.
+- **[ainda não]** Registrar entrega, espera e falha de entrega.
+
+### Etapa 4 — Concorrência, filas e congestionamento
+
+- **[ainda não]** Permitir vários pacotes simultâneos.
+- **[ainda não]** Criar filas e buffers nos pontos de rede.
+- **[ainda não]** Medir utilização dos links e pontos.
+- **[ainda não]** Medir vazão, latência e tamanho das filas.
+- **[ainda não]** Identificar gargalos e disputas por recursos.
+- **[ainda não]** Comparar caminhos compartilhados e fisicamente independentes.
+
+### Etapa 5 — Roteamento e controle adaptativo
+
+- **[ainda não]** Escolher rotas alternativas quando houver congestionamento.
+- **[ainda não]** Comparar roteamento fixo, distribuído e híbrido.
+- **[ainda não]** Investigar prioridades e justiça entre fluxos.
+- **[ainda não]** Testar redistribuição de solicitações entre regiões.
+
+### Etapa 6 — Memória e controladores
+
+- **[ainda não]** Modelar bancos de memória.
+- **[ainda não]** Modelar cache e dados compartilhados.
+- **[ainda não]** Investigar diretórios centrais e regionais.
+- **[ainda não]** Modelar coerência e transferência de autoridade.
+- **[ainda não]** Representar controlador de memória e controlador de vídeo.
+
+### Etapa 7 — Geometria da Cidade Triangular
+
+- **[ainda não]** Formalizar a disposição dos triângulos e losangos.
+- **[ainda não]** Representar caminhos radiais, circulares e angulares.
+- **[ainda não]** Diferenciar caminhos internos e externos.
+- **[ainda não]** Definir cruzamentos, portas e recursos compartilhados.
+- **[ainda não]** Gerar a topologia a partir dos parâmetros geométricos.
+- **[ainda não]** Testar a escala de 1.000 setores e 1.000 losangos.
+
+A geometria só será considerada uma rede física quando suas conexões, portas, roteadores e capacidades estiverem explicitamente representados no modelo.
+
+### Etapa 8 — Processadores e cargas de trabalho
+
+- **[futuro]** Representar CPU, GPU, ARM e NPU como componentes separados.
+- **[futuro]** Modelar cargas de trabalho e padrões de comunicação.
+- **[futuro]** Investigar posicionamento adaptável conforme o perfil de uso.
+- **[futuro]** Medir gargalos entre processamento, memória e comunicação.
+
+### Etapa 9 — Comparação e avaliação externa
+
+- **[futuro]** Comparar a Cidade Triangular com malhas e outras topologias de NoC.
+- **[futuro]** Repetir os testes com a mesma demanda e capacidades equivalentes.
+- **[futuro]** Registrar resultados favoráveis e desfavoráveis à Cidade.
+- **[futuro]** Preparar documentação técnica e solicitar avaliação de pesquisadores e comunidades de NoC.
+
+## Métricas que queremos acompanhar
+
+- Vazão: quantidade de dados ou pacotes entregues por unidade de tempo.
+- Latência: tempo entre envio e entrega.
+- Saltos: quantidade de links percorridos.
+- Congestionamento: espera e ocupação de filas.
+- Utilização: quanto da capacidade de cada recurso está sendo usado.
+- Paralelismo: quantos fluxos avançam simultaneamente.
+- Independência: quais recursos físicos são compartilhados entre rotas.
+- Custo: quantidade de links, portas, buffers e recursos necessários.
+
+Sempre que possível, apresentar números absolutos e percentuais. Um percentual de comparação não deve ser confundido com capacidade física.
+
+## Regras de pesquisa
+
+1. Toda simulação deve declarar suas premissas.
+2. Exemplos com números inventados devem ser identificados como ilustrativos.
+3. Caminhos desenhados em direções diferentes não são automaticamente conexões físicas independentes.
+4. Mais setores não garantem, sozinhos, mais vazão: links, portas, roteadores, buffers e endpoints também limitam a rede.
+5. Comparações devem usar a mesma demanda e condições equivalentes.
+6. Se outra topologia apresentar resultado melhor, isso também será registrado.
 
 ## Executar
 
+Na pasta `cidade-sim`:
+
 ```bash
 cargo run
-```
-
-Executar os testes:
-
-```bash
 cargo test
 ```
 
 ## Princípio
 
-A CidadeSim deve comparar arquiteturas sob condições equivalentes e registrar também resultados desfavoráveis à proposta triangular.
+**A CidadeSim deve ajudar a descobrir o que funciona, o que não funciona e por quê — não apenas confirmar a ideia inicial.**
