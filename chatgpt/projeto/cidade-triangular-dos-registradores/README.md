@@ -119,3 +119,7 @@ Ver [coordenadas-cartesianas-circulo-trigonometrico-e-versores.md](coordenadas-c
 ## Estudo 010 — losangos, linhas angulares e lei dos cossenos
 
 Ver [losangos-linhas-angulares-e-lei-dos-cossenos.md](losangos-linhas-angulares-e-lei-dos-cossenos.md). Registra a observação de que losangos empilhados/encaixados podem formar os anéis concêntricos e, ao mesmo tempo, estabelecer linhas em diferentes ângulos. Aplica a lei dos cossenos para calcular a distância entre registradores em posições radiais e angulares diferentes. Distingue distância geométrica, arco e caminho pelas conexões físicas. É uma hipótese geométrica a testar, não uma vantagem de desempenho demonstrada.
+
+## Estudo 011 — linhas expressas radiais e angulares
+
+Ver [linhas-expressas-radiais-e-angulares.md](linhas-expressas-radiais-e-angulares.md). Registra a Cidade como uma rede de rotas expressas: linhas radiais ligam bairros ao centro; linhas angulares conectam bairros entre si pelos losangos; rotas mistas combinam as duas. Também documenta a diretriz preliminar de evitar conexões físicas redundantes de ida e volta quando uma ligação bidirecional bastar, sem proibir canais separados, ciclos úteis ou cruzamentos sem junção. A topologia e o desempenho ainda precisam ser testados.
