@@ -123,3 +123,8 @@ Ver [losangos-linhas-angulares-e-lei-dos-cossenos.md](losangos-linhas-angulares-
 ## Estudo 011 — linhas expressas radiais e angulares
 
 Ver [linhas-expressas-radiais-e-angulares.md](linhas-expressas-radiais-e-angulares.md). Registra a Cidade como uma rede de rotas expressas: linhas radiais ligam bairros ao centro; linhas angulares conectam bairros entre si pelos losangos; rotas mistas combinam as duas. Também documenta a diretriz preliminar de evitar conexões físicas redundantes de ida e volta quando uma ligação bidirecional bastar, sem proibir canais separados, ciclos úteis ou cruzamentos sem junção. A topologia e o desempenho ainda precisam ser testados.
+
+
+## Estudo 012 — avaliação externa e envio para a comunidade NoC
+
+Ver [plano-de-avaliacao-externa-e-envio-para-noc.md](plano-de-avaliacao-externa-e-envio-para-noc.md). Registra a intenção de, quando a pesquisa e a documentação estiverem maduras, preparar um pacote técnico e enviar a proposta a pesquisadores e comunidades de Networks-on-Chip (NoC) por e-mail, pedindo avaliação crítica. Inclui checklist de topologia, roteamento, simulações reproduzíveis, comparações, custos físicos e preparação da mensagem. É uma etapa futura condicionada à conclusão do projeto.
