@@ -1,5 +1,8 @@
 //! Fundação do modelo geométrico da CidadeSim.
 
+pub mod network;
+pub use network::{Link, LinkError, Network, NodeId};
+
 /// Triângulo básico da arquitetura.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Triangle {
@@ -54,7 +57,7 @@ impl Default for CityConfig {
     }
 }
 
-/// Estrutura inicial da Cidade. Ainda não contém links nem roteamento.
+/// Estrutura geométrica da Cidade. As conexões são mantidas em Network.
 #[derive(Debug)]
 pub struct City {
     pub sectors: Vec<Sector>,
