@@ -89,6 +89,11 @@ impl Network {
         &self.links
     }
 
+    /// Informa se o ponto existe nesta rede.
+    pub fn contains_node(&self, node: NodeId) -> bool {
+        self.nodes.contains(&node)
+    }
+
     /// Retorna conexões que permitem sair do ponto informado.
     /// Uma conexão bidirecional também pode ser percorrida no sentido inverso.
     pub fn outgoing_links(&self, node: NodeId) -> impl Iterator<Item = (Link, NodeId)> + '_ {
