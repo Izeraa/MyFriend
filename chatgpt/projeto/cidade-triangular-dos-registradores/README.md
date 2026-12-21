@@ -103,3 +103,7 @@ anéis, o dado da CPU e da NPU desce pelo eixo do hexágono.
 ## Estudo 006 — ciclos binários especialmente curtos
 
 Ver [ciclos-binarios-especialmente-curtos.md](ciclos-binarios-especialmente-curtos.md). Investiga períodos de expansões binárias de frações, a ordem multiplicativa de 2 módulo o denominador e o percurso dos restos como estados. Inclui os testes 35/51 e 21/85 (períodos de 8 bits) e propõe estudar detecção de ciclos na Cidade dos Registradores. A relação com desempenho de hardware permanece hipótese, não resultado demonstrado.
+
+## Estudo 007 — trapézios e caminhos angulares
+
+Ver [trapezios-e-caminhos-angulares.md](trapezios-e-caminhos-angulares.md). Investiga como triângulos entre os anéis de 6, 12 e 18 registradores podem formar regiões trapezoidais e oferecer rotas diagonais. A hipótese é que dados possam mudar de direção angularmente sem seguir apenas caminhos radiais e circulares. O próximo passo é definir as coordenadas e todas as arestas físicas da malha antes de calcular caminhos e congestionamento. Nenhuma vantagem de desempenho foi presumida.
