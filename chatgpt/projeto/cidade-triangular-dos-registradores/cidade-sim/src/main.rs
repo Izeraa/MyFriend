@@ -1,13 +1,27 @@
-use cidade_sim::{City, CityConfig};
+use cidade_sim::{City, CityConfig, Network, Link, NodeId};
 
 fn main() {
     let config = CityConfig::default();
     let city = City::new(config);
+    let mut network = Network::from_city(&city);
 
-    println!("CidadeSim 0.1");
+    // Ligação demonstrativa: não representa ainda a topologia definitiva.
+    network
+        .add_link(Link {
+            id: 0,
+            from: NodeId::Sector(0),
+            to: NodeId::Sector(1),
+            capacity_per_cycle: 1,
+            bidirectional: true,
+        })
+        .expect("a ligação demonstrativa deve ser válida");
+
+    println!("CidadeSim 0.2");
     println!("Setores: {}", city.sectors.len());
     println!("Losangos: {}", city.diamonds.len());
     println!("Triângulos: {}", city.diamonds.len() * 4);
-    println!("Estado: estrutura geométrica inicial criada.");
-    println!("Links, roteamento e transmissão: ainda não implementados.");
+    println!("Pontos registrados na rede: {}", network.nodes().count());
+    println!("Conexões cadastradas: {}", network.links().len());
+    println!("Estado: grafo básico de conexões disponível.");
+    println!("Roteamento e transmissão de pacotes: próximos passos.");
 }
