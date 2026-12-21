@@ -54,3 +54,18 @@ centro é cache perto de todos — nenhuma extremidade
 (CPU/GPU/NPU/ARM) fica longe da memória que mais usa.
 É o princípio da cidade: o que todos precisam mora no meio,
 o que cada um faz mora na ponta.
+
+## Estudo 003 — congestionamento com cache central
+
+Todos os registros pedem o cache central ao mesmo tempo.
+As ruas do anel interno são o gargalo: só 6 ruas ligam o
+primeiro anel ao centro.
+
+- 36 registros: ~6 ticks até todos chegarem
+- 60 registros: ~10 ticks
+- 90 registros: ~15 ticks
+
+Leitura honesta: cache no meio encurta a distância de cada
+um, mas concentra o tráfego de todos. O centro precisa de
+ruas largas — ou de cache em camadas, um pedaço em cada
+anel, para nem todo pedido precisar chegar ao meio.
