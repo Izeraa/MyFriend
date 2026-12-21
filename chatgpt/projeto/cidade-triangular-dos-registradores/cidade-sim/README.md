@@ -127,6 +127,16 @@ A geometria só será considerada uma rede física quando suas conexões, portas
 
 Sempre que possível, apresentar números absolutos e percentuais. Um percentual de comparação não deve ser confundido com capacidade física.
 
+## Revisão técnica atual
+
+- **[confirmado]** Corrigido o avanço entre saltos para que o pacote mantenha seu tamanho original em cada link.
+- **[confirmado]** A busca BFS agora rejeita origem ou destino que não existam na rede, inclusive quando origem e destino são iguais.
+- **[confirmado]** Pacotes de tamanho zero são contabilizados como falha.
+- **[confirmado]** A fila usa rotação por ciclo para evitar que a ordem inicial tenha prioridade permanente.
+- **[confirmado]** A simulação registra latência total dos pacotes entregues.
+- **[ainda não]** Validar a revisão com compilação e `cargo test` em ambiente Rust.
+- **[ainda não]** Definir se links bidirecionais devem compartilhar capacidade (half-duplex) ou ter capacidade independente por sentido (full-duplex). A implementação atual compartilha a capacidade.
+
 ## Regras de pesquisa
 
 1. Toda simulação deve declarar suas premissas.
