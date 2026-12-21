@@ -42,6 +42,9 @@ Separar observações, hipóteses, definições, cálculos numéricos e demonstr
 - [Experimento 016 — Seis pontos: o octaedro é o mínimo](experimentos/016-octaedro-minimo.md)
   Simetria clássica é o mínimo de Gram; 5 pontos ficam em aberto.
 
+- [Experimento 017 — Cinco pontos: pirâmide vence bipirâmide](experimentos/017-cinco-pontos.md)
+  Sem sólido regular, o mínimo negocia: polo + 4 a −24°.
+
 ## Direções de investigação
 
 - Investigar assinaturas geométricas de configurações de pontos.
