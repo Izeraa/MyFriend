@@ -1,5 +1,5 @@
-//! Etapa 2 — Descoberta de caminhos (BFS) e Etapa 3 — Pacotes.
-//! Etapa 4 — filas/congestionamento simples por ciclo.
+//! Etapa 2 — Descoberta de caminhos (BFS).
+//! Etapas 3 e 4 — Pacotes, transmissão por ciclos e contenção por link.
 
 use crate::network::{Network, NodeId};
 use std::collections::{HashMap, HashSet, VecDeque};
@@ -17,40 +17,56 @@ impl Route {
     }
 }
 
-/// BFS: rota mais curta em saltos, sem busca infinita em ciclos.
+/// BFS encontra uma rota com o menor número de saltos.
+/// Retorna None se origem ou destino não existirem, ou se não houver caminho.
 pub fn find_route(network: &Network, from: NodeId, to: NodeId) -> Option<Route> {
-    if from == to {
-        return Some(Route { nodes: vec![from], link_ids: vec![] });
+    if !network.contains_node(from) || !network.contains_node(to) {
+        return None;
     }
+
+    if from == to {
+        return Some(Route {
+            nodes: vec![from],
+            link_ids: Vec::new(),
+        });
+    }
+
     let mut visited: HashSet<NodeId> = HashSet::from([from]);
     let mut parent: HashMap<NodeId, (NodeId, usize)> = HashMap::new();
     let mut queue: VecDeque<NodeId> = VecDeque::from([from]);
+
     while let Some(node) = queue.pop_front() {
         for (link, next) in network.outgoing_links(node) {
             if visited.insert(next) {
                 parent.insert(next, (node, link.id));
+
                 if next == to {
                     let mut nodes = vec![to];
-                    let mut link_ids = vec![];
-                    let mut cur = to;
-                    while cur != from {
-                        let (prev, lid) = parent[&cur];
-                        link_ids.push(lid);
-                        nodes.push(prev);
-                        cur = prev;
+                    let mut link_ids = Vec::new();
+                    let mut current = to;
+
+                    while current != from {
+                        let (previous, link_id) = parent[&current];
+                        link_ids.push(link_id);
+                        nodes.push(previous);
+                        current = previous;
                     }
+
                     nodes.reverse();
                     link_ids.reverse();
+
                     return Some(Route { nodes, link_ids });
                 }
+
                 queue.push_back(next);
             }
         }
     }
+
     None
 }
 
-/// Pacote com origem, destino e tamanho em unidades.
+/// Pacote com origem, destino e tamanho em unidades abstratas.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Packet {
     pub id: usize,
@@ -59,77 +75,111 @@ pub struct Packet {
     pub size: u32,
 }
 
-/// Resultado de uma simulação por ciclos discretos.
+/// Resultado agregado da simulação.
+///
+/// total_wait soma os ciclos em que pacotes ativos não conseguiram transmitir.
+/// total_latency soma os ciclos entre entrada e entrega de cada pacote entregue.
 #[derive(Debug, Default, Clone, PartialEq, Eq)]
 pub struct SimResult {
     pub delivered: usize,
     pub failed: usize,
     pub cycles: u64,
     pub total_wait: u64,
+    pub total_latency: u64,
 }
 
-/// Simula pacotes avançando pela rota, respeitando a capacidade
-/// de cada link por ciclo. Fila simples: quem não couber espera.
+struct InFlight {
+    route: Route,
+    hop: usize,
+    remaining: u32,
+    packet_size: u32,
+    wait: u64,
+    elapsed: u64,
+}
+
+/// Simula transmissão por ciclos discretos.
+///
+/// Premissas desta versão:
+/// - cada link tem uma capacidade agregada por ciclo;
+/// - um link bidirecional compartilha essa capacidade entre os dois sentidos;
+/// - um pacote só começa o próximo salto no ciclo seguinte ao concluir o link atual;
+/// - a fila usa rotação simples para evitar prioridade fixa por ordem de entrada;
+/// - pacotes de tamanho zero ou com origem/destino inexistente falham.
 pub fn simulate(network: &Network, packets: &[Packet]) -> SimResult {
     let mut result = SimResult::default();
-    // estado: (pacote, rota, posição no link atual, restante no link)
-    struct InFlight {
-        route: Route,
-        hop: usize,
-        remaining: u32,
-        wait: u64,
-    }
-    let mut active: Vec<InFlight> = Vec::new();
-    for p in packets {
-        match find_route(network, p.from, p.to) {
-            Some(route) if route.hops() > 0 => active.push(InFlight {
+    let mut active: VecDeque<InFlight> = VecDeque::new();
+
+    for packet in packets {
+        if packet.size == 0 {
+            result.failed += 1;
+            continue;
+        }
+
+        match find_route(network, packet.from, packet.to) {
+            Some(route) if route.hops() == 0 => {
+                result.delivered += 1;
+            }
+            Some(route) => active.push_back(InFlight {
                 route,
                 hop: 0,
-                remaining: p.size,
+                remaining: packet.size,
+                packet_size: packet.size,
                 wait: 0,
+                elapsed: 0,
             }),
-            Some(_) => result.delivered += 1,
             None => result.failed += 1,
         }
     }
+
     let capacity: HashMap<usize, u32> = network
         .links()
         .iter()
-        .map(|l| (l.id, l.capacity_per_cycle))
+        .map(|link| (link.id, link.capacity_per_cycle))
         .collect();
+
     while !active.is_empty() {
         result.cycles += 1;
         let mut used: HashMap<usize, u32> = HashMap::new();
-        let mut next_active = Vec::new();
-        for mut f in active {
-            let lid = f.route.link_ids[f.hop];
-            let cap = capacity[&lid];
-            let used_here = used.entry(lid).or_insert(0);
-            if *used_here >= cap {
-                f.wait += 1;
-                next_active.push(f);
+        let active_this_cycle = active.len();
+
+        for _ in 0..active_this_cycle {
+            let mut flight = active.pop_front().expect("active queue length is known");
+            flight.elapsed += 1;
+
+            let link_id = flight.route.link_ids[flight.hop];
+            let link_capacity = capacity[&link_id];
+            let used_on_link = used.entry(link_id).or_insert(0);
+            let available = link_capacity.saturating_sub(*used_on_link);
+
+            if available == 0 {
+                flight.wait += 1;
+                active.push_back(flight);
                 continue;
             }
-            let send = (*used_here + f.remaining).min(cap) - *used_here;
-            let send = send.max(1).min(f.remaining);
-            *used_here += send;
-            f.remaining -= send;
-            if f.remaining == 0 {
-                f.hop += 1;
-                if f.hop >= f.route.hops() {
+
+            let sent = flight.remaining.min(available);
+            *used_on_link += sent;
+            flight.remaining -= sent;
+
+            if flight.remaining == 0 {
+                flight.hop += 1;
+
+                if flight.hop == flight.route.hops() {
                     result.delivered += 1;
-                    result.total_wait += f.wait;
+                    result.total_wait += flight.wait;
+                    result.total_latency += flight.elapsed;
                     continue;
                 }
-                f.remaining = 1;
+
+                // Cada salto transporta o pacote inteiro. O próximo link
+                // só poderá ser usado no próximo ciclo.
+                flight.remaining = flight.packet_size;
             }
-            next_active.push(f);
-        }
-        active = next_active;
-        if result.cycles > 1_000_000 {
-            break;
+
+            active.push_back(flight);
         }
     }
+
     result
 }
 
@@ -140,44 +190,165 @@ mod tests {
     use crate::{City, CityConfig};
 
     fn ring_network() -> Network {
-        let city = City::new(CityConfig { sector_count: 6, diamond_count: 0 });
-        let mut net = Network::from_city(&city);
-        for i in 0..6 {
-            net.add_link(Link {
-                id: i,
-                from: NodeId::Sector(i),
-                to: NodeId::Sector((i + 1) % 6),
-                capacity_per_cycle: 1,
-                bidirectional: true,
-            })
-            .unwrap();
+        let city = City::new(CityConfig {
+            sector_count: 6,
+            diamond_count: 0,
+        });
+        let mut network = Network::from_city(&city);
+
+        for index in 0..6 {
+            network
+                .add_link(Link {
+                    id: index,
+                    from: NodeId::Sector(index),
+                    to: NodeId::Sector((index + 1) % 6),
+                    capacity_per_cycle: 1,
+                    bidirectional: true,
+                })
+                .unwrap();
         }
-        net
+
+        network
     }
 
     #[test]
     fn finds_shortest_route_in_ring() {
-        let net = ring_network();
-        let route = find_route(&net, NodeId::Sector(0), NodeId::Sector(3)).unwrap();
+        let network = ring_network();
+        let route = find_route(&network, NodeId::Sector(0), NodeId::Sector(3)).unwrap();
         assert_eq!(route.hops(), 3);
     }
 
     #[test]
-    fn unreachable_destination_returns_none() {
-        let city = City::new(CityConfig { sector_count: 2, diamond_count: 0 });
-        let net = Network::from_city(&city);
-        assert!(find_route(&net, NodeId::Sector(0), NodeId::Sector(1)).is_none());
+    fn unreachable_or_unknown_destination_returns_none() {
+        let city = City::new(CityConfig {
+            sector_count: 2,
+            diamond_count: 0,
+        });
+        let network = Network::from_city(&city);
+
+        assert!(find_route(&network, NodeId::Sector(0), NodeId::Sector(1)).is_none());
+        assert!(find_route(&network, NodeId::Sector(99), NodeId::Sector(99)).is_none());
     }
 
     #[test]
     fn packets_deliver_and_congestion_waits() {
-        let net = ring_network();
+        let network = ring_network();
         let packets: Vec<Packet> = (0..6)
-            .map(|i| Packet { id: i, from: NodeId::Sector(i), to: NodeId::Sector((i + 3) % 6), size: 1 })
+            .map(|index| Packet {
+                id: index,
+                from: NodeId::Sector(index),
+                to: NodeId::Sector((index + 3) % 6),
+                size: 1,
+            })
             .collect();
-        let r = simulate(&net, &packets);
-        assert_eq!(r.delivered, 6);
-        assert_eq!(r.failed, 0);
-        assert!(r.cycles >= 3);
+
+        let result = simulate(&network, &packets);
+        assert_eq!(result.delivered, 6);
+        assert_eq!(result.failed, 0);
+        assert!(result.cycles >= 3);
+    }
+
+    #[test]
+    fn packet_size_is_preserved_across_every_hop() {
+        let city = City::new(CityConfig {
+            sector_count: 3,
+            diamond_count: 0,
+        });
+        let mut network = Network::from_city(&city);
+
+        for (id, from, to) in [
+            (0, NodeId::Sector(0), NodeId::Sector(1)),
+            (1, NodeId::Sector(1), NodeId::Sector(2)),
+        ] {
+            network
+                .add_link(Link {
+                    id,
+                    from,
+                    to,
+                    capacity_per_cycle: 1,
+                    bidirectional: false,
+                })
+                .unwrap();
+        }
+
+        let result = simulate(
+            &network,
+            &[Packet {
+                id: 7,
+                from: NodeId::Sector(0),
+                to: NodeId::Sector(2),
+                size: 3,
+            }],
+        );
+
+        assert_eq!(result.delivered, 1);
+        assert_eq!(result.cycles, 6);
+        assert_eq!(result.total_latency, 6);
+    }
+
+    #[test]
+    fn zero_size_and_unknown_endpoint_packets_fail() {
+        let network = ring_network();
+        let result = simulate(
+            &network,
+            &[
+                Packet {
+                    id: 1,
+                    from: NodeId::Sector(0),
+                    to: NodeId::Sector(1),
+                    size: 0,
+                },
+                Packet {
+                    id: 2,
+                    from: NodeId::Sector(99),
+                    to: NodeId::Sector(99),
+                    size: 1,
+                },
+            ],
+        );
+
+        assert_eq!(result.failed, 2);
+        assert_eq!(result.delivered, 0);
+    }
+
+    #[test]
+    fn rotation_gives_waiting_packets_a_turn() {
+        let city = City::new(CityConfig {
+            sector_count: 2,
+            diamond_count: 0,
+        });
+        let mut network = Network::from_city(&city);
+        network
+            .add_link(Link {
+                id: 0,
+                from: NodeId::Sector(0),
+                to: NodeId::Sector(1),
+                capacity_per_cycle: 1,
+                bidirectional: true,
+            })
+            .unwrap();
+
+        let result = simulate(
+            &network,
+            &[
+                Packet {
+                    id: 1,
+                    from: NodeId::Sector(0),
+                    to: NodeId::Sector(1),
+                    size: 1,
+                },
+                Packet {
+                    id: 2,
+                    from: NodeId::Sector(1),
+                    to: NodeId::Sector(0),
+                    size: 1,
+                },
+            ],
+        );
+
+        assert_eq!(result.delivered, 2);
+        assert_eq!(result.cycles, 2);
+        assert_eq!(result.total_wait, 1);
+        assert_eq!(result.total_latency, 3);
     }
 }
