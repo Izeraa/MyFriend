@@ -35,7 +35,7 @@ O simulador mantém a quantidade de setores e losangos como parâmetros separado
 - **[confirmado]** Criar a estrutura `src/lib.rs` e `src/main.rs`.
 - **[confirmado]** Definir entidades iniciais: `Triangle`, `Diamond`, `Sector` e `City`.
 - **[confirmado]** Manter a quantidade de setores e losangos configurável.
-- **[quase]** Compilar o projeto e executar os testes iniciais em um ambiente Rust.
+- **[confirmado]** Compilar o projeto e executar os testes iniciais em um ambiente Rust (Muse, 2026-12-21: 12 testes verdes).
 
 ### Etapa 1 — Pontos e conexões
 
@@ -44,33 +44,33 @@ O simulador mantém a quantidade de setores e losangos como parâmetros separado
 - **[confirmado]** Cadastrar links direcionados ou bidirecionais.
 - **[confirmado]** Associar uma capacidade abstrata por ciclo a cada link.
 - **[confirmado]** Validar origem, destino, identificador repetido, auto conexão e capacidade zero.
-- **[quase]** Compilar e executar os testes do módulo de rede.
+- **[confirmado]** Compilar e executar os testes do módulo de rede.
 - **[ainda não]** Definir quais pontos realmente devem ser ligados na geometria da Cidade.
 
 A conexão demonstrativa entre dois setores em `main.rs` serve apenas para testar o cadastro. Ela não define a topologia oficial.
 
 ### Etapa 2 — Descoberta de caminhos
 
-- **[ainda não]** Encontrar uma rota entre origem e destino.
-- **[ainda não]** Informar a sequência de links utilizada.
-- **[ainda não]** Contar saltos e distância lógica.
+- **[confirmado]** Encontrar uma rota entre origem e destino (BFS, `routing.rs`).
+- **[confirmado]** Informar a sequência de links utilizada.
+- **[confirmado]** Contar saltos e distância lógica.
 - **[ainda não]** Encontrar caminhos alternativos.
-- **[ainda não]** Detectar destinos sem rota.
-- **[ainda não]** Testar ciclos na rede e impedir buscas infinitas.
+- **[confirmado]** Detectar destinos sem rota.
+- **[confirmado]** Testar ciclos na rede e impedir buscas infinitas.
 
 ### Etapa 3 — Pacotes e transmissão
 
-- **[ainda não]** Criar uma estrutura de pacote com origem, destino e tamanho.
-- **[ainda não]** Simular avanço da transmissão por ciclos discretos.
-- **[ainda não]** Respeitar a capacidade de cada link.
-- **[ainda não]** Registrar entrega, espera e falha de entrega.
+- **[confirmado]** Criar uma estrutura de pacote com origem, destino e tamanho.
+- **[confirmado]** Simular avanço da transmissão por ciclos discretos.
+- **[confirmado]** Respeitar a capacidade de cada link.
+- **[confirmado]** Registrar entrega, espera e falha de entrega.
 
 ### Etapa 4 — Concorrência, filas e congestionamento
 
-- **[ainda não]** Permitir vários pacotes simultâneos.
-- **[ainda não]** Criar filas e buffers nos pontos de rede.
+- **[confirmado]** Permitir vários pacotes simultâneos.
+- **[quase]** Criar filas e buffers nos pontos de rede (fila simples por link).
 - **[ainda não]** Medir utilização dos links e pontos.
-- **[ainda não]** Medir vazão, latência e tamanho das filas.
+- **[quase]** Medir vazão, latência e tamanho das filas (ciclos e espera total).
 - **[ainda não]** Identificar gargalos e disputas por recursos.
 - **[ainda não]** Comparar caminhos compartilhados e fisicamente independentes.
 
@@ -92,10 +92,10 @@ A conexão demonstrativa entre dois setores em `main.rs` serve apenas para testa
 ### Etapa 7 — Geometria da Cidade Triangular
 
 - **[ainda não]** Formalizar a disposição dos triângulos e losangos.
-- **[ainda não]** Representar caminhos radiais, circulares e angulares.
+- **[quase]** Representar caminhos radiais, circulares e angulares (`city_topology.rs`: circulares + radiais).
 - **[ainda não]** Diferenciar caminhos internos e externos.
 - **[ainda não]** Definir cruzamentos, portas e recursos compartilhados.
-- **[ainda não]** Gerar a topologia a partir dos parâmetros geométricos.
+- **[quase]** Gerar a topologia a partir dos parâmetros geométricos (anéis 6k).
 - **[ainda não]** Testar a escala de 1.000 setores e 1.000 losangos.
 
 A geometria só será considerada uma rede física quando suas conexões, portas, roteadores e capacidades estiverem explicitamente representados no modelo.

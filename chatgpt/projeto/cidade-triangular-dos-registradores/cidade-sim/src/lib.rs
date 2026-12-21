@@ -1,6 +1,8 @@
 //! Fundação do modelo geométrico da CidadeSim.
 
 pub mod network;
+pub mod routing;
+pub mod city_topology;
 pub use network::{Link, LinkError, Network, NodeId};
 
 /// Triângulo básico da arquitetura.
