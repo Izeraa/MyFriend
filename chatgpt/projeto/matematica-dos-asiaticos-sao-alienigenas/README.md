@@ -27,6 +27,9 @@ Separar observações, hipóteses, definições, cálculos numéricos e demonstr
 - [Experimento 011 — Ponte: resíduo × independência](experimentos/011-ponte-residuo-independencia.md)
   As fórmulas dos triângulos evoluem esta pesquisa: |R|² e I² falam a mesma língua do ângulo; tetraedro tem |R|=1 e I=0,770.
 
+- [Experimento 012 — Configuração inteira: resíduo de n pontos](experimentos/012-configuracao-inteira.md)
+  Acaso não equilibra: |R| cresce como √n; R=0 é desenho, não sorte.
+
 ## Direções de investigação
 
 - Investigar assinaturas geométricas de configurações de pontos.
