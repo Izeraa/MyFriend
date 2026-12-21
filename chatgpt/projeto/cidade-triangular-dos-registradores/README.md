@@ -84,3 +84,18 @@ esquenta é a borda, porque a potência total precisa sair
 pelo perímetro. O desenho circular espalha a saída do calor
 por toda a volta, sem canto para acumular. Limite honesto:
 difusão simples, não modelo térmico de silício.
+
+## Estudo 005 — CPU e NPU alinhadas ao hexágono
+
+O anel interno forma um hexágono ao redor do controlador
+(observação de Izera, 2026-12-21). Alinhando CPU e NPU aos
+vértices opostos do hexágono, o caminho extremidade→centro
+é reto, um registro por anel:
+
+- 3 anéis (36 registros): CPU/NPU a 3 saltos retos do centro
+- 4 anéis (60): 4 saltos
+- 5 anéis (90): 5 saltos
+
+A média geral não muda (2,33 / 3,00 / 3,67), mas as
+extremidades ganham avenida reta: sem zigue-zague entre
+anéis, o dado da CPU e da NPU desce pelo eixo do hexágono.
