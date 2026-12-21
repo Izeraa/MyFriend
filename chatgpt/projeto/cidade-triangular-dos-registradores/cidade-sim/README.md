@@ -43,6 +43,7 @@ O simulador mantém a quantidade de setores e losangos como parâmetros separado
 - **[confirmado]** Representar pontos de rede com `NodeId`.
 - **[confirmado]** Cadastrar links direcionados ou bidirecionais.
 - **[confirmado]** Associar uma capacidade abstrata por ciclo a cada link.
+- **[confirmado]** Permitir configurar capacidade compartilhada (half-duplex) ou independente por sentido (full-duplex) em links bidirecionais.
 - **[confirmado]** Validar origem, destino, identificador repetido, auto conexão e capacidade zero.
 - **[confirmado]** Compilar e executar os testes do módulo de rede.
 - **[ainda não]** Definir quais pontos realmente devem ser ligados na geometria da Cidade.
@@ -134,8 +135,28 @@ Sempre que possível, apresentar números absolutos e percentuais. Um percentual
 - **[confirmado]** Pacotes de tamanho zero são contabilizados como falha.
 - **[confirmado]** A fila usa rotação por ciclo para evitar que a ordem inicial tenha prioridade permanente.
 - **[confirmado]** A simulação registra latência total dos pacotes entregues.
+- **[confirmado]** Disponibilizar `DuplexMode::HalfDuplex` e `DuplexMode::FullDuplex` como configurações do simulador.
+- **[confirmado]** Manter `simulate()` como compatibilidade e padrão half-duplex; usar `simulate_with_mode()` para escolher explicitamente o modelo.
+- **[confirmado]** No full-duplex, cada sentido possui capacidade própria; tráfego no mesmo sentido continua disputando a mesma capacidade.
 - **[ainda não]** Validar a revisão com compilação e `cargo test` em ambiente Rust.
-- **[ainda não]** Definir se links bidirecionais devem compartilhar capacidade (half-duplex) ou ter capacidade independente por sentido (full-duplex). A implementação atual compartilha a capacidade.
+
+## Modelos de duplex
+
+O simulador permite comparar dois comportamentos sem escolher antecipadamente qual será usado na arquitetura final:
+
+- **Half-duplex:** os dois sentidos de um link bidirecional compartilham a mesma capacidade por ciclo. Se a capacidade for 1, um pacote pode avançar em apenas um dos sentidos por ciclo.
+- **Full-duplex:** cada sentido tem sua própria capacidade por ciclo. Com capacidade 1, um pacote pode avançar em cada sentido no mesmo ciclo; dois pacotes no mesmo sentido continuam disputando a capacidade daquele sentido.
+
+Exemplo de uso em Rust:
+
+```rust
+use cidade_sim::{simulate_with_mode, DuplexMode};
+
+let resultado_half = simulate_with_mode(&network, &packets, DuplexMode::HalfDuplex);
+let resultado_full = simulate_with_mode(&network, &packets, DuplexMode::FullDuplex);
+```
+
+Esses modos são abstrações de comunicação. Não afirmam que os futuros enlaces da Cidade serão fisicamente half-duplex ou full-duplex. A comparação deve manter iguais a topologia, os pacotes e as capacidades nominais.
 
 ## Regras de pesquisa
 
