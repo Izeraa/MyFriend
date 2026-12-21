@@ -45,6 +45,9 @@ Separar observações, hipóteses, definições, cálculos numéricos e demonstr
 - [Experimento 017 — Cinco pontos: pirâmide vence bipirâmide](experimentos/017-cinco-pontos.md)
   Sem sólido regular, o mínimo negocia: polo + 4 a −24°.
 
+- [Experimento 018 — O chão de Gram é n²/3](experimentos/018-o-chao-e-n2-sobre-3.md)
+  Mínimo é fórmula, não sólido; receita 1 polo + anel alcança o chão.
+
 ## Direções de investigação
 
 - Investigar assinaturas geométricas de configurações de pontos.
