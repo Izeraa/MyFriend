@@ -1,7 +1,7 @@
 //! Etapa 2 — Descoberta de caminhos (BFS).
 //! Etapas 3 e 4 — Pacotes, transmissão por ciclos e contenção por link.
 
-use crate::network::{Network, NodeId};
+use crate::network::{Link, Network, NodeId};
 use std::collections::{HashMap, HashSet, VecDeque};
 
 /// Rota encontrada: sequência de nós e de links.
@@ -97,15 +97,33 @@ struct InFlight {
     elapsed: u64,
 }
 
-/// Simula transmissão por ciclos discretos.
+/// Modelo de duplex dos links bidirecionais.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum DuplexMode {
+    /// Os dois sentidos disputam a mesma capacidade por ciclo.
+    HalfDuplex,
+    /// Cada sentido possui sua própria capacidade por ciclo.
+    FullDuplex,
+}
+
+/// Mantém a função antiga como atalho para o modelo half-duplex.
+pub fn simulate(network: &Network, packets: &[Packet]) -> SimResult {
+    simulate_with_mode(network, packets, DuplexMode::HalfDuplex)
+}
+
+/// Simula transmissão por ciclos discretos com modelo de duplex selecionável.
 ///
-/// Premissas desta versão:
-/// - cada link tem uma capacidade agregada por ciclo;
-/// - um link bidirecional compartilha essa capacidade entre os dois sentidos;
+/// Premissas:
+/// - cada link tem uma capacidade abstrata por ciclo e por sentido, conforme o modo;
+/// - links unidirecionais só permitem tráfego no sentido cadastrado;
 /// - um pacote só começa o próximo salto no ciclo seguinte ao concluir o link atual;
 /// - a fila usa rotação simples para evitar prioridade fixa por ordem de entrada;
 /// - pacotes de tamanho zero ou com origem/destino inexistente falham.
-pub fn simulate(network: &Network, packets: &[Packet]) -> SimResult {
+pub fn simulate_with_mode(
+    network: &Network,
+    packets: &[Packet],
+    duplex_mode: DuplexMode,
+) -> SimResult {
     let mut result = SimResult::default();
     let mut active: VecDeque<InFlight> = VecDeque::new();
 
@@ -131,10 +149,10 @@ pub fn simulate(network: &Network, packets: &[Packet]) -> SimResult {
         }
     }
 
-    let capacity: HashMap<usize, u32> = network
+    let capacity: HashMap<usize, Link> = network
         .links()
         .iter()
-        .map(|link| (link.id, link.capacity_per_cycle))
+        .map(|link| (link.id, *link))
         .collect();
 
     while !active.is_empty() {
@@ -147,8 +165,12 @@ pub fn simulate(network: &Network, packets: &[Packet]) -> SimResult {
             flight.elapsed += 1;
 
             let link_id = flight.route.link_ids[flight.hop];
-            let link_capacity = capacity[&link_id];
-            let used_on_link = used.entry(link_id).or_insert(0);
+            let link = capacity[&link_id];
+            let current_from = flight.route.nodes[flight.hop];
+            let current_to = flight.route.nodes[flight.hop + 1];
+            let direction = link_direction_key(link, current_from, current_to, duplex_mode);
+            let link_capacity = link.capacity_per_cycle;
+            let used_on_link = used.entry((link_id, direction)).or_insert(0);
             let available = link_capacity.saturating_sub(*used_on_link);
 
             if available == 0 {
@@ -181,6 +203,14 @@ pub fn simulate(network: &Network, packets: &[Packet]) -> SimResult {
     }
 
     result
+}
+
+fn link_direction_key(link: Link, from: NodeId, to: NodeId, mode: DuplexMode) -> u8 {
+    if mode == DuplexMode::HalfDuplex || !link.bidirectional || from == link.from {
+        0
+    } else {
+        1
+    }
 }
 
 #[cfg(test)]
@@ -309,6 +339,84 @@ mod tests {
 
         assert_eq!(result.failed, 2);
         assert_eq!(result.delivered, 0);
+    }
+
+    #[test]
+    fn duplex_modes_change_only_opposite_direction_contention() {
+        let city = City::new(CityConfig {
+            sector_count: 2,
+            diamond_count: 0,
+        });
+        let mut network = Network::from_city(&city);
+        network
+            .add_link(Link {
+                id: 0,
+                from: NodeId::Sector(0),
+                to: NodeId::Sector(1),
+                capacity_per_cycle: 1,
+                bidirectional: true,
+            })
+            .unwrap();
+
+        let packets = [
+            Packet {
+                id: 1,
+                from: NodeId::Sector(0),
+                to: NodeId::Sector(1),
+                size: 1,
+            },
+            Packet {
+                id: 2,
+                from: NodeId::Sector(1),
+                to: NodeId::Sector(0),
+                size: 1,
+            },
+        ];
+
+        let half = simulate_with_mode(&network, &packets, DuplexMode::HalfDuplex);
+        let full = simulate_with_mode(&network, &packets, DuplexMode::FullDuplex);
+
+        assert_eq!(half.delivered, 2);
+        assert_eq!(half.cycles, 2);
+        assert_eq!(full.delivered, 2);
+        assert_eq!(full.cycles, 1);
+    }
+
+    #[test]
+    fn full_duplex_does_not_double_capacity_in_same_direction() {
+        let city = City::new(CityConfig {
+            sector_count: 2,
+            diamond_count: 0,
+        });
+        let mut network = Network::from_city(&city);
+        network
+            .add_link(Link {
+                id: 0,
+                from: NodeId::Sector(0),
+                to: NodeId::Sector(1),
+                capacity_per_cycle: 1,
+                bidirectional: true,
+            })
+            .unwrap();
+
+        let packets = [
+            Packet {
+                id: 1,
+                from: NodeId::Sector(0),
+                to: NodeId::Sector(1),
+                size: 1,
+            },
+            Packet {
+                id: 2,
+                from: NodeId::Sector(0),
+                to: NodeId::Sector(1),
+                size: 1,
+            },
+        ];
+
+        let result = simulate_with_mode(&network, &packets, DuplexMode::FullDuplex);
+        assert_eq!(result.delivered, 2);
+        assert_eq!(result.cycles, 2);
     }
 
     #[test]
