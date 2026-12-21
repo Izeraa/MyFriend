@@ -42,3 +42,15 @@ O círculo ganha porque não tem canto morto: todo registro
 está a poucos anéis do centro. E girar o triângulo custa no
 máximo um passo de 120° para apontar ao controlador — três
 orientações, a certa está sempre a um giro de distância.
+
+## Estudo 002 — memória cache também no meio
+
+Izera, 2026-12-21: a memória cache também fica no meio,
+junto do controlador, para o processador ganhar performance.
+
+Todo registro está a poucos saltos do cache central:
+36 registros a 2,33 saltos médios, 90 a 3,67. Cache no
+centro é cache perto de todos — nenhuma extremidade
+(CPU/GPU/NPU/ARM) fica longe da memória que mais usa.
+É o princípio da cidade: o que todos precisam mora no meio,
+o que cada um faz mora na ponta.
