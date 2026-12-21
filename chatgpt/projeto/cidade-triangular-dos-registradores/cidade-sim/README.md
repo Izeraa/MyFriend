@@ -7,12 +7,13 @@ Simulador experimental em Rust para investigar a arquitetura da **Cidade Triangu
 Modelar a rede de comunicação por etapas, começando por uma estrutura simples e evoluindo para:
 
 1. setores, losangos e triângulos;
-2. links e caminhos;
-3. transmissão concorrente de pacotes;
-4. filas, buffers e congestionamento;
-5. roteamento alternativo e adaptativo;
-6. bancos de memória, cache e controladores;
-7. comparação com topologias convencionais de NoC.
+2. pontos de rede e links direcionados ou bidirecionais;
+3. caminhos e roteamento;
+4. transmissão concorrente de pacotes;
+5. filas, buffers e congestionamento;
+6. roteamento alternativo e adaptativo;
+7. bancos de memória, cache e controladores;
+8. comparação com topologias convencionais de NoC.
 
 ## Escala inicial de investigação
 
@@ -22,9 +23,9 @@ Cada losango será representado por quatro triângulos. Isso não significa que 
 
 ## Estado atual
 
-**Versão 0.1 — fundação do modelo.**
+**Versão 0.2 — entidades e grafo básico de conexões.**
 
-Nesta primeira etapa, o código define as entidades geométricas e a configuração da Cidade. A topologia física, os links, os roteadores e a transmissão de pacotes ainda não estão implementados.
+O código define triângulos, losangos, setores e pontos de rede. O módulo `network` permite cadastrar conexões direcionadas ou bidirecionais, com capacidade abstrata por ciclo, e valida origem, destino, identificadores e capacidade. A demonstração cria uma ligação entre dois setores apenas para exercitar a estrutura; ela não representa a topologia definitiva da Cidade.
 
 As simulações serão tratadas como experimentos: hipóteses e parâmetros serão identificados, e resultados não serão apresentados como medições de hardware real.
 
