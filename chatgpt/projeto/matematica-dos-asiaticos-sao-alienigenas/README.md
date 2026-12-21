@@ -33,6 +33,9 @@ Separar observações, hipóteses, definições, cálculos numéricos e demonstr
 - [Experimento 013 — Multiplicação asiática na esfera 3D](experimentos/013-multiplicacao-asiatica-na-esfera.md)
   Meridianos × paralelos contam o produto; a célula encolhe com a latitude.
 
+- [Experimento 014 — Faixas da grade e excesso angular](experimentos/014-faixas-e-excesso.md)
+  Contagem para o produto, ângulo para a área: octante excesso = área = π/2.
+
 ## Direções de investigação
 
 - Investigar assinaturas geométricas de configurações de pontos.
