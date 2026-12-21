@@ -108,7 +108,10 @@ Ver [ciclos-binarios-especialmente-curtos.md](ciclos-binarios-especialmente-curt
 
 Ver [trapezios-e-caminhos-angulares.md](trapezios-e-caminhos-angulares.md). Investiga como triângulos entre os anéis de 6, 12 e 18 registradores podem formar regiões trapezoidais e oferecer rotas diagonais. A hipótese é que dados possam mudar de direção angularmente sem seguir apenas caminhos radiais e circulares. O próximo passo é definir as coordenadas e todas as arestas físicas da malha antes de calcular caminhos e congestionamento. Nenhuma vantagem de desempenho foi presumida.
 
-
 ## Estudo 008 — roteamento por destino e comunicação sem fio local
 
 Ver [roteamento-por-destino-e-comunicacao-sem-fio.md](roteamento-por-destino-e-comunicacao-sem-fio.md). Registra a ideia de pacotes com destino e roteamento por próximo salto, além da possibilidade de enlaces por micro-ondas entre partes do processador. A proposta fica guardada para depois: nenhuma pesquisa ou simulação foi iniciada. Distingue antenas pequenas já usadas em redes sem fio comerciais de antenas integradas para comunicação entre núcleos (WiNoC), que ainda enfrentam desafios de área, energia, calor, multipercurso e integração.
+
+## Estudo 009 — coordenadas cartesianas, círculo trigonométrico e versores
+
+Ver [coordenadas-cartesianas-circulo-trigonometrico-e-versores.md](coordenadas-cartesianas-circulo-trigonometrico-e-versores.md). Propõe representar a Cidade circular e plana em coordenadas cartesianas 2D, usar coordenadas polares para descrever os anéis e o círculo trigonométrico como referência de ângulos. Define versores radial e tangencial e relaciona essas direções às conexões triangulares, radiais, circulares e diagonais. É uma representação matemática proposta, ainda sem teste de desempenho.
