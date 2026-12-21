@@ -24,6 +24,9 @@ Separar observações, hipóteses, definições, cálculos numéricos e demonstr
 - [Experimento 010 — Triângulos como sensores de curvatura no elipsoide](experimentos/010-triangulos-como-sensores-de-curvatura-no-elipsoide.md)
   Investiga Gauss–Bonnet, a curvatura gaussiana variável do WGS 84 e um protocolo para estimar curvatura média/local com triângulos geodésicos de diferentes escalas, formas e orientações.
 
+- [Experimento 011 — Ponte: resíduo × independência](experimentos/011-ponte-residuo-independencia.md)
+  As fórmulas dos triângulos evoluem esta pesquisa: |R|² e I² falam a mesma língua do ângulo; tetraedro tem |R|=1 e I=0,770.
+
 ## Direções de investigação
 
 - Investigar assinaturas geométricas de configurações de pontos.
