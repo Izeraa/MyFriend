@@ -69,3 +69,18 @@ Leitura honesta: cache no meio encurta a distância de cada
 um, mas concentra o tráfego de todos. O centro precisa de
 ruas largas — ou de cache em camadas, um pedaço em cada
 anel, para nem todo pedido precisar chegar ao meio.
+
+## Estudo 004 — calor no centro da cidade
+
+Difusão radial simples: centro com potência 6 (controlador +
+memória + cache), cada registro potência 1. Temperatura
+aproximada por anel (potência acumulada / perímetro):
+
+- 3 anéis: 2,00 / 2,00 / 2,33
+- 5 anéis: 2,00 / 2,00 / 2,33 / 2,75 / 3,20
+
+Leitura: o centro não vira ilha de calor neste modelo — quem
+esquenta é a borda, porque a potência total precisa sair
+pelo perímetro. O desenho circular espalha a saída do calor
+por toda a volta, sem canto para acumular. Limite honesto:
+difusão simples, não modelo térmico de silício.
