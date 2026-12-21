@@ -100,36 +100,26 @@ A média geral não muda (2,33 / 3,00 / 3,67), mas as
 extremidades ganham avenida reta: sem zigue-zague entre
 anéis, o dado da CPU e da NPU desce pelo eixo do hexágono.
 
-## Estudo 006 — ciclos binários especialmente curtos
+## Estudo 006 — cache em camadas contra avenida larga
 
-Ver [ciclos-binarios-especialmente-curtos.md](ciclos-binarios-especialmente-curtos.md). Investiga períodos de expansões binárias de frações, a ordem multiplicativa de 2 módulo o denominador e o percurso dos restos como estados. Inclui os testes 35/51 e 21/85 (períodos de 8 bits) e propõe estudar detecção de ciclos na Cidade dos Registradores. A relação com desempenho de hardware permanece hipótese, não resultado demonstrado.
+Dívida do Estudo 003: 90 registros pedindo o cache central
+levam ~15 ticks pelas 6 avenidas do hexágono. Testando as
+duas saídas na mesma cidade:
 
-## Estudo 007 — trapézios e caminhos angulares
+- Só cache central: 15 ticks
+- Avenidas com largura 3: 5 ticks
+- Cache em camadas, 80% acerta no próprio anel: 3 ticks
+- Cache em camadas, 95%: 1 tick
 
-Ver [trapezios-e-caminhos-angulares.md](trapezios-e-caminhos-angulares.md). Investiga como triângulos entre os anéis de 6, 12 e 18 registradores podem formar regiões trapezoidais e oferecer rotas diagonais. A hipótese é que dados possam mudar de direção angularmente sem seguir apenas caminhos radiais e circulares. O próximo passo é definir as coordenadas e todas as arestas físicas da malha antes de calcular caminhos e congestionamento. Nenhuma vantagem de desempenho foi presumida.
+Na escala: 468 registros levam 78 ticks só com centro,
+16 com camadas a 80%. Sem camadas o tempo cresce com o
+total dividido pelas 6 portas; com camadas, só a fração
+que erra viaja ao centro.
 
-## Estudo 008 — roteamento por destino e comunicação sem fio local
+Limite honesto: a taxa de acerto foi suposta, não medida,
+e a coerência entre camadas fica como próxima dívida.
 
-Ver [roteamento-por-destino-e-comunicacao-sem-fio.md](roteamento-por-destino-e-comunicacao-sem-fio.md). Registra a ideia de pacotes com destino e roteamento por próximo salto, além da possibilidade de enlaces por micro-ondas entre partes do processador. A proposta fica guardada para depois: nenhuma pesquisa ou simulação foi iniciada. Distingue antenas pequenas já usadas em redes sem fio comerciais de antenas integradas para comunicação entre núcleos (WiNoC), que ainda enfrentam desafios de área, energia, calor, multipercurso e integração.
-
-## Estudo 009 — coordenadas cartesianas, círculo trigonométrico e versores
-
-Ver [coordenadas-cartesianas-circulo-trigonometrico-e-versores.md](coordenadas-cartesianas-circulo-trigonometrico-e-versores.md). Propõe representar a Cidade circular e plana em coordenadas cartesianas 2D, usar coordenadas polares para descrever os anéis e o círculo trigonométrico como referência de ângulos. Define versores radial e tangencial e relaciona essas direções às conexões triangulares, radiais, circulares e diagonais. É uma representação matemática proposta, ainda sem teste de desempenho.
-
-## Estudo 010 — losangos, linhas angulares e lei dos cossenos
-
-Ver [losangos-linhas-angulares-e-lei-dos-cossenos.md](losangos-linhas-angulares-e-lei-dos-cossenos.md). Registra a observação de que losangos empilhados/encaixados podem formar os anéis concêntricos e, ao mesmo tempo, estabelecer linhas em diferentes ângulos. Aplica a lei dos cossenos para calcular a distância entre registradores em posições radiais e angulares diferentes. Distingue distância geométrica, arco e caminho pelas conexões físicas. É uma hipótese geométrica a testar, não uma vantagem de desempenho demonstrada.
-
-## Estudo 011 — linhas expressas radiais e angulares
-
-Ver [linhas-expressas-radiais-e-angulares.md](linhas-expressas-radiais-e-angulares.md). Registra a Cidade como uma rede de rotas expressas: linhas radiais ligam bairros ao centro; linhas angulares conectam bairros entre si pelos losangos; rotas mistas combinam as duas. Também documenta a diretriz preliminar de evitar conexões físicas redundantes de ida e volta quando uma ligação bidirecional bastar, sem proibir canais separados, ciclos úteis ou cruzamentos sem junção. A topologia e o desempenho ainda precisam ser testados.
-
-
-## Estudo 012 — avaliação externa e envio para a comunidade NoC
-
-Ver [plano-de-avaliacao-externa-e-envio-para-noc.md](plano-de-avaliacao-externa-e-envio-para-noc.md). Registra a intenção de, quando a pesquisa e a documentação estiverem maduras, preparar um pacote técnico e enviar a proposta a pesquisadores e comunidades de Networks-on-Chip (NoC) por e-mail, pedindo avaliação crítica. Inclui checklist de topologia, roteamento, simulações reproduzíveis, comparações, custos físicos e preparação da mensagem. É uma etapa futura condicionada à conclusão do projeto.
-
-
-## Estudo 014 — posicionamento adaptável por arquitetura x64 e ARM
-
-Ver [posicionamento-adaptavel-por-arquitetura-x64-e-arm.md](posicionamento-adaptavel-por-arquitetura-x64-e-arm.md). Registra a escolha de investigar a CPU emitindo comandos para a GPU com o controlador coordenando a comunicação, sem presumir que todos os dados precisem atravessá-lo. Propõe comparar uma disposição que favoreça CPU+GPU em sistemas x64 com outra que favoreça ARM+GPU em sistemas ARM, usando as rotas limpas observadas no desenho. É uma hipótese de posicionamento adaptável, ainda sem validação por simulação ou hardware.
+Conclusão: centro manda e guarda o que todos precisam,
+mas cada anel guardar o que ele mesmo mais usa desafoga
+as avenidas melhor que alargá-las. Forma calcula, centro
+manda, ponta executa — e anel lembra.
