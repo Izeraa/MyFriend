@@ -112,3 +112,45 @@ Medir distância, saltos, latência, congestionamento, utilização dos enlaces 
 A frequência de uso, sozinha, não determina a melhor posição. Uma unidade pouco acionada ainda pode exigir baixa latência ou transferir grandes volumes de dados quando ativada. A decisão deve considerar conjuntamente frequência, volume, urgência e padrão de comunicação.
 
 **Conclusão provisória:** a Cidade não precisa posicionar todas as unidades apenas por sua identidade (CPU, GPU ou NPU). O layout pode considerar o perfil real de utilização do sistema. A especialização da NPU e seu uso em tarefas específicas são fatores relevantes, mas não justificam isoladamente afastá-la das demais unidades.
+
+## 9. Perfil de servidor dedicado à inteligência artificial
+
+Foi proposta uma configuração adicional para servidores cuja carga de trabalho principal seja inteligência artificial.
+
+Nesse cenário, GPU e NPU podem formar um **núcleo de processamento especializado em IA**, ficando próximas uma da outra. CPU ou ARM poderiam ocupar posições mais afastadas, desde que a comunicação de controle, preparação de dados, memória e administração do sistema continue atendida.
+
+A hipótese parte da seguinte observação: em um servidor que passa grande parte do tempo executando cargas de IA, GPU e NPU podem trocar dados e resultados com frequência e concentrar uma parcela importante do tráfego de processamento. Portanto, pode fazer sentido privilegiar a comunicação entre elas, em vez de privilegiar automaticamente a proximidade entre a CPU/ARM e a GPU.
+
+### 9.1. Organização hipotética
+
+- **GPU + NPU próximas:** favorecer comunicação entre os aceleradores quando a carga de IA realmente utilizar os dois em conjunto.
+- **CPU ou ARM em posição mais afastada:** manter capacidade de coordenar tarefas, preparar dados, administrar o sistema e atender operações gerais.
+- **Controlador e memória:** considerar suas conexões como parte central do fluxo; não basta aproximar GPU e NPU se o acesso à memória ou a entrada e saída de dados se tornarem gargalos.
+
+A proposta pode ser investigada tanto em servidores com processador host x64 quanto em servidores com processador host ARM. A arquitetura do host não determina sozinha o layout: o fator decisivo é o padrão de comunicação da aplicação e das unidades instaladas.
+
+### 9.2. Ressalva importante
+
+A CPU ou ARM não deve ser afastada sem limite. Mesmo em servidores de IA, o host pode executar o sistema operacional, drivers, agendamento, comunicação de rede, pré-processamento e despacho de comandos. Se GPU e NPU dependerem continuamente do host, afastá-lo demais pode aumentar a latência e criar um gargalo.
+
+Da mesma forma, nem toda aplicação utiliza GPU e NPU simultaneamente. Se elas trabalharem em etapas independentes, ou se uma delas receber dados principalmente da memória, a melhor disposição poderá ser diferente.
+
+### 9.3. Experimento proposto
+
+Comparar pelo menos estas organizações, mantendo a mesma geometria e carga de trabalho:
+
+1. **Layout host–GPU:** CPU/ARM e GPU próximas.
+2. **Layout IA–IA:** GPU e NPU próximas; CPU/ARM mais afastada.
+3. **Layout híbrido:** GPU e NPU próximas, mas com caminhos diretos e eficientes também para CPU/ARM e memória.
+
+Medir:
+
+- tráfego GPU ↔ NPU;
+- tráfego CPU/ARM ↔ GPU e CPU/ARM ↔ NPU;
+- latência de comandos e transferências;
+- volume de dados e largura de banda exigida;
+- congestionamento e utilização dos enlaces;
+- espera por memória e controlador;
+- desempenho total da tarefa, e não apenas a distância entre dois blocos.
+
+**Conclusão provisória:** em servidores voltados principalmente à IA, pode ser vantajoso priorizar a proximidade GPU + NPU, deixando CPU ou ARM relativamente mais afastada. Isso é uma configuração a testar, não uma regra universal. O melhor layout dependerá de GPU e NPU realmente cooperarem, do fluxo de dados e do papel do host na aplicação.
