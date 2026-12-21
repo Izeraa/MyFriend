@@ -157,7 +157,7 @@ pub fn simulate_with_mode(
 
     while !active.is_empty() {
         result.cycles += 1;
-        let mut used: HashMap<usize, u32> = HashMap::new();
+        let mut used: HashMap<(usize, u8), u32> = HashMap::new();
         let active_this_cycle = active.len();
 
         for _ in 0..active_this_cycle {
