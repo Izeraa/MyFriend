@@ -115,3 +115,7 @@ Ver [roteamento-por-destino-e-comunicacao-sem-fio.md](roteamento-por-destino-e-c
 ## Estudo 009 — coordenadas cartesianas, círculo trigonométrico e versores
 
 Ver [coordenadas-cartesianas-circulo-trigonometrico-e-versores.md](coordenadas-cartesianas-circulo-trigonometrico-e-versores.md). Propõe representar a Cidade circular e plana em coordenadas cartesianas 2D, usar coordenadas polares para descrever os anéis e o círculo trigonométrico como referência de ângulos. Define versores radial e tangencial e relaciona essas direções às conexões triangulares, radiais, circulares e diagonais. É uma representação matemática proposta, ainda sem teste de desempenho.
+
+## Estudo 010 — losangos, linhas angulares e lei dos cossenos
+
+Ver [losangos-linhas-angulares-e-lei-dos-cossenos.md](losangos-linhas-angulares-e-lei-dos-cossenos.md). Registra a observação de que losangos empilhados/encaixados podem formar os anéis concêntricos e, ao mesmo tempo, estabelecer linhas em diferentes ângulos. Aplica a lei dos cossenos para calcular a distância entre registradores em posições radiais e angulares diferentes. Distingue distância geométrica, arco e caminho pelas conexões físicas. É uma hipótese geométrica a testar, não uma vantagem de desempenho demonstrada.
