@@ -1,0 +1,74 @@
+# Posicionamento adaptável dos processadores por arquitetura x64 e ARM
+
+**Estudo 014 — Cidade Triangular dos Registradores**  
+**Data:** 2026-12-21  
+**Estado:** proposta de organização; hipótese ainda não validada por simulação ou hardware.
+
+## 1. Contexto
+
+A posição dos processadores na periferia da Cidade não precisa ser tratada como fixa. A disposição pode considerar quais unidades trocam comandos e dados com maior frequência em cada configuração de sistema.
+
+A discussão começou com a distância entre CPU e GPU e com a possibilidade de a comunicação da CPU com a GPU passar pelo controlador.
+
+## 2. Modelo de comunicação escolhido para investigação
+
+Foi escolhida, para esta etapa, a primeira opção discutida:
+
+- A CPU prepara e emite os comandos de trabalho destinados à GPU.
+- O controlador coordena a comunicação, organiza o tráfego e pode arbitrar o acesso aos recursos compartilhados.
+- A escolha não significa que todo dado precise atravessar fisicamente o controlador. O caminho dos dados e o caminho de controle devem ser especificados separadamente.
+
+Essa distinção é importante: o controlador pode coordenar uma transferência sem necessariamente ser um intermediário serial obrigatório de cada pacote.
+
+## 3. Hipótese de posicionamento adaptável
+
+Foi levantada a possibilidade de aproximar a GPU do processador principal do sistema:
+
+- Em uma configuração x64, testar uma disposição que favoreça a proximidade entre CPU e GPU.
+- Em uma configuração ARM, testar a troca de posição entre CPU e ARM, de modo que ARM e GPU passem a ocupar o par de posições favorecido pelas rotas limpas do desenho.
+
+A observação do usuário é que as posições consideradas para CPU e GPU, na disposição atual, são favorecidas por rotas limpas. A troca entre CPU e ARM pode alterar qual unidade fica próxima da GPU sem modificar a geometria básica da Cidade.
+
+Essas disposições são alternativas a comparar, não uma decisão final de layout.
+
+## 4. Comparação de configurações
+
+| Configuração | Par que se pretende favorecer | Pergunta |
+|---|---|---|
+| Sistema x64 | CPU + GPU | A proximidade reduz o custo das comunicações mais frequentes? |
+| Sistema ARM | ARM + GPU | A troca de posições oferece benefício equivalente nesse sistema? |
+
+A tabela expressa a hipótese de projeto. A arquitetura do conjunto de instruções, por si só, não determina automaticamente qual processador deve ficar perto da GPU. O padrão real de tarefas, comandos, transferências de memória e coerência de cache também influencia a decisão.
+
+## 5. O que precisa ser medido
+
+As configurações devem ser comparadas usando a mesma geometria-base e cargas de trabalho equivalentes.
+
+Métricas propostas:
+
+- distância geométrica entre as unidades;
+- número de enlaces e saltos realmente percorridos;
+- latência de comandos CPU/ARM → GPU;
+- latência e volume das transferências de dados;
+- congestionamento nos caminhos limpos e nos caminhos compartilhados;
+- carga e possível gargalo do controlador;
+- custo físico de conexões e área;
+- consumo de energia, quando houver um modelo adequado.
+
+Também será necessário separar o caminho de controle (comandos e coordenação) do caminho de dados (leituras, escritas e transferências maiores).
+
+## 6. Questões em aberto
+
+1. A troca de posição entre CPU e ARM é suficiente para adaptar o layout ou a GPU também precisa mudar?
+2. Quais rotas limpas conectam cada processador ao controlador e aos demais processadores?
+3. O controlador apenas coordena/arbitra ou encaminha obrigatoriamente todas as transferências?
+4. A proximidade física corresponde a menos saltos na topologia real?
+5. O padrão de comunicação de cada carga de trabalho confirma que CPU+GPU ou ARM+GPU deve ser o par favorecido?
+
+## 7. Conclusão provisória
+
+A Cidade pode explorar **posicionamento adaptável dos processadores**, em vez de exigir uma única disposição para todos os sistemas.
+
+A hipótese inicial é favorecer CPU+GPU em uma configuração x64 e ARM+GPU em uma configuração ARM, mantendo o controlador como coordenador da comunicação. Isso ainda precisa ser verificado com o grafo real de conexões e simulações de tráfego.
+
+Nenhuma melhoria de desempenho foi demonstrada nesta etapa. O próximo passo é desenhar as duas configurações com nós e enlaces explícitos e comparar as rotas e cargas de comunicação.
