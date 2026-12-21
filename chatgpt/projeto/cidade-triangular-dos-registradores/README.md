@@ -99,3 +99,7 @@ vértices opostos do hexágono, o caminho extremidade→centro
 A média geral não muda (2,33 / 3,00 / 3,67), mas as
 extremidades ganham avenida reta: sem zigue-zague entre
 anéis, o dado da CPU e da NPU desce pelo eixo do hexágono.
+
+## Estudo 006 — ciclos binários especialmente curtos
+
+Ver [ciclos-binarios-especialmente-curtos.md](ciclos-binarios-especialmente-curtos.md). Investiga períodos de expansões binárias de frações, a ordem multiplicativa de 2 módulo o denominador e o percurso dos restos como estados. Inclui os testes 35/51 e 21/85 (períodos de 8 bits) e propõe estudar detecção de ciclos na Cidade dos Registradores. A relação com desempenho de hardware permanece hipótese, não resultado demonstrado.
