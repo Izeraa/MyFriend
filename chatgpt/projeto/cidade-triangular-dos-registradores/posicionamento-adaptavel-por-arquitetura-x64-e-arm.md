@@ -72,3 +72,43 @@ A Cidade pode explorar **posicionamento adaptável dos processadores**, em vez d
 A hipótese inicial é favorecer CPU+GPU em uma configuração x64 e ARM+GPU em uma configuração ARM, mantendo o controlador como coordenador da comunicação. Isso ainda precisa ser verificado com o grafo real de conexões e simulações de tráfego.
 
 Nenhuma melhoria de desempenho foi demonstrada nesta etapa. O próximo passo é desenhar as duas configurações com nós e enlaces explícitos e comparar as rotas e cargas de comunicação.
+
+## 8. Posicionamento baseado no perfil de uso e na especialização
+
+Foi acrescentada uma segunda dimensão à hipótese de posicionamento: **a frequência com que cada unidade é utilizada e o tipo de tarefa que executa**.
+
+A NPU é uma unidade especializada, normalmente acionada para tarefas específicas, como cargas de trabalho de inteligência artificial. Diferentemente de unidades envolvidas em grande parte do processamento geral, ela pode permanecer ociosa durante muitas tarefas comuns.
+
+Por isso, não se deve presumir que a NPU precise ocupar sempre uma das posições geometricamente mais privilegiadas da Cidade. Sua posição pode ser escolhida considerando:
+
+- frequência de ativação da NPU na carga de trabalho esperada;
+- volume de dados que precisa receber e enviar;
+- quais unidades solicitam ou consomem seus resultados;
+- frequência de comunicação com CPU, memória, controlador e demais unidades;
+- custo de manter caminhos curtos disponíveis para ela;
+- possibilidade de compartilhar enlaces sem prejudicar unidades mais utilizadas.
+
+Isso **não significa que a NPU deva ficar distante por padrão**. Em sistemas que executam IA continuamente ou transferem grandes volumes de dados para a NPU, a proximidade pode se tornar importante e até prioritária.
+
+### 8.1. Hipótese de organização
+
+O posicionamento pode ser adaptado ao perfil de uso do sistema:
+
+- unidades com comunicação frequente e tráfego intenso podem receber caminhos mais diretos ou posições mais favorecidas;
+- unidades especializadas e acionadas ocasionalmente podem utilizar posições menos privilegiadas, desde que suas tarefas continuem atendidas dentro dos requisitos de latência;
+- em cargas de trabalho de IA intensiva, a prioridade da NPU deve aumentar.
+
+### 8.2. Questão experimental
+
+Comparar pelo menos dois perfis de carga:
+
+1. **Uso geral:** NPU acionada ocasionalmente, com CPU e outras unidades realizando a maior parte das tarefas.
+2. **Uso intensivo de IA:** NPU acionada frequentemente, com tráfego recorrente de dados e resultados.
+
+Medir distância, saltos, latência, congestionamento, utilização dos enlaces e custo físico em cada configuração.
+
+### 8.3. Limite da hipótese
+
+A frequência de uso, sozinha, não determina a melhor posição. Uma unidade pouco acionada ainda pode exigir baixa latência ou transferir grandes volumes de dados quando ativada. A decisão deve considerar conjuntamente frequência, volume, urgência e padrão de comunicação.
+
+**Conclusão provisória:** a Cidade não precisa posicionar todas as unidades apenas por sua identidade (CPU, GPU ou NPU). O layout pode considerar o perfil real de utilização do sistema. A especialização da NPU e seu uso em tarefas específicas são fatores relevantes, mas não justificam isoladamente afastá-la das demais unidades.
