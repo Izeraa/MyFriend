@@ -39,6 +39,9 @@ Separar observações, hipóteses, definições, cálculos numéricos e demonstr
 - [Experimento 015 — Assinatura de Gram: o tetraedro é o mínimo](experimentos/015-assinatura-de-gram.md)
   Equilíbrio não é espalhamento; Gram mede os dois.
 
+- [Experimento 016 — Seis pontos: o octaedro é o mínimo](experimentos/016-octaedro-minimo.md)
+  Simetria clássica é o mínimo de Gram; 5 pontos ficam em aberto.
+
 ## Direções de investigação
 
 - Investigar assinaturas geométricas de configurações de pontos.
