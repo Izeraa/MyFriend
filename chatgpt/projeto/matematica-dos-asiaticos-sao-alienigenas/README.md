@@ -30,6 +30,9 @@ Separar observações, hipóteses, definições, cálculos numéricos e demonstr
 - [Experimento 012 — Configuração inteira: resíduo de n pontos](experimentos/012-configuracao-inteira.md)
   Acaso não equilibra: |R| cresce como √n; R=0 é desenho, não sorte.
 
+- [Experimento 013 — Multiplicação asiática na esfera 3D](experimentos/013-multiplicacao-asiatica-na-esfera.md)
+  Meridianos × paralelos contam o produto; a célula encolhe com a latitude.
+
 ## Direções de investigação
 
 - Investigar assinaturas geométricas de configurações de pontos.
