@@ -1,0 +1,8 @@
+[package]
+name = "cidade_sim"
+version = "0.1.0"
+edition = "2021"
+description = "Simulador experimental da Cidade Triangular dos Registradores"
+license = "MIT"
+
+[dependencies]
