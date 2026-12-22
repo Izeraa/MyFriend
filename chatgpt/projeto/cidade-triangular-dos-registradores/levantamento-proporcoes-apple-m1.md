@@ -241,3 +241,44 @@ Fontes:
 - TechInsights, relatório de floorplan M1, que inclui identificação de blocos, dimensões e percentuais de utilização (relatório comercial): https://www.techinsights.com/products/dfr-2012-801
 
 Próximo passo: estudar os blocos de mídia e imagem (ISP, codificação/decodificação de vídeo e processamento de áudio), mantendo as funções que não têm limites públicos identificáveis como pendentes.
+
+
+## Processamento de mídia, imagem e áudio
+
+### Funções confirmadas no Apple M1
+
+A documentação oficial da Apple confirma a presença dos seguintes recursos dedicados:
+- **ISP (Image Signal Processor):** processamento do sinal da câmera, incluindo redução de ruído, faixa dinâmica e balanço de branco.
+- **Media Engine:** mecanismos dedicados e eficientes para codificação e decodificação de vídeo.
+- **Processamento de áudio:** bloco/recursos dedicados de áudio identificados na descrição funcional do SoC.
+- **Display Engine:** lógica de exibição e saída de vídeo, que deve ser tratada separadamente do ISP e do Media Engine.
+
+A Apple também informa que o M1 inclui aceleradores de aprendizado de máquina na CPU e GPU. Eles não devem ser somados automaticamente ao Neural Engine: são blocos funcionais distintos, mas suas fronteiras físicas precisam ser identificadas.
+
+### Área física e normalização
+
+**Nenhuma área foi adicionada à soma nesta etapa.**
+
+As fontes públicas confirmam a existência das funções, mas não fornecem dimensões confiáveis em mm² para delimitar separadamente ISP, Media Engine, processador de áudio e Display Engine no die M1. A análise da EE Times destaca que muitos blocos funcionais anunciados não têm localização física oficialmente identificada pela Apple. A planta anotada da Berkeley mostra regiões como Shared Logic e outras áreas sem uma correspondência inequívoca com cada função de mídia.
+
+O vídeo técnico de High Yield baseado em die shots de alta resolução apresenta uma análise visual dos blocos de Display Engine, ISP e Media Engine, mas a descrição pública consultada não fornece medidas em mm² verificáveis para cada bloco. Não converter estimativas visuais sem limites definidos em unidades da Cidade Triangular.
+
+| Bloco | Função confirmada | Área em mm² | Unidades / 1.000 |
+|---|---|---:|---:|
+| ISP | Sim | Pendente | Pendente |
+| Media Engine (encode/decode) | Sim | Pendente | Pendente |
+| Processamento de áudio | Sim | Pendente | Pendente |
+| Display Engine | Sim | Pendente | Pendente |
+| Aceleradores ML na CPU/GPU | Sim | Pendente | Pendente |
+
+**Confiança:** alta para a existência das funções (documentação oficial); baixa para sua localização física individual; área não medida.
+
+Fontes:
+- Apple, “M1 Overview”: https://www.apple.com/euro/business/mac/pdf/Apple-at-Work-M1-Overview.pdf
+- Apple Newsroom, “Apple unleashes M1”: https://www.apple.com/sg/newsroom/2020/11/apple-unleashes-m1/
+- EE Times Asia, “Apple Mini M1 SoC Teardown”: https://www.eetasia.com/apple-mini-m1-soc-teardown/
+- EE Times, “Exposing Apple Mini M1 SoC”, página 3: https://www.eetimes.com/exposing-apple-mini-m1-soc/3/
+- UC Berkeley EECS151, planta anotada do M1: https://www-inst.eecs.berkeley.edu/~eecs151/fa23/static/lectures/lec02.pdf#page=6
+- High Yield, “Apple M1 Chip Deep-Dive” (análise visual de die shots de alta resolução; capítulos sobre Display Engine, ISP e Media Engine): https://www.youtube.com/watch?v=mHEWMiHgyU8
+
+Próximo passo: investigar os blocos de segurança e armazenamento — Secure Enclave, aceleradores criptográficos e controlador SSD — mantendo funções e áreas físicas separadas.
