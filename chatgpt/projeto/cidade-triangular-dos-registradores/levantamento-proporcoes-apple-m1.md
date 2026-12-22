@@ -66,10 +66,12 @@ A soma aritmética das linhas já levantadas (GPU + quatro Firestorm + três cac
 |---|---:|---|
 | GPU | 215,29 | Estimativa informal; precisa de medição por pixels |
 | 4 núcleos Firestorm | 151,37 | Estimativa informal; fronteira física a confirmar |
+| 4 núcleos Icestorm (sem L2) | 43,82 | Derivada de estimativa do A14; baixa confiança |
 | Cache L2 Firestorm | 29,44 | Estimativa secundária publicada |
 | Cache L2 Icestorm | 10,34 | Estimativa secundária publicada |
 | Cache SLC | 20,68 | Estimativa secundária publicada |
-| **Soma provisória** | **427,12** | **Não validada; não representa cobertura fechada** |
+| **Soma provisória anterior** | **427,12** | **Antes da estimativa Icestorm; não validada** |
+| **Soma incluindo Icestorm estimado** | **470,94** | **Não validada; inclui estimativas de baixa confiança** |
 
 
 
@@ -105,7 +107,7 @@ Também não devemos assumir que um componente corresponde a um único losango. 
 
 ## 5. O que estes números ainda não representam
 
-- Não são a área completa dos núcleos Firestorm ou Icestorm: as estimativas listadas são das respectivas regiões de cache L2.
+- As áreas dos caches L2 são contabilizadas separadamente dos núcleos. Firestorm e GPU ainda dependem de estimativas informais; Icestorm foi derivado por comparação com o A14, e não medido diretamente no M1.
 - Não são uma medição completa da GPU, Neural Engine, interfaces de memória ou demais controladores.
 - Não demonstram eficiência, desempenho, consumo ou superioridade arquitetural.
 - Não determinam, por si só, a área física final de fabricação da Cidade Triangular.
