@@ -72,6 +72,24 @@ A soma aritmética das linhas já levantadas (GPU + quatro Firestorm + três cac
 | **Soma provisória** | **427,12** | **Não validada; não representa cobertura fechada** |
 
 
+
+## 3.3. Conjunto Icestorm — estimativa por comparação com o A14
+
+Não foi localizada, nesta etapa, uma medição direta e confiável em mm² dos quatro núcleos Icestorm do M1 isolados do cache. Há, porém, uma estimativa publicada para o Apple A14: aproximadamente **6,44 mm² para os quatro Icestorm com o respectivo cache L2 incluído**. O A14 e o M1 usam o processo TSMC de 5 nm e ambos possuem quatro núcleos Icestorm. Uma comparação baseada em dados da TechInsights indica que a área do bloco de CPU de eficiência permaneceu aproximadamente igual entre A14 e M1.
+
+Usaremos essa evidência apenas como aproximação transferida do A14 para o M1:
+
+| Etapa | Área (mm²) | Unidades / 1.000 | Proporção |
+|---|---:|---:|---:|
+| 4 Icestorm + L2 (estimativa A14 aplicada ao M1) | 6,44 | 54,16 | 5,42% |
+| Cache L2 Icestorm já registrado para M1 | 1,228958081 | 10,34 | 1,03% |
+| **4 núcleos Icestorm, excluindo L2 por subtração** | **5,211041919** | **43,82** | **4,38%** |
+
+A linha de 6,44 mm² representa o conjunto com cache e **não deve ser somada novamente** ao quadro geral, pois o cache L2 Icestorm já está contabilizado em separado. Para estimar apenas os núcleos, subtraímos o valor de cache L2 do M1 (1,228958081 mm²) da estimativa do conjunto (6,44 mm²).
+
+**Limitação importante:** esta subtração combina uma estimativa visual aproximada do A14 com uma estimativa de área de cache publicada para o M1. Portanto, 5,211 mm² e 43,82 unidades são valores derivados e de baixa confiança, não uma medição direta dos núcleos Icestorm do M1. A comparação A14/M1 também não garante que cada limite de bloco e toda a lógica auxiliar sejam idênticos.
+
+
 ## 4. Interpretação para a Cidade Triangular
 
 Como a escala da Cidade Triangular também usa 1.000 unidades (os 1.000 losangos), a correspondência proporcional preliminar é:
@@ -112,6 +130,12 @@ A área de cache é apenas uma parte das regiões que precisamos medir. A planta
   https://www.eet-china.com/mp/a295196.html
 - AnandTech Forums, discussão técnica com estimativas informais de GPU (~25,6 mm²) e conjunto de quatro núcleos Firestorm (~18 mm²), explicitamente descritas como medições aproximadas:  
   https://forums.anandtech.com/threads/apple-silicon-soc-thread.2587205/page-76
+- TechPowerUp, análise do Apple A14 baseada em imagens de die da ICmasters/SemiAnalysis; estima aproximadamente 6,44 mm² para os quatro Icestorm com cache L2:  
+  https://www.techpowerup.com/273981/apple-a14-soc-put-under-the-microscope-die-size-and-transistor-density-calculated
+- Tom's Hardware, comparação dos floorplans A14 e M1 com dados da TechInsights; indica que os núcleos de eficiência mantiveram aproximadamente o mesmo tamanho:  
+  https://www.tomshardware.com/news/apple-m1-vs-apple-m14-floorplans
+- EE Times China, análise do die A14 e estimativa separada para a área do cache L2 Icestorm:  
+  https://www.eet-china.com/mp/a295200.html
 
 ## 8. Nota de rigor
 
