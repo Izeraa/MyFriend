@@ -144,3 +144,28 @@ A área de cache é apenas uma parte das regiões que precisamos medir. A planta
 Os valores de cache acima são transcritos de uma análise técnica secundária, não de uma especificação oficial da Apple. A área total de 118,91 mm² vem da referência acadêmica da UC Berkeley. Como as fontes e os métodos de medição não são idênticos, estes números devem ser tratados como **base preliminar de trabalho**, não como metrologia definitiva.
 
 A escala de 1.000 unidades é uma convenção matemática do projeto. Ela facilita a comparação por proporção e pode ser reduzida depois, sem alterar a quantidade de 1.000 losangos nem as proporções pretendidas.
+
+
+## Neural Engine (16 núcleos) — estimativa visual preliminar
+
+O Apple M1 possui um Neural Engine de 16 núcleos. A planta anotada do die publicada pela TechInsights identifica uma região própria como “NPU”. A análise comparativa da TechInsights entre A14 e M1 informa fator de área de 0,9 para o NPU do M1 em relação ao A14, descrevendo-o como aproximadamente do mesmo tamanho. Isso é evidência comparativa, não uma área absoluta em mm².
+
+### Estimativa por proporção de pixels
+
+Foi feita uma leitura visual preliminar da imagem anotada do die M1 disponibilizada pela TechInsights (imagem exibida em 512 × 480 px). Tomando a região delimitada como NPU e comparando sua área aproximada em pixels com a área total visível do die, a fração fica em torno de 3,4% do die.
+
+Na escala normalizada de 1.000 unidades:
+
+- Neural Engine: aproximadamente **34 unidades**.
+- Percentual aproximado: **3,4%**.
+- Área física equivalente, se aplicada a referência de 118,91 mm²: cerca de **4,0 mm²**.
+
+**Confiança: baixa / estimativa visual.** A imagem é pequena, as fronteiras do bloco são traçadas sobre a fotografia e a delimitação pode incluir ou excluir lógica periférica. O valor de 34 unidades deve ser tratado como hipótese de trabalho, não como medida oficial. A estimativa em mm² é apenas uma conversão derivada e não deve ser confundida com medição direta.
+
+Fontes:
+- TechInsights, comparação A14/M1: fator NPU de 0,9 e imagens dos dies: https://www.techinsights.com/ko/node/33562
+- TechInsights, imagem anotada do die M1: https://www.techinsights.com/sites/default/files/2021-01/m1-die-photo_0.jpg
+- UC Berkeley EECS151, referência de área total do M1 (118,91 mm²): https://www-inst.eecs.berkeley.edu/~eecs151/fa23/static/lectures/lec02.pdf#page=6
+- Tom's Hardware, especificação de 16 núcleos neurais do A14 e ressalva sobre a qualidade da imagem usada na estimativa: https://www.tomshardware.com/news/apple-a14-bionic-revealed
+
+Próximo passo: medir os blocos de interface de memória (controladores DDR/PHY), distinguindo canais físicos, lógica de controle e regiões de I/O; não somar toda a faixa de borda como se fosse apenas controlador.
