@@ -198,3 +198,46 @@ Fontes:
 - UC Berkeley EECS151, área de referência do M1: 118,91 mm²: https://www-inst.eecs.berkeley.edu/~eecs151/fa23/static/lectures/lec02.pdf#page=6
 
 Próximo passo: investigar os blocos de I/O de alta velocidade (Thunderbolt/USB4, PCIe e respectivas PHYs), sem confundi-los com a interface LPDDR4X já contabilizada.
+
+
+## I/O de alta velocidade — Thunderbolt/USB4, PCIe e PHYs
+
+### O que as fontes permitem afirmar
+
+A análise do die shot e a documentação técnica identificam no M1 blocos associados a Thunderbolt/USB4 e PCI Express Gen 4. Uma análise visual mais recente do die identifica regiões rotuladas como controladores Thunderbolt e I/O PHYs para PCIe/USB. O artigo também compara diferentes interpretações da topologia PCIe e relaciona controladores a dispositivos conectados no sistema.
+
+A EE Times ressalta que a Apple não publicou uma correspondência oficial entre todos os nomes funcionais e suas posições físicas no die. A própria análise de teardown alerta que nem todos os blocos funcionais podem ser identificados com segurança apenas pela fotografia do chip.
+
+### Decisão de contabilização
+
+**Área física: não contabilizada nesta etapa.**
+
+Não foi encontrada, nas fontes públicas consultadas, uma medida confiável em mm² que delimite separadamente:
+- controladores Thunderbolt/USB4;
+- PHYs Thunderbolt/USB;
+- controlador(es) PCIe;
+- PHYs PCIe;
+- lógica de interconexão compartilhada.
+
+A fotografia anotada permite reconhecer regiões candidatas, mas não estabelece limites de silício suficientemente confiáveis para calcular uma área. A área total não identificada do M1 também impede atribuir automaticamente todo espaço residual a esses blocos.
+
+Portanto, **não adicionar unidades à soma normalizada ainda**. Não somar regiões rotuladas por interpretações diferentes do mesmo die, nem assumir que cada porta externa corresponde a um bloco físico independente.
+
+### Classificação provisória para o inventário
+
+| Grupo funcional | Estado |
+|---|---|
+| Thunderbolt / USB4 — controladores | Identificado funcionalmente; área pendente |
+| USB — PHYs / I/O PHYs | Região candidata identificada; área pendente |
+| PCIe — controlador e PHYs | Identificado funcionalmente; topologia física/área pendente |
+| Lógica compartilhada de I/O | Não delimitada; área pendente |
+
+**Confiança:** média para a existência das funções e identificação aproximada das regiões; baixa para a interpretação detalhada de cada retângulo do die; nenhuma estimativa de área foi aceita.
+
+Fontes:
+- Vengineer, “Apple M1 の キレイな Die shot を眺めてみて！” (2026-05-24), análise visual de Thunderbolt, PCIe e I/O PHYs: https://vengineer.hatenablog.com/entry/2026/05/24/080000
+- EE Times, “Exposing Apple Mini M1 SoC”, lista funções Thunderbolt/USB4 e PCIe e adverte que nem todos os blocos têm localização física identificável: https://www.eetimes.com/exposing-apple-mini-m1-soc/3/
+- EE Times Asia, “Teardown: Identifying Apple M1’s Distinct Circuit Blocks”: https://www.eetasia.com/teardown-identifying-apple-m1s-distinct-circuit-blocks/
+- TechInsights, relatório de floorplan M1, que inclui identificação de blocos, dimensões e percentuais de utilização (relatório comercial): https://www.techinsights.com/products/dfr-2012-801
+
+Próximo passo: estudar os blocos de mídia e imagem (ISP, codificação/decodificação de vídeo e processamento de áudio), mantendo as funções que não têm limites públicos identificáveis como pendentes.
