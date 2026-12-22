@@ -46,6 +46,32 @@ Uma análise técnica publicada sobre o M1 apresenta as seguintes estimativas pa
 
 Os cálculos foram feitos sem arredondar os valores intermediários. A tabela mostra duas casas decimais nas unidades apenas para facilitar a leitura.
 
+
+## 3.1. Estimativas preliminares de GPU e núcleo Firestorm
+
+Foram localizadas duas estimativas informais de área em uma discussão técnica do AnandTech Forums. O autor declara que fez medições aproximadas sobre imagens do die, portanto os valores não têm o mesmo grau de confiabilidade de um floorplan técnico publicado com método metrológico.
+
+| Região | Área aproximada (mm²) | Unidades / 1.000 | Proporção | Confiança |
+|---|---:|---:|---:|---|
+| GPU de 8 núcleos | 25,6 | 215,29 | 21,53% | Baixa — medição informal por imagem |
+| Conjunto de 4 núcleos Firestorm | 18,0 | 151,37 | 15,14% | Baixa — medição informal por imagem |
+
+**Separação de cache:** os 3,500539165 mm² do L2 Firestorm continuam em linha própria na tabela anterior. A estimativa de 18 mm² foi descrita como área dos quatro núcleos Firestorm, mas a fonte não documenta com precisão os limites usados no desenho. Por isso, não podemos garantir ainda que a estimativa exclua toda a lógica de apoio ou que seus limites coincidam exatamente com os do bloco anotado. Manteremos o cache separado provisoriamente e revisaremos essa fronteira quando tivermos uma imagem de maior resolução ou um floorplan mais detalhado.
+
+A soma aritmética das linhas já levantadas (GPU + quatro Firestorm + três caches) é aproximadamente **427,12 unidades** na escala de 1.000. Isso não é uma cobertura validada de 42,712% do die: há incerteza nas duas estimativas informais, e a delimitação de blocos pode incluir ou excluir lógica compartilhada. Não usar esse subtotal como distribuição final.
+
+## 3.2. Atualização do quadro de trabalho
+
+| Região | Unidades / 1.000 | Estado |
+|---|---:|---|
+| GPU | 215,29 | Estimativa informal; precisa de medição por pixels |
+| 4 núcleos Firestorm | 151,37 | Estimativa informal; fronteira física a confirmar |
+| Cache L2 Firestorm | 29,44 | Estimativa secundária publicada |
+| Cache L2 Icestorm | 10,34 | Estimativa secundária publicada |
+| Cache SLC | 20,68 | Estimativa secundária publicada |
+| **Soma provisória** | **427,12** | **Não validada; não representa cobertura fechada** |
+
+
 ## 4. Interpretação para a Cidade Triangular
 
 Como a escala da Cidade Triangular também usa 1.000 unidades (os 1.000 losangos), a correspondência proporcional preliminar é:
@@ -70,8 +96,8 @@ A área de cache é apenas uma parte das regiões que precisamos medir. A planta
 
 ## 6. Próximas medições
 
-1. Delimitar a GPU na imagem do die e estimar sua área por análise de pixels.
-2. Medir separadamente as regiões dos núcleos Firestorm e Icestorm, evitando contar seus caches L2 duas vezes.
+1. Obter imagem original do die em alta resolução e medir GPU e conjunto Firestorm por pixels, registrando os limites adotados.
+2. Medir o conjunto Icestorm e separar seu cache L2, evitando dupla contagem.
 3. Delimitar Neural Engine, interfaces de memória, lógica compartilhada e outros aceleradores.
 4. Registrar para cada região: fonte, método, área, unidades normalizadas, percentual e nível de confiança.
 5. Conferir se a soma das regiões medidas é coerente com os 1.000 pontos da escala; manter explicitamente uma parcela não identificada quando necessário.
@@ -84,6 +110,8 @@ A área de cache é apenas uma parte das regiões que precisamos medir. A planta
   https://hpi.de/oldsite/fileadmin/user_upload/fachgebiete/rabl/Lectures/WiSe_2023/LSDBR/DBR2023_01_StreamProcessing_Tilmann_Rabl.pdf#page=30
 - EE Times China, análise técnica do die M1, tabela de estimativas de área de cache:  
   https://www.eet-china.com/mp/a295196.html
+- AnandTech Forums, discussão técnica com estimativas informais de GPU (~25,6 mm²) e conjunto de quatro núcleos Firestorm (~18 mm²), explicitamente descritas como medições aproximadas:  
+  https://forums.anandtech.com/threads/apple-silicon-soc-thread.2587205/page-76
 
 ## 8. Nota de rigor
 
