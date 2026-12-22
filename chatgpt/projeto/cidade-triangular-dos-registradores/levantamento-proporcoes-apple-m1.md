@@ -169,3 +169,32 @@ Fontes:
 - Tom's Hardware, especificação de 16 núcleos neurais do A14 e ressalva sobre a qualidade da imagem usada na estimativa: https://www.tomshardware.com/news/apple-a14-bionic-revealed
 
 Próximo passo: medir os blocos de interface de memória (controladores DDR/PHY), distinguindo canais físicos, lógica de controle e regiões de I/O; não somar toda a faixa de borda como se fosse apenas controlador.
+
+
+## Interface de memória LPDDR4X — controlador + PHY
+
+A análise da SemiAnalysis sobre os dies M1 e M2 estima que o conjunto **controlador de memória + PHY** dedicado à interface LPDDR4X de 128 bits do M1 ocupa aproximadamente **8,1 mm²**. A fonte compara esse conjunto com o equivalente do A15 (4,3 mm² para 64 bits LPDDR4X) e com o M2 (14 mm² para 128 bits LPDDR5).
+
+O M1 utiliza uma interface LPDDR4X de 128 bits, organizada em oito canais de 16 bits. A análise de floorplan do AnandTech, reproduzida em materiais técnicos, mostra os canais distribuídos junto às bordas superiores e laterais do die. A região visível não deve ser confundida com uma área exclusivamente de controlador: inclui a implementação física da interface, especialmente os PHYs.
+
+### Normalização
+
+Referência do die M1: 118,91 mm².
+
+- Área estimada de controlador + PHY: **8,1 mm²**.
+- Proporção: **6,81%** do die.
+- Escala normalizada: **68,12 unidades / 1.000**.
+
+Fórmula: (8,1 / 118,91) × 1.000 = 68,12 unidades.
+
+**Classificação: estimativa técnica publicada, confiança média.** A SemiAnalysis atribui o valor ao conjunto controlador + PHY; a fonte não fornece uma divisão pública confiável entre a lógica do controlador e os circuitos PHY. Portanto, registrar como um único conjunto nesta etapa. Não dividir 8,1 mm² arbitrariamente entre subcomponentes.
+
+Também não somar novamente a região visual dos oito canais do floorplan: ela é uma representação espacial da mesma interface, não um componente adicional.
+
+Fontes:
+- SemiAnalysis, “Apple M2 Die Shot and Architecture Analysis – Big Cost Increase And A15 Based IP”, 10 de junho de 2022, seção “Memory controller + PHY”: https://semianalysis.com/2022/06/10/apple-m2-die-shot-and-architecture/
+- Tom's Hardware, “Die Shots of Apple's A14 Bionic & M1 SoCs Compared”: https://www.tomshardware.com/news/apple-m1-vs-apple-m14-floorplans
+- HPI, slide com floorplan anotado do M1: https://hpi.de/oldsite/fileadmin/user_upload/fachgebiete/rabl/Lectures/WiSe_2023/LSDBR/DBR2023_01_StreamProcessing_Tilmann_Rabl.pdf#page=30
+- UC Berkeley EECS151, área de referência do M1: 118,91 mm²: https://www-inst.eecs.berkeley.edu/~eecs151/fa23/static/lectures/lec02.pdf#page=6
+
+Próximo passo: investigar os blocos de I/O de alta velocidade (Thunderbolt/USB4, PCIe e respectivas PHYs), sem confundi-los com a interface LPDDR4X já contabilizada.
