@@ -184,3 +184,37 @@ pub fn broken_many(rounds: usize, k: usize) -> usize {
     }
     ok
 }
+
+/// Calor simples: cada bloco gera potencia, calor espalha pros vizinhos
+/// e sai pela borda. Devolve temperatura media por bloco e o pico.
+pub fn heat_report() -> (std::collections::HashMap<String, f64>, f64) {
+    let adj = adjacency();
+    let power = |b: &str| match b {
+        "GPU" => 3.0, "CPU" => 2.0, "Controlador" => 2.0,
+        "L1" | "L2" | "L3" => 1.0, "Vídeo" => 1.5, _ => 0.2,
+    };
+    let mut temp = vec![0.0f64; BLOCKS.len()];
+    for _ in 0..2000 {
+        let mut next = temp.clone();
+        for i in 0..BLOCKS.len() {
+            let mut flow = power(BLOCKS[i]) * 0.01;
+            for &m in &adj[i] {
+                flow += (temp[m] - temp[i]) * 0.05;
+            }
+            if BLOCKS[i] == "Borda" {
+                flow -= temp[i] * 0.2;
+            }
+            next[i] += flow;
+        }
+        temp = next;
+    }
+    let mut acc: std::collections::HashMap<String, (f64, usize)> = Default::default();
+    let mut peak = 0.0f64;
+    for (i, b) in BLOCKS.iter().enumerate() {
+        let e = acc.entry(b.to_string()).or_insert((0.0, 0));
+        e.0 += temp[i];
+        e.1 += 1;
+        peak = peak.max(temp[i]);
+    }
+    (acc.into_iter().map(|(k, (s, n))| (k, s / n as f64)).collect(), peak)
+}

@@ -33,6 +33,11 @@ fn main() {
     println!("Congestionamento, todos pedem o centro: {} ciclos", cidade_sim::from_svg::congestion_cycles());
     println!("Quebrando 10 de uma vez: {}/100 rodadas a cidade aguenta", cidade_sim::from_svg::broken_many(100, 10));
     println!("Quebrando 50 de uma vez: {}/100 rodadas a cidade aguenta", cidade_sim::from_svg::broken_many(100, 50));
+    let (heat, peak) = cidade_sim::from_svg::heat_report();
+    let mut hk: Vec<_> = heat.keys().collect();
+    hk.sort();
+    println!("Calor (modelo simples de difusao), pico {peak:.2}:");
+    for k in hk { println!("  {k}: {:.2}", heat[k]); }
 }
 
 fn report_svg() {
