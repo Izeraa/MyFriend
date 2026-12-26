@@ -30,6 +30,9 @@ fn main() {
     println!("Todos ate Porta RAM: media {porta:.2} saltos, pior {porta_max}");
     let (still, total) = cidade_sim::from_svg::broken_reach();
     println!("Quebrando 1 losango: {still}/{total} quebras e a cidade inteira ainda alcanca o centro");
+    println!("Congestionamento, todos pedem o centro: {} ciclos", cidade_sim::from_svg::congestion_cycles());
+    println!("Quebrando 10 de uma vez: {}/100 rodadas a cidade aguenta", cidade_sim::from_svg::broken_many(100, 10));
+    println!("Quebrando 50 de uma vez: {}/100 rodadas a cidade aguenta", cidade_sim::from_svg::broken_many(100, 50));
 }
 
 fn report_svg() {

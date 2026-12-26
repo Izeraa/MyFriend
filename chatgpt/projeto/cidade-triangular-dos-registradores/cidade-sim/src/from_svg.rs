@@ -118,3 +118,69 @@ pub fn broken_reach() -> (usize, usize) {
     }
     (still, BLOCKS.len())
 }
+
+/// Congestionamento: todos pedem o centro ao mesmo tempo,
+/// cada ligacao passa 1 pacote por ciclo. Quantos ciclos ate entregar?
+pub fn congestion_cycles() -> u64 {
+    let adj = adjacency();
+    let dist = hops_to_block(&adj, "Controlador");
+    // proximo salto: vizinho mais perto do centro
+    let mut packets: Vec<usize> = (0..BLOCKS.len())
+        .filter(|&i| BLOCKS[i] != "Controlador")
+        .collect();
+    let mut cycles = 0u64;
+    while !packets.is_empty() {
+        cycles += 1;
+        let mut used = std::collections::HashSet::new();
+        let mut next = Vec::new();
+        for &p in &packets {
+            let d = dist[p].unwrap();
+            if d == 0 { continue; }
+            let hop = adj[p].iter().copied()
+                .filter(|&m| dist[m] == Some(d - 1))
+                .min();
+            match hop {
+                Some(m) if used.insert((p.min(m), p.max(m))) => {
+                    if dist[m] != Some(0) { next.push(m); }
+                }
+                _ => next.push(p),
+            }
+        }
+        packets = next;
+        if cycles > 100_000 { break; }
+    }
+    cycles
+}
+
+/// Quebrar 10 losangos aleatorios de uma vez, varias rodadas.
+pub fn broken_many(rounds: usize, k: usize) -> usize {
+    let adj = adjacency();
+    let mut ok = 0;
+    let mut seed = 123456789u64;
+    let mut rand = move || { seed = seed.wrapping_mul(6364136223846793005).wrapping_add(1); (seed >> 33) as usize };
+    for _ in 0..rounds {
+        let broken: std::collections::HashSet<usize> =
+            (0..k).map(|_| rand() % BLOCKS.len()).collect();
+        let mut dist = vec![None; BLOCKS.len()];
+        let mut queue = VecDeque::new();
+        for (i, b) in BLOCKS.iter().enumerate() {
+            if *b == "Controlador" && !broken.contains(&i) {
+                dist[i] = Some(0);
+                queue.push_back(i);
+            }
+        }
+        while let Some(n) = queue.pop_front() {
+            let d = dist[n].unwrap();
+            for &m in &adj[n] {
+                if !broken.contains(&m) && dist[m].is_none() {
+                    dist[m] = Some(d + 1);
+                    queue.push_back(m);
+                }
+            }
+        }
+        if dist.iter().enumerate().all(|(i, d)| broken.contains(&i) || d.is_some()) {
+            ok += 1;
+        }
+    }
+    ok
+}
