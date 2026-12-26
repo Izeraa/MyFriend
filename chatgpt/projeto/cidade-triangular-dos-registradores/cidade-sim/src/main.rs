@@ -25,6 +25,11 @@ fn main() {
     println!("Estado: grafo básico de conexões disponível.");
     println!("Roteamento e transmissão de pacotes: próximos passos.");
     report_svg();
+    let (cpu_gpu, cpu_gpu_max, porta, porta_max) = cidade_sim::from_svg::extra_report();
+    println!("CPU ate GPU: media {cpu_gpu:.2} saltos, pior {cpu_gpu_max}");
+    println!("Todos ate Porta RAM: media {porta:.2} saltos, pior {porta_max}");
+    let (still, total) = cidade_sim::from_svg::broken_reach();
+    println!("Quebrando 1 losango: {still}/{total} quebras e a cidade inteira ainda alcanca o centro");
 }
 
 fn report_svg() {
