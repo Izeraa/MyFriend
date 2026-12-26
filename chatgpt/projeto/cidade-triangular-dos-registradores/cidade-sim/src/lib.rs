@@ -3,8 +3,9 @@
 pub mod network;
 pub mod routing;
 pub mod city_topology;
+pub mod from_svg;
+pub mod city_data;
 pub use network::{Link, LinkError, Network, NodeId};
-pub use routing::{simulate, simulate_with_mode, DuplexMode, Packet, Route, SimResult};
 
 /// Triângulo básico da arquitetura.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

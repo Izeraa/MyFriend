@@ -24,4 +24,16 @@ fn main() {
     println!("Conexões cadastradas: {}", network.links().len());
     println!("Estado: grafo básico de conexões disponível.");
     println!("Roteamento e transmissão de pacotes: próximos passos.");
+    report_svg();
+}
+
+fn report_svg() {
+    let r = cidade_sim::from_svg::report();
+    let mut keys: Vec<_> = r.keys().collect();
+    keys.sort();
+    println!("Saltos medios ate o centro (controlador + cache), processador perfeito:");
+    for k in keys {
+        let (n, media, max) = r[k];
+        println!("  {k}: {n} losangos, media {media:.2} saltos, pior {max}");
+    }
 }
