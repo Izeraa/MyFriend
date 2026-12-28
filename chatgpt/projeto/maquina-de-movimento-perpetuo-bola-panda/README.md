@@ -236,3 +236,15 @@ O usuário propôs investigar uma versão da Bola Panda com pequenas pontas, ape
 O poder das pontas intensifica o campo local, mas não cria energia. A movimentação obtida por eletrodos ou vento iônico depende de energia elétrica externa, que deve entrar no balanço energético. Descargas corona e alta tensão podem causar choque, queimaduras, incêndio e produção de ozônio; portanto, esta etapa deve permanecer como modelo teórico ou ser conduzida apenas em laboratório apropriado, com instrumentação e proteção adequadas. Não improvisar experimentos de alta tensão.
 
 **Status:** hipótese de pesquisa, ainda não testada nem validada na Bola Panda. A ideia é investigar se a geometria pontiaguda e a eletrostática podem fornecer uma contribuição mensurável à movimentação, sem presumir que haverá vantagem.
+
+
+## Identidade e evolução do projeto: Bola Panda → Bola Porco-Espinho (2026-12-27)
+
+A personagem e o nome original do projeto continuam sendo **Bola Panda**. A Física não substituiu o panda: a **Bola Porco-Espinho** é o apelido divertido de uma variante experimental da Bola Panda, criada para investigar o poder das pontas e fenômenos eletrostáticos.
+
+- **Bola Panda:** configuração original da esfera, sem exigir pontas eletrificadas.
+- **Bola Porco-Espinho:** variante conceitual com pontas, especialmente para estudar concentração de carga, intensificação local do campo elétrico, possível corona e eventual contribuição de forças elétricas ou vento iônico.
+- A variante não é uma evolução física já comprovada nem precisa substituir a configuração original. É uma ramificação de pesquisa que pode ser comparada com a bola lisa.
+- Manter as duas denominações na documentação e nos desenhos: Bola Panda é o nome-base; Bola Porco-Espinho identifica a versão com pontas.
+
+**Nota bem-humorada do laboratório:** a Bola Panda só queria balançar; a Física apresentou o poder das pontas e ela ganhou uma evolução experimental. Isso é uma brincadeira de nomenclatura, não uma conclusão científica.
