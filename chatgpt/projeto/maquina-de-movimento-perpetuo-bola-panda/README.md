@@ -275,3 +275,49 @@ A orientação dos polos determina se há atração ou repulsão, mas não basta
 Esta hipótese magnética é separada da hipótese eletrostática das pontas. A orientação dos ímãs deve ser testada isoladamente, primeiro com a bola lisa ou com uma geometria fixa, para não misturar efeitos magnéticos e elétricos.
 
 **Status:** hipótese de pesquisa, ainda não testada nem validada. A proposta é simples: inverter somente um dos ímãs e comparar as duas configurações sob as mesmas condições.
+
+
+## Nova hipótese: bobinas/espiras associadas às molas magnéticas (2026-12-28)
+
+O usuário propôs acrescentar espiras condutoras ao sistema magnético da Bola Panda para investigar duas funções possíveis: produzir um campo magnético controlado e gerar eletricidade por indução eletromagnética.
+
+A proposta ainda está em fase conceitual. Foram identificadas duas arquiteturas alternativas, que não devem ser tratadas como se já tivessem sido construídas ou testadas.
+
+### Configuração A — solenoide ao redor da caixa
+
+- Enrolar várias voltas de fio condutor ao redor da caixa transparente, formando um solenoide.
+- Quando percorrido por corrente elétrica, o enrolamento produz um campo magnético na região interna.
+- A orientação do campo e dos polos efetivos depende do sentido da corrente e da geometria do enrolamento.
+- Investigar como esse campo interage com as duas molas magnéticas e com a Bola Panda.
+- Também é possível medir tensão induzida no enrolamento quando o fluxo magnético através dele varia; a geração depende da variação do fluxo, não apenas da presença de um campo estático.
+
+### Configuração B — uma espira associada a cada mola magnética
+
+- Colocar uma espira condutora junto de cada uma das duas molas magnéticas, uma em cada extremidade do percurso.
+- A posição exata ainda precisa ser definida: por exemplo, próxima a uma extremidade da mola ou envolvendo uma parte dela.
+- Medir cada espira separadamente para observar a tensão induzida pela variação do fluxo magnético naquela região.
+- Depois, se fizer sentido, comparar ligações elétricas em série e outras configurações, registrando a polaridade e a tensão de cada espira.
+- Uma única volta normalmente produz menos tensão que uma bobina com muitas voltas, mantidas as demais condições; o resultado depende da variação do fluxo magnético.
+
+### Princípios físicos envolvidos
+
+- **Eletroímã/solenoide:** corrente elétrica em um enrolamento produz campo magnético. O sentido da corrente determina a orientação do campo.
+- **Indução de Faraday:** uma variação do fluxo magnético através de uma espira induz uma força eletromotriz. Para uma bobina de N voltas: ε = -N·dΦB/dt.
+- **Lei de Lenz:** a corrente induzida tem sentido tal que o campo que produz se opõe à variação do fluxo que a originou. Assim, retirar energia elétrica do movimento pode produzir uma força de oposição e aumentar a resistência ao movimento.
+- Um campo magnético estático, por si só, não garante geração contínua de eletricidade. É necessária variação do fluxo através da espira.
+- Se o solenoide for alimentado por uma fonte externa para alterar o campo, a energia elétrica consumida deve ser medida e incluída no balanço energético. A eletricidade induzida também deve ser medida separadamente.
+
+### Plano de comparação
+
+1. Registrar a configuração mecânica e magnética original, sem bobinas, como referência.
+2. Testar a Configuração A (solenoide ao redor da caixa), primeiro sem corrente e depois com corrente controlada, medindo tensão, corrente e consumo.
+3. Testar a Configuração B (uma espira em cada mola), medindo individualmente a tensão induzida durante o movimento.
+4. Comparar posição, velocidade, número de ciclos, tensão, corrente e energia elétrica obtida/consumida.
+5. Repetir os testes sob as mesmas condições mecânicas e sem misturar, na mesma etapa, os efeitos da Bola Porco-Espinho, da água ou de outras alterações.
+6. Verificar se a energia elétrica extraída corresponde a uma redução da energia mecânica do movimento, como esperado pela Lei de Lenz.
+
+### Cuidados e status
+
+As duas arquiteturas são alternativas de pesquisa: solenoide envolvendo a caixa ou espiras individuais associadas às molas. Ainda não foi decidido qual será adotada, nem a posição exata, o número de voltas, o material do fio ou a ligação elétrica. A proposta não demonstra movimento perpétuo nem criação de energia: o objetivo é investigar controle eletromagnético e possível recuperação de parte da energia mecânica como energia elétrica, contabilizando todas as entradas e perdas.
+
+**Status:** hipótese conceitual documentada em 2026-12-28; ainda não simulada, construída ou validada.
