@@ -145,3 +145,19 @@ até praticamente parar, em quase 5 minutos. Com contato: 479 ciclos.
 Comparação: o pêndulo de Newton de mesa dura tipicamente de 2 a 5
 minutos. A Bola Panda está na mesma liga da máquina de ação e reação
 mais famosa do mundo.
+
+## Correção final da disposição (2026-12-27)
+
+- As molas são --> e <---, ação e reação, uma de frente para a outra.
+- As molas TAMBÉM ficam nos trilhos, junto com a bola. Não repetir o
+  erro de desenhar as molas fora dos trilhos.
+- A bola não boia: é pesada, e é por isso que os trilhos existem —
+  eles seguram o peso dela e guiam o caminho, enquanto a água cuida
+  da pressão e do empuxo ao redor.
+
+## Matemática corrigida (2026-12-27)
+
+Bola pesada nos trilhos empurrando as molas, com contato: 33 ciclos
+para cair à metade da energia, 151 para 10%, 329 para 1% e 494 ciclos
+até praticamente parar, em quase 5 minutos. O contato cobra, mas a
+bola como agente devolve quase tudo.
