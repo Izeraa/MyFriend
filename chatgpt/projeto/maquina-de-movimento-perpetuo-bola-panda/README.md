@@ -161,3 +161,45 @@ Bola pesada nos trilhos empurrando as molas, com contato: 33 ciclos
 para cair à metade da energia, 151 para 10%, 329 para 1% e 494 ciclos
 até praticamente parar, em quase 5 minutos. O contato cobra, mas a
 bola como agente devolve quase tudo.
+
+
+## Especificação visual consolidada — evitar interpretações erradas (2026-12-27)
+
+Esta seção consolida as correções do desenho após comparar as versões de vídeo geradas. Ela deve prevalecer sobre imagens ou descrições anteriores que mostrem as molas em posições diferentes.
+
+### 1. Duas molas magnéticas internas
+
+- São duas molas helicoidais/espirais deitadas, grandes, feitas conceitualmente de fita de Möbius dobrada em formato de mola.
+- Ficam uma em cada extremidade do percurso da Bola Panda, frente a frente.
+- A orientação obrigatória é: `--->   <---`.
+- Portanto, as extremidades ativas apontam para o centro, onde a bola se desloca.
+- Não desenhar essas molas como duas barras retas, nem colocá-las abaixo da bola.
+- As duas molas magnéticas também devem estar alinhadas e guiadas pelo conjunto de trilhos; não devem aparecer soltas fora do percurso.
+
+### 2. Bola Panda e trilhos
+
+- A Bola Panda fica entre as duas molas magnéticas.
+- A bola é guiada e retida por trilhos inferiores e superiores: os trilhos de cima também são necessários, não apenas os de baixo.
+- Os trilhos mantêm a bola na trajetória e impedem que ela escape, sem prensá-la nem bloquear seu movimento.
+- A bola empurra fisicamente as molas quando chega a elas. Ao comprimi-las, transfere energia cinética para energia potencial elástica; quando as molas retornam, podem devolver parte dessa energia à bola.
+- A interação magnética também exerce força sobre a bola durante o movimento, conforme a orientação dos ímãs. O efeito mecânico e o magnético devem ser representados como contribuições distintas, sem sugerir criação de energia.
+
+### 3. Duas molas auxiliares da gangorra
+
+- São componentes diferentes das duas molas magnéticas internas.
+- Ficam embaixo da gangorra, inclinadas aproximadamente a 45 graus.
+- Não devem ser confundidas com as molas horizontais internas nem desenhadas no lugar delas.
+
+### 4. Caixa e água — decisão ainda em aberto
+
+- A caixa sobre a gangorra deve ser baixa, com altura reduzida em relação às versões de vídeo que ficaram altas.
+- Uma versão gerada apareceu completamente cheia de água. O usuário considerou que essa aparência poderia funcionar, mas ainda não decidiu se o tanque deve ficar totalmente cheio ou manter espaço de ar.
+- Não tratar o preenchimento total de água como requisito definitivo. A escolha deve ser comparada experimentalmente, considerando arrasto viscoso, turbulência, empuxo e possíveis efeitos sobre o movimento da bola.
+
+### 5. Instrução curta para futuras imagens e vídeos
+
+Representar uma gangorra com uma caixa transparente baixa sobre ela. Dentro da caixa, uma Bola Panda pesada percorre um trilho horizontal, presa entre trilhos inferiores e superiores. Em cada extremidade do percurso há uma mola magnética helicoidal grande, deitada, alinhada aos trilhos e apontada para o centro: à esquerda `--->`, à direita `<---`. A bola fica no meio e empurra fisicamente as molas alternadamente; a interação magnética também atua enquanto a bola se move. Embaixo da gangorra há outras duas molas auxiliares inclinadas a 45 graus. Não substituir as molas helicoidais por barras retas, não colocar as molas magnéticas abaixo da bola e não omitir os trilhos superiores.
+
+### Nota de correção do histórico
+
+A descrição anterior que dizia que as molas magnéticas "NÃO encostam na bola" está superada e não representa o conceito atual. A configuração atual prevê contato mecânico: a Bola Panda empurra e comprime as molas. A repulsão magnética é um efeito adicional, não um substituto obrigatório do contato. As perdas por contato devem ser medidas, não presumidas como zero.
