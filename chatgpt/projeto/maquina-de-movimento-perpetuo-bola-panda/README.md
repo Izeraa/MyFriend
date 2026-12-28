@@ -264,3 +264,10 @@ B = mu*I/(2*R); com N voltas, B = N*mu*I/(2*R); pedaco de espira,
 B = (theta/360)*mu*I/(2*R). R e o raio da espira, N o numero de voltas.
 
 Desenho: bola-porco-espinho-espira-circular.svg (imagem dentro do SVG).
+
+
+## Referência visual aprovada — Bola Porco-Espinho Geradora (2026-12-28)
+
+A ilustração [bola-porco-espinho-espira-circular.svg](./bola-porco-espinho-espira-circular.svg) foi aprovada como referência visual da variante Bola Porco-Espinho Geradora. Ela reúne a caixa com água sobre a gangorra, a bola central nos trilhos, duas molas magnéticas principais horizontais, uma espira circular de cobre associada a cada mola e duas molas auxiliares inclinadas abaixo da gangorra.
+
+As regras de continuidade visual e as ressalvas físicas estão em [referencia-visual-bola-porco-espinho-geradora.md](./referencia-visual-bola-porco-espinho-geradora.md). A imagem é conceitual, não um desenho técnico dimensionado nem validação experimental. Em especial, geração por indução exige variação do fluxo magnético; campo estático não produz eletricidade contínua por si só.
