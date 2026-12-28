@@ -233,3 +233,23 @@ igual represa gastando a água. Nada vem do nada.
 Pergunta que fica: a Bola Panda mais como relógio que dura (570
 ciclos) ou como gerador gentil que dura e entrega um pouco (443
 ciclos + 22%)?
+
+## Espira em cada ima + desenho (2026-12-28)
+
+Ideia do Izera: uma espira em cada ima magnetico, gerando mais energia.
+Modelo simples, mesma regua, balanco energetico completo:
+
+- Sem bobina: 494 ciclos, ~280 s, 0% gerado.
+- Uma espira so: 471 ciclos, ~266 s, ~14% da energia inicial vira eletricidade.
+- Espira em cada ima (duas): 508 ciclos, ~282 s, ~22,6% gerado.
+- Duas espiras gentis: 518 ciclos, ~290 s, ~7,8% gerado.
+
+Leitura: as duas espiras equilibram a extracao dos dois lados, em vez
+de frear so numa extremidade; simetria gera mais e cobra menos, neste
+modelo. Parametros do modelo, nao medida de peca real.
+
+Desenho: bola-porco-espinho-espiras.svg (imagem dentro do SVG, truque
+do Izera). Disposicao: bola pesada nos trilhos dentro da caixa de vidro
+com agua sobre a gangorra, molas magneticas tambem nos trilhos
+apontadas uma para a outra, uma espira de cobre em cada mola, molas
+auxiliares a 45 graus embaixo.
