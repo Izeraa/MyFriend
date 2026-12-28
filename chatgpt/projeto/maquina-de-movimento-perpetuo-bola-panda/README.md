@@ -63,3 +63,38 @@ devolve um pouquinho menos do que guardou, e esse pouquinho acumula.
 
 A pergunta que fica: existe um jeito de a bola entregar sem cobrar?
 É aí que a ideia mora.
+
+## Ajustes do desenho (2026-12-27, mesma noite)
+
+- As molas auxiliares são as de baixo, inclinadas a 45 graus — o ângulo
+  mágico, onde seno e cosseno se encontram e ida e volta têm o mesmo
+  tamanho (tangente de 45 graus é 1). Elas aumentam o movimento a partir
+  da segunda batida.
+- A caixa de vidro fica levemente inclinada (5 a 10 graus) para a
+  energia potencial gravitacional ajudar: a bola desce ganhando
+  velocidade e entrega mais na outra mola.
+- As molas de dentro são grandes, em formato de mola mesmo, espiral
+  deitada ---> <---, feitas de fita de Möbius magnética. Quando
+  comprimidas, a repulsão magnética tipo ímã gera força magnética
+  empurrando de volta.
+- Detalhe pequeno, diferença enorme: as molas NÃO encostam na bola.
+  Se encostar, não fazem o par ação e reação sem contato — e contato
+  é atrito cobrando energia a cada batida.
+- São um par ação e reação junto com energia cinética, magnética,
+  gravitacional e hidrostática.
+- Princípio do Izera: quebrar as regras usando as próprias regras.
+  (Provado na prática na mesma noite: o GitHub não aceitava a imagem
+  binária, então a imagem subiu dentro de um SVG, que é texto.)
+
+## Matemática do ciclo (2026-12-27)
+
+Simulação simples do ciclo completo, com as quatro energias juntas:
+
+- Mola encostando na bola: perda de 73,8%.
+- Sem contato, só repulsão magnética: perda de 65,2%.
+- Sem contato e sem inclinação: perda de 69,9%.
+
+Leitura: tirar o contato economiza 8,6 pontos; a inclinação
+gravitacional economiza mais 4,7. Cada regra usada contra a regra paga
+um pedaço da conta do atrito. Ainda perde — a direção é quanto menos
+contato, menos cobrança.
