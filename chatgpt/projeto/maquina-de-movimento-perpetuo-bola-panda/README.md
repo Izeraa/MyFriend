@@ -98,3 +98,50 @@ Leitura: tirar o contato economiza 8,6 pontos; a inclinação
 gravitacional economiza mais 4,7. Cada regra usada contra a regra paga
 um pedaço da conta do atrito. Ainda perde — a direção é quanto menos
 contato, menos cobrança.
+
+## Correção de entendimento (2026-12-27, mesma noite)
+
+O Izera consertou a interpretação mecânica: ele não imaginou as molas
+abaixo da bola, mas a bola empurrando as molas.
+
+Disposição correta:
+
+- A Bola Panda fica no centro, presa aos trilhos.
+- As duas molas magnéticas ficam nas extremidades, uma de frente para
+  a outra.
+- A bola empurra uma mola, que armazena energia e depois a devolve,
+  impulsionando a bola na direção da outra mola.
+- A transferência acontece alternadamente.
+- A bola é o agente que comprime as molas, não uma peça sendo
+  empurrada por elas sem contato.
+
+Dois mecanismos na mesma mola:
+
+- Ação mecânica: a Bola Panda empurra a mola, comprimindo-a e
+  armazenando energia elástica.
+- Ação magnética: a repulsão magnética também exerce força sobre a
+  bola enquanto ela se movimenta, mesmo sem contato.
+- Retorno: a mola se expande e a força magnética contribui para
+  impulsionar a bola novamente.
+
+A bola não depende apenas da elasticidade da mola: aproveita também a
+interação magnética durante o deslocamento. A força magnética atua
+mesmo sem contato, enquanto a força elástica depende da deformação da
+mola.
+
+Consequência: existe contato mecânico entre bola e molas, portanto as
+perdas desse contato precisam ser medidas — a matemática anterior, que
+supunha repulsão sem contato, fica como referência do que o contato
+custa, não como descrição da máquina.
+
+## Quantos ciclos (2026-12-27)
+
+Pergunta do Izera: quantas vezes a bola vai e volta, quantos ciclos?
+
+Na simulação simples, sem contato e com a caixa inclinada: 50 ciclos
+para cair à metade da energia, 169 para 10%, 351 para 1% e 499 ciclos
+até praticamente parar, em quase 5 minutos. Com contato: 479 ciclos.
+
+Comparação: o pêndulo de Newton de mesa dura tipicamente de 2 a 5
+minutos. A Bola Panda está na mesma liga da máquina de ação e reação
+mais famosa do mundo.
