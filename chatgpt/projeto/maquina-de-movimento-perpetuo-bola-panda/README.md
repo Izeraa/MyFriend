@@ -198,3 +198,38 @@ gangorra e a bola.
 O que estamos criando, por enquanto: uma máquina de medir onde a
 física cobra — e, com a bobina, uma máquina que devolve parte da
 conta em eletricidade antes de parar.
+
+## Combinação dos vencedores + bobina gentil (2026-12-28)
+
+Modelo simples, mesma régua: ciclos até a energia cair a ~0,1% da
+inicial. Não é máquina perpétua demonstrada; é medir onde a física
+cobra.
+
+O que a noite anterior mediu, separado:
+
+- Base (bola lisa): 494 ciclos, ~280 s.
+- Pontas (Porco-Espinho): 546 ciclos, ~305 s.
+- Um ímã invertido: 516 ciclos, ~290 s.
+- Bobina extraindo forte: 165 ciclos, ~91 s, gerando eletricidade.
+
+Novo 1 — juntar os dois que prolongam: pontas + ímã invertido juntos
+dão ~570 ciclos, ~323 s (5 min 23 s), ~76 ciclos a mais que a base,
+sem nenhuma fonte externa nova. Os dois truques não se anulam; cada um
+paga um pedaço diferente da conta do atrito.
+
+Novo 2 — bobina gentil (extrair pouco, durar mais): a bobina forte
+mata a máquina rápido porque Lenz cobra tudo de uma vez. Extraindo só
+uma fração por ciclo: extração cheia 165 ciclos e ~67% da energia
+inicial vira eletricidade; metade 247 ciclos e ~50%; um quarto 330
+ciclos e ~33%; um oitavo 395 ciclos e ~20%.
+
+Novo 3 — tudo junto: pontas + ímã invertido + bobina gentil. Bobina a
+1/4: ~362 ciclos, ~37% da energia inicial gerada. Bobina a 1/8: ~443
+ciclos, ~22% gerada. Quase a duração da base original (494) e ainda
+gerando: a máquina deixa de escolher entre durar e gerar, pagando com
+a energia guardada nas molas, na gangorra e no empurrão inicial —
+igual represa gastando a água. Nada vem do nada.
+
+Pergunta que fica: a Bola Panda mais como relógio que dura (570
+ciclos) ou como gerador gentil que dura e entrega um pouco (443
+ciclos + 22%)?
