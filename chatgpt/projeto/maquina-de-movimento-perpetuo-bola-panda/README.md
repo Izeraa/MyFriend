@@ -253,3 +253,14 @@ do Izera). Disposicao: bola pesada nos trilhos dentro da caixa de vidro
 com agua sobre a gangorra, molas magneticas tambem nos trilhos
 apontadas uma para a outra, uma espira de cobre em cada mola, molas
 auxiliares a 45 graus embaixo.
+
+## Espira circular em cima de cada ima (2026-12-28)
+
+Formato pedido pelo Izera, do post dele de fisica (patoxo.fisica,
+2023): espira como anel circular de fio de cobre em pe, em cima de
+cada mola magnetica, campo saindo pelo centro do anel, gerando campo
+magnetico e eletricidade. Formula do post: no centro da espira,
+B = mu*I/(2*R); com N voltas, B = N*mu*I/(2*R); pedaco de espira,
+B = (theta/360)*mu*I/(2*R). R e o raio da espira, N o numero de voltas.
+
+Desenho: bola-porco-espinho-espira-circular.svg (imagem dentro do SVG).
