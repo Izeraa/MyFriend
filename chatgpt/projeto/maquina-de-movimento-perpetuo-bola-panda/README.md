@@ -265,9 +265,21 @@ B = (theta/360)*mu*I/(2*R). R e o raio da espira, N o numero de voltas.
 
 Desenho: bola-porco-espinho-espira-circular.svg (imagem dentro do SVG).
 
+## Modelo do poster (2026-12-28)
 
-## Referência visual aprovada — Bola Porco-Espinho Geradora (2026-12-28)
+Poster Bola Porco-Espinho Geradora: espiras circulares grandes sobre as
+molas magneticas, campos se encontrando no meio, lampada como carga.
+Desenho: bola-porco-espinho-poster.svg (imagem dentro do SVG).
 
-A ilustração [bola-porco-espinho-espira-circular.svg](./bola-porco-espinho-espira-circular.svg) foi aprovada como referência visual da variante Bola Porco-Espinho Geradora. Ela reúne a caixa com água sobre a gangorra, a bola central nos trilhos, duas molas magnéticas principais horizontais, uma espira circular de cobre associada a cada mola e duas molas auxiliares inclinadas abaixo da gangorra.
+Matematica do modelo, mesma regua e balanco completo:
 
-As regras de continuidade visual e as ressalvas físicas estão em [referencia-visual-bola-porco-espinho-geradora.md](./referencia-visual-bola-porco-espinho-geradora.md). A imagem é conceitual, não um desenho técnico dimensionado nem validação experimental. Em especial, geração por indução exige variação do fluxo magnético; campo estático não produz eletricidade contínua por si só.
+- Poster N=50, R=10 cm, lampada acesa: 471 ciclos, ~266 s, ~14% gerado.
+- Poster N=100: 508 ciclos, ~282 s, ~22,6% gerado.
+- Espira menor R=5 cm, N=50: 508 ciclos, ~22,6% — mesmo resultado com
+  metade das voltas, como a formula B = N*mu*I/(2*R) ja dizia.
+- Sem carga (lampada apagada): 494 ciclos, 0% gerado.
+
+Leitura: a espira grande abraca a bola com o campo, mas cobra mais
+voltas para entregar o mesmo. O texto do poster diz "gera energia sem
+parar": e o sonho; o medido e gerar enquanto a energia guardada dura,
+uns 4 a 5 minutos no modelo. Documentamos o sonho e o numero, os dois.
