@@ -248,3 +248,30 @@ A personagem e o nome original do projeto continuam sendo **Bola Panda**. A Fís
 - Manter as duas denominações na documentação e nos desenhos: Bola Panda é o nome-base; Bola Porco-Espinho identifica a versão com pontas.
 
 **Nota bem-humorada do laboratório:** a Bola Panda só queria balançar; a Física apresentou o poder das pontas e ela ganhou uma evolução experimental. Isso é uma brincadeira de nomenclatura, não uma conclusão científica.
+
+
+## Nova hipótese: inverter a orientação de um dos ímãs (2026-12-27)
+
+O usuário propôs uma ideia simples para investigar: se os ímãs das duas extremidades estiverem orientados do mesmo jeito, inverter a orientação de um deles e comparar o comportamento da Bola Panda / Bola Porco-Espinho.
+
+### O que queremos descobrir
+
+- Como a orientação dos polos de cada conjunto magnético altera a força sobre a bola ao longo do percurso.
+- Se a configuração original produz atração ou repulsão em cada extremidade.
+- Se inverter apenas um dos ímãs cria uma configuração mais favorável ao movimento de ida e volta, ou apenas muda em que trecho o campo ajuda ou se opõe ao movimento.
+
+### Comparação proposta
+
+1. **Configuração A — orientação original:** registrar quais polos estão voltados para o centro em cada extremidade.
+2. **Configuração B — um ímã invertido:** inverter fisicamente um dos ímãs, mantendo os demais parâmetros iguais.
+3. Medir ou calcular a força magnética em função da posição da bola, a velocidade, o número de ciclos e a energia total dissipada/fornecida.
+
+### Cuidado na interpretação
+
+A orientação dos polos determina se há atração ou repulsão, mas não basta dizer que inverter um ímã necessariamente aumenta o movimento. É preciso mapear o campo e a força resultante durante todo o percurso. Em um sistema magnético passivo e estático, a energia potencial magnética é devolvida conforme a bola retorna; a inversão dos polos muda o perfil de força, mas não cria energia líquida por ciclo. Qualquer mecanismo de comutação ativa também teria consumo energético a contabilizar.
+
+### Relação com a Bola Porco-Espinho
+
+Esta hipótese magnética é separada da hipótese eletrostática das pontas. A orientação dos ímãs deve ser testada isoladamente, primeiro com a bola lisa ou com uma geometria fixa, para não misturar efeitos magnéticos e elétricos.
+
+**Status:** hipótese de pesquisa, ainda não testada nem validada. A proposta é simples: inverter somente um dos ímãs e comparar as duas configurações sob as mesmas condições.
