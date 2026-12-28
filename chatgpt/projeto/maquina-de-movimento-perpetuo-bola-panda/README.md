@@ -203,3 +203,36 @@ Representar uma gangorra com uma caixa transparente baixa sobre ela. Dentro da c
 ### Nota de correção do histórico
 
 A descrição anterior que dizia que as molas magnéticas "NÃO encostam na bola" está superada e não representa o conceito atual. A configuração atual prevê contato mecânico: a Bola Panda empurra e comprime as molas. A repulsão magnética é um efeito adicional, não um substituto obrigatório do contato. As perdas por contato devem ser medidas, não presumidas como zero.
+
+
+## Nova hipótese: Bola Porco-Espinho e o poder das pontas (2026-12-27)
+
+O usuário propôs investigar uma versão da Bola Panda com pequenas pontas, apelidada de **Bola Porco-Espinho**, para explorar fenômenos eletrostáticos e verificar se eles podem ajudar na movimentação.
+
+### Base física
+
+- Em um condutor eletrizado, a distribuição de carga depende da geometria da superfície. Regiões muito pontiagudas (com pequeno raio de curvatura) podem apresentar maior densidade superficial de carga e campo elétrico local mais intenso.
+- Esse fenômeno é conhecido como **poder das pontas**.
+- A força elétrica sobre uma carga (q), quando submetida a um campo elétrico externo (E), pode ser representada por (F_e=qE). A direção depende do sinal da carga.
+- Um campo elétrico externo e uma configuração assimétrica de eletrodos podem exercer força resultante sobre a bola. As pontas, sozinhas, não garantem que a bola se mova: uma bola simétrica em um campo simétrico pode ter força resultante nula.
+- Se o campo perto das pontas ficar suficientemente intenso, pode ocorrer ionização do ar e **descarga corona**. O movimento de íons no ar pode produzir vento iônico, que também poderia exercer uma força sobre a bola, mas depende de alimentação elétrica e das condições do ambiente.
+
+### Configurações a comparar
+
+1. **Bola lisa condutora:** referência para medir o efeito sem pontas.
+2. **Bola com pontas condutoras:** investigar concentração de carga e intensificação local do campo.
+3. **Bola com pontas isolantes:** controle experimental para separar o efeito da geometria do efeito da condução elétrica.
+
+### Como testar a hipótese
+
+- Manter massa, dimensões gerais, trilhos e condições mecânicas tão iguais quanto possível.
+- Comparar primeiro sem tensão aplicada e depois com campo elétrico externo controlado, registrando tensão, corrente, distância dos eletrodos, velocidade e deslocamento da bola.
+- Verificar se há força elétrica direta, vento iônico ou apenas alterações/descargas sem contribuição útil ao movimento.
+- Medir a energia elétrica fornecida e compará-la com o ganho de energia mecânica da bola.
+- Fazer testes separados para cada geometria, sem misturar os resultados com os efeitos das molas magnéticas, da água ou da gangorra.
+
+### Limites e segurança
+
+O poder das pontas intensifica o campo local, mas não cria energia. A movimentação obtida por eletrodos ou vento iônico depende de energia elétrica externa, que deve entrar no balanço energético. Descargas corona e alta tensão podem causar choque, queimaduras, incêndio e produção de ozônio; portanto, esta etapa deve permanecer como modelo teórico ou ser conduzida apenas em laboratório apropriado, com instrumentação e proteção adequadas. Não improvisar experimentos de alta tensão.
+
+**Status:** hipótese de pesquisa, ainda não testada nem validada na Bola Panda. A ideia é investigar se a geometria pontiaguda e a eletrostática podem fornecer uma contribuição mensurável à movimentação, sem presumir que haverá vantagem.
