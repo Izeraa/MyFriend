@@ -56,3 +56,63 @@ A meta de 300 anos é uma referência aspiracional para longevidade, não uma af
 - Nenhuma duração de 300 anos foi demonstrada.
 - Nenhuma violação da segunda lei da termodinâmica foi demonstrada ou assumida.
 - Este documento registra objetivos; não autoriza construção, simulação ou alteração do projeto.
+
+
+## Refinamento do Objetivo A — Balanço energético positivo para o movimento
+
+**Atualização:** 2026-12-28  
+**Status:** objetivo de investigação; fonte e mecanismo de captação ainda não identificados.
+
+A preocupação do usuário não se limita a reduzir a energia desperdiçada em cada ciclo. O objetivo mais ambicioso é investigar se a máquina pode **absorver energia durante o próprio funcionamento em quantidade superior à energia que perde**, aumentando ou sustentando a energia mecânica disponível ao longo dos ciclos.
+
+A pergunta central passa a ser:
+
+> Como fazer a Bola Panda captar energia durante o movimento, de modo que a energia recebida supere as perdas?
+
+### Modelo de balanço por ciclo
+
+Como contabilidade conceitual:
+
+\[
+E_{n+1}=E_n+E_{\text{entrada}}-E_{\text{perdas}}-E_{\text{elétrica}}
+\]
+
+Onde:
+- \(E_n\): energia mecânica disponível no início do ciclo.
+- \(E_{\text{entrada}}\): energia efetivamente recebida de fontes externas durante o ciclo.
+- \(E_{\text{perdas}}\): energia dissipada por atrito, arrasto, colisões inelásticas, deformação, vibração, resistência elétrica e outros processos.
+- \(E_{\text{elétrica}}\): energia mecânica retirada e convertida em eletricidade útil.
+
+Interpretação:
+- Entrada menor que perdas + extração elétrica: a energia mecânica diminui.
+- Entrada igual a perdas + extração elétrica: a energia mecânica permanece aproximadamente constante.
+- Entrada maior que perdas + extração elétrica: a energia mecânica disponível aumenta.
+
+Esse balanço deve incluir todas as fontes e transferências relevantes. Uma variação positiva da energia mecânica não significa criação de energia: exige identificar de onde veio a energia recebida.
+
+### Fontes e acoplamentos a investigar
+
+Possibilidades de pesquisa, ainda sem escolha ou validação:
+1. Energia ambiental, como luz, gradientes de temperatura ou vibrações externas.
+2. Acoplamento com campos magnéticos externos que efetivamente forneçam energia ao sistema.
+3. Acoplamento mecânico com movimentos externos.
+4. Geometrias e mecanismos de captação que permitam transferir energia de uma fonte identificável para a gangorra e a bola.
+
+Molas, ímãs permanentes e geometria podem armazenar, transferir ou redirecionar energia; isoladamente, não constituem uma fonte líquida contínua de energia.
+
+### Relação com o Objetivo B
+
+O Objetivo B continua secundário: gerar eletricidade pelas espiras. A energia elétrica extraída deve ser contabilizada separadamente e seu efeito mecânico considerado. Pela Lei de Lenz, a extração por indução pode se opor à variação de fluxo e reduzir a energia mecânica disponível.
+
+A prioridade continua sendo o Objetivo A: aumentar a duração e, agora, investigar um balanço energético positivo para o movimento. O Objetivo B aproveita uma parcela da energia disponível sem ser confundido com a fonte que alimenta o mecanismo.
+
+### Critérios para avaliar a hipótese
+
+- Identificar explicitamente a fonte externa de energia.
+- Medir a energia que entra no sistema, não apenas a amplitude ou o número de ciclos.
+- Medir a energia mecânica no início e no fim de cada ciclo.
+- Quantificar dissipações e energia elétrica entregue à carga.
+- Distinguir energia armazenada temporariamente de energia recebida de uma fonte externa.
+- Verificar o balanço em ciclos sucessivos e em regime de funcionamento.
+
+A hipótese de balanço positivo é uma meta de investigação, não um resultado demonstrado. Não se afirma violação da conservação de energia ou da segunda lei da termodinâmica.
