@@ -64,3 +64,19 @@ O tambor ganha se o atrito das tres virar problema. Nenhuma das
 duas cria energia: sincronia escolhe o momento em que cada mola
 devolve o que guardou. Qualidade de movimento primeiro; energia
 gerada e consequencia.
+
+## Detalhes de desenho (2026-12-29, ditados pelo Izera)
+
+1. O aquario (caixa de vidro sobre a gangorra) e cheio de agua,
+   com a bola e as molas internas submersas nos trilhos.
+2. Uma polia conectada ao comeco de cada mola interna, isolada num
+   compartimento dentro da agua, para a energia nao escapar: a
+   polia trabalha seca dentro do aquario.
+3. O ferro das molas internas sai do aquario; uma espira de cobre
+   abraça cada ferro do lado de fora. Objetivo principal: criar um
+   campo magnetico que se conecta ao poder das pontas da Bola
+   Porco-Espinho. Espira fora da agua nao oxida nem vaza corrente,
+   e o ferro e o caminho do campo para dentro, como nucleo de
+   transformador.
+4. Nomenclatura do Izera: as molas de baixo, inclinadas a cerca de
+   45 graus sob a gangorra, chamam-se **molas auxiliares**.
