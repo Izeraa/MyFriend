@@ -80,3 +80,10 @@ gerada e consequencia.
    transformador.
 4. Nomenclatura do Izera: as molas de baixo, inclinadas a cerca de
    45 graus sob a gangorra, chamam-se **molas auxiliares**.
+5. As molas auxiliares tambem recebem espiras. Detalhe importante:
+   nas molas auxiliares, as espiras servem principalmente para
+   gerar energia. E o contrario das espiras dos ferros das molas
+   internas, cujo objetivo principal e criar o campo magnetico
+   para o poder das pontas da bola, com a energia criada como
+   consequencia. Cada espira tem seu papel: em cima, campo;
+   embaixo, geracao.
