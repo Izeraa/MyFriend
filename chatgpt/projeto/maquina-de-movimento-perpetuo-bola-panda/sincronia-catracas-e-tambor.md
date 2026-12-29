@@ -87,3 +87,14 @@ gerada e consequencia.
    para o poder das pontas da bola, com a energia criada como
    consequencia. Cada espira tem seu papel: em cima, campo;
    embaixo, geracao.
+6. Quatro molas embaixo de cada lado: no total, 8 molas embaixo,
+   observadas pelo Izera num video gerado pelo Muse. Deixar claro:
+   sao as de baixo, ou seja, molas auxiliares. Nao sao as molas
+   internas do aquario.
+7. O pendulo: no video ha um pendulo, e o Izera achou bonito. Se a
+   bolinha do pendulo for um ima, ela balanca passando perto das
+   molas auxiliares com espiras, o fluxo magnetico muda a cada
+   passagem e as espiras geram energia por inducao, sem contato.
+   O pendulo marca o ritmo e gera ao mesmo tempo; sincronizado com
+   a gangorra pelas catracas, a maquina respira no mesmo compasso.
+   Hipotese conceitual, nao simulada nem construida.
