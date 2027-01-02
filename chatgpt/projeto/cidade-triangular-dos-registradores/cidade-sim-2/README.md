@@ -5,6 +5,15 @@ Segunda geração da Cidade Triangular dos Registradores
 está; esta pasta é o desenho novo, que muda a cidade
 inteira em vez de remendar a atual.
 
+## Definição (Izera, 2027-01-02)
+
+A CidadeSim 1 era um processador comum com a maior
+velocidade possível — pelo menos a nossa tentativa — e
+ficou extraordinária. A CidadeSim 2 será a mais realista:
+com folga de calor e mais "completa", com NPU e ARM, se
+couber. A 1 foi a maior velocidade possível; a 2 é a
+maior velocidade que sobrevive.
+
 ## Peças do desenho
 
 - **Dois ímãs no meio, campos concêntricos** — relógio e
