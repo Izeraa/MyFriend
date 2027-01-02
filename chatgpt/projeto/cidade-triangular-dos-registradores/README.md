@@ -123,3 +123,26 @@ Conclusão: centro manda e guarda o que todos precisam,
 mas cada anel guardar o que ele mesmo mais usa desafoga
 as avenidas melhor que alargá-las. Forma calcula, centro
 manda, ponta executa — e anel lembra.
+
+## Estudo 007 — dois ímãs no meio, campos concêntricos
+
+Ideia de Izera, 2027-01-02: dois ímãs no meio fazendo
+campos concêntricos até o centro, para aumentar a
+velocidade da informação. Detalhe em
+`imas-concentricos-sincronia.md`.
+
+Leitura: campo não viaja mais rápido que o fio — o atraso
+é parar em cada losango. A onda concêntrica chega em todo
+mundo ao mesmo tempo: é o relógio e o alto-falante da
+Cidade, não a estrada dos dados.
+
+Cidade de 1000 losangos, raio de ~18 saltos:
+
+- Aviso por saltos: ~18 ciclos, 999 transmissões
+- Aviso por campo: 1 pulso, todos ouvem juntos
+- Latência cai ~18x, transmissões caem ~999x
+
+Dado normal continua pelos triângulos: fio carrega muito
+mais que o alto-falante. Status: hipótese com modelo
+simples. Próxima dívida: escutar o pulso sem o campo
+bagunçar os registradores.
