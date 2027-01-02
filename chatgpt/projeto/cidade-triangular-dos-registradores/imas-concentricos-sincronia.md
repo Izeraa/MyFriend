@@ -4,6 +4,10 @@ Ideia de Izera, 2027-01-02, nas palavras dele: "dois ímãs no
 meio, eles fazem campos concêntricos até o centro — pode
 aumentar a velocidade de informação talvez".
 
+Esta é uma das ideias da **CidadeSim 2** (decisão de
+Izera, 2027-01-02): peça da próxima geração da cidade,
+não remendo na atual.
+
 ## O desenho
 
 Dois ímãs no centro da Cidade emitem campos em anéis

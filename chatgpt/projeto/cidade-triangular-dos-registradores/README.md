@@ -129,7 +129,8 @@ manda, ponta executa — e anel lembra.
 Ideia de Izera, 2027-01-02: dois ímãs no meio fazendo
 campos concêntricos até o centro, para aumentar a
 velocidade da informação. Detalhe em
-`imas-concentricos-sincronia.md`.
+`imas-concentricos-sincronia.md`. É uma das ideias da
+CidadeSim 2, a próxima geração da cidade.
 
 Leitura: campo não viaja mais rápido que o fio — o atraso
 é parar em cada losango. A onda concêntrica chega em todo
